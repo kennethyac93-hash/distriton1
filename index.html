@@ -40,10 +40,6 @@
     .hero-gradient {
       background: linear-gradient(135deg, #061836 0%, #0B2C5F 55%, #9E0B22 100%);
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-idgRed-600 selection:text-white">
@@ -69,14 +65,14 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <button id="btnOpenLogin" onclick="openLoginModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold shadow-md transition">
+        <button id="btnOpenLogin" type="button" onclick="openLoginModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold shadow-md transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
           <span>Acceso Líderes</span>
         </button>
 
-        <button id="btnLogout" onclick="logoutLeader()" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition">
+        <button id="btnLogout" type="button" onclick="logoutLeader()" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition cursor-pointer">
           <span>Cerrar Sesión</span>
         </button>
       </div>
@@ -90,7 +86,7 @@
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase text-blue-100 mb-6">
           <span class="w-2 h-2 rounded-full bg-idgRed-500 animate-pulse"></span>
-          Iglesia de Dios Evangelio Completo • Guatemala
+          Distrito Cantel Norte 1 • Cantel, Quetzaltenango
         </div>
         <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
           Generación Emergente <br/>
@@ -111,7 +107,6 @@
         </div>
       </div>
     </div>
-    <!-- Franja decorativa institucional -->
     <div class="h-2 w-full bg-gradient-to-r from-idgBlue-800 via-idgRed-600 to-idgBlue-900"></div>
   </section>
 
@@ -124,7 +119,6 @@
     </div>
 
     <div class="grid md:grid-cols-2 gap-8">
-      <!-- Tarjeta Misión -->
       <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 border-t-4 border-t-idgBlue-800 hover:shadow-md transition">
         <div class="w-12 h-12 rounded-xl bg-idgBlue-50 text-idgBlue-800 flex items-center justify-center mb-6">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -137,7 +131,6 @@
         </p>
       </div>
 
-      <!-- Tarjeta Visión -->
       <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 border-t-4 border-t-idgRed-600 hover:shadow-md transition">
         <div class="w-12 h-12 rounded-xl bg-idgRed-50 text-idgRed-600 flex items-center justify-center mb-6">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -147,7 +140,7 @@
         </div>
         <h3 class="text-2xl font-bold text-idgBlue-950 mb-3">Nuestra Visión</h3>
         <p class="text-slate-600 leading-relaxed">
-          Ser una generación emergente unida, íntegra y relevante en todo el distrito, levantando nuevos líderes comprometidos con los principios bíblicos de la Iglesia de Dios Evangelio Completo que transformen su entorno con el mensaje de salvación.
+          Ser una generación emergente unida, íntegra y relevante en todo el distrito, levantando nuevos líderes comprometidos con los principios bíblicos que transformen su entorno con el mensaje de salvación.
         </p>
       </div>
     </div>
@@ -163,7 +156,7 @@
           <p class="text-slate-600 mt-2 max-w-xl">Momentos destacados de confraternidades, campamentos, vigilias y encuentros juveniles del Distrito Cantel Norte 1.</p>
         </div>
 
-        <button onclick="togglePhotoForm()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-idgBlue-900 hover:bg-idgBlue-800 text-white text-sm font-semibold shadow-sm transition self-start md:self-auto">
+        <button type="button" onclick="togglePhotoForm()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-idgBlue-900 hover:bg-idgBlue-800 text-white text-sm font-semibold shadow-sm transition self-start md:self-auto cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
           </svg>
@@ -174,7 +167,7 @@
       <!-- Formulario desplegable para subir fotos -->
       <div id="photoUploadBox" class="hidden mb-10 bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-inner">
         <h3 class="text-lg font-bold text-idgBlue-950 mb-4">Agregar nueva fotografía</h3>
-        <form onsubmit="handlePhotoUpload(event)" class="grid sm:grid-cols-3 gap-4 items-end">
+        <form id="photoForm" onsubmit="handlePhotoUpload(event)" class="grid sm:grid-cols-3 gap-4 items-end">
           <div>
             <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Título de la actividad</label>
             <input type="text" id="photoTitle" required placeholder="Ej. Confraternidad Distrital" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
@@ -187,17 +180,16 @@
             <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Seleccionar imagen</label>
             <input type="file" id="photoFile" accept="image/*" required class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-idgRed-600 file:text-white hover:file:bg-idgRed-700" />
           </div>
+          <p id="photoStatus" class="hidden sm:col-span-3 text-xs font-semibold text-idgRed-600"></p>
           <div class="sm:col-span-3 flex justify-end gap-3 pt-2">
-            <button type="button" onclick="togglePhotoForm()" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-200 transition">Cancelar</button>
-            <button type="submit" class="px-5 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold shadow-sm transition">Publicar en Galería</button>
+            <button type="button" onclick="togglePhotoForm()" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-200 transition cursor-pointer">Cancelar</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">Publicar en Galería</button>
           </div>
         </form>
       </div>
 
       <!-- Grid de Fotos -->
-      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Se llena dinámicamente con JS -->
-      </div>
+      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
@@ -206,92 +198,4 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/15 mb-10">
         <div>
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-idgRed-600/20 border border-idgRed-500/40 text-rose-200 text-xs font-bold uppercase tracking-wider">
-            Área Privada • Directiva Distrital
-          </span>
-          <h2 class="text-3xl font-extrabold mt-2">Panel Exclusivo de Líderes</h2>
-          <p class="text-blue-200 text-sm mt-1">Gestión interna de agenda distrital y documentación oficial de Generación Emergente.</p>
-        </div>
-        <button onclick="logoutLeader()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase tracking-wider border border-white/20 self-start">
-          Salir del Panel
-        </button>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8">
-        <!-- COLUMNA 1: AGENDA DE ACTIVIDADES DE LÍDERES (7 cols) -->
-        <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <h3 class="text-xl font-bold text-idgBlue-950">Agenda Exclusiva de Líderes</h3>
-              <p class="text-xs text-slate-500">Calendario de reuniones, planificación y actividades distritales</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-idgBlue-50 text-idgBlue-800 text-xs font-bold">Calendario</span>
-          </div>
-
-          <!-- Formulario para agregar evento a la agenda -->
-          <form onsubmit="addLeaderEvent(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 grid sm:grid-cols-2 gap-3">
-            <input type="text" id="evTitle" required placeholder="Actividad / Reunión de líderes" class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
-            <input type="date" id="evDate" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
-            <input type="text" id="evLocation" required placeholder="Lugar / Iglesia sede" class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
-            <div class="flex gap-2">
-              <input type="text" id="evLead" required placeholder="Responsable" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
-              <button type="submit" class="px-4 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold whitespace-nowrap transition">
-                + Agregar
-              </button>
-            </div>
-          </form>
-
-          <!-- Lista de Agenda -->
-          <div id="leaderAgendaList" class="space-y-3">
-            <!-- Se llena dinámicamente con JS -->
-          </div>
-        </div>
-
-        <!-- COLUMNA 2: DOCUMENTACIÓN Y ARCHIVOS (5 cols) -->
-        <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col">
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <h3 class="text-xl font-bold text-idgBlue-950">Documentación Oficial</h3>
-              <p class="text-xs text-slate-500">Subida y descarga de archivos distritales</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-idgRed-50 text-idgRed-600 text-xs font-bold">Archivos</span>
-          </div>
-
-          <!-- Formulario para subir documento -->
-          <form onsubmit="handleDocUpload(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 space-y-3">
-            <input type="text" id="docName" required placeholder="Nombre del documento (Ej. Plan Anual 2026)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
-            <input type="file" id="docFile" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-idgBlue-900 file:text-white hover:file:bg-idgBlue-800" />
-            <button type="submit" class="w-full py-2.5 rounded-lg bg-idgBlue-900 hover:bg-idgBlue-800 text-white text-sm font-semibold transition">
-              Subir Documento
-            </button>
-          </form>
-
-          <!-- Lista de Documentos -->
-          <div id="leaderDocsList" class="space-y-2.5 flex-1">
-            <!-- Se llena dinámicamente con JS -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-idgBlue-950 text-blue-200 border-t border-white/10 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-idgRed-600 flex items-center justify-center font-bold text-white text-xs">GE</div>
-        <div>
-          <p class="font-semibold text-white">Generación Emergente • Distrito Cantel Norte 1</p>
-          <p class="text-xs text-blue-300">Iglesia de Dios Evangelio Completo</p>
-        </div>
-      </div>
-      <p class="text-xs text-blue-300/80">© 2026 Generación Emergente Cantel Norte 1. Todos los derechos reservados.</p>
-    </div>
-  </footer>
-
-  <!-- MODAL DE LOGIN PARA LÍDERES -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-t-4 border-t-idgRed-600 relative">
-      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-idgRed
