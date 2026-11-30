@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISTRITON1 | Generación Emergente - Cantel Norte 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-primary: #3b82f6;
+      --accent-secondary: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Fondo animado con luces ambientales */
+    .ambient-light {
+      position: fixed;
+      top: -20%;
+      left: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+      animation: floatLight 12s infinite alternate ease-in-out;
+    }
+
+    .ambient-light-2 {
+      position: fixed;
+      bottom: -20%;
+      right: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+      animation: floatLight 15s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes floatLight {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    /* Navegación */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 9, 14, 0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo span {
+      color: var(--accent-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.2rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 70%, #f59e0b 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.65);
+    }
+
+    .btn-secondary {
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Secciones generales */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header span {
+      color: var(--accent-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-header h3 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-top: 0.4rem;
+    }
+
+    /* Tarjetas Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      padding: 2.2rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h4 {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Banner Destacado */
+    .event-banner {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.35), rgba(15, 23, 42, 0.8));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-banner h3 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .event-banner p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-light"></div>
+  <div class="ambient-light-2"></div>
+
+  <!-- Navegación -->
+  <nav>
+    <a href="#" class="logo">DISTRITO<span>N1</span></a>
+    <ul class="nav-links">
+      <li><a href="#vision">Visión</a></li>
+      <li><a href="#reuniones">Reuniones</a></li>
+      <li><a href="#conecta">Conecta</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Principal -->
+  <header class="hero">
+    <div class="pill">Iglesia Generación Emergente</div>
+    <h1>DISTRITON1</h1>
+    <h2>Distrito Cantel Norte 1</h2>
+    <p>Una generación apasionada por Cristo, unida en fe, propósito y servicio en todo el sector de Cantel Norte 1.</p>
+    <div class="cta-group">
+      <a href="#reuniones" class="btn-primary">Ver Reuniones y Eventos</a>
+      <a href="#conecta" class="btn-secondary">Únete al Distrito</a>
+    </div>
+  </header>
+
+  <!-- Sección Visión / Pilares -->
+  <section id="vision">
+    <div class="section-header">
+      <span>Nuestra Identidad</span>
+      <h3>Generación Emergente</h3>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <h4>Adoración Viva</h4>
+        <p>Buscamos una relación auténtica con Dios a través de la alabanza, la oración y el estudio de Su Palabra.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <h4>Unidad Distrital</h4>
+        <p>Conectamos a las congregaciones y jóvenes de Cantel Norte 1 para caminar juntos como un solo cuerpo.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <h4>Impacto y Servicio</h4>
+        <p>Llevamos esperanza, valores y apoyo activo a nuestras comunidades y familias en Cantel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Reuniones / Horarios -->
+  <section id="reuniones">
+    <div class="section-header">
+      <span>Agenda Semanal</span>
+      <h3>Nuestros Encuentros</h3>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h4>Culto de Jóvenes</h4>
+        <p><strong>Sábados • 5:00 PM</strong><br>Tiempo de alabanza, palabra dinámica y compañerismo juvenil.</p>
+      </div>
+      <div class="card">
+        <h4>Servicio Dominical</h4>
+        <p><strong>Domingos • 9:00 AM</strong><br>Reunión general para toda la familia en las iglesias del distrito.</p>
+      </div>
+      <div class="card">
+        <h4>Reunión Distrital N1</h4>
+        <p><strong>Mensual • Fecha por anunciar</strong><br>Confraternidad especial de todo el Distrito Cantel Norte 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Conecta / Llamado a la acción -->
+  <section id="conecta">
+    <div class="event-banner">
+      <h3>¿Quieres ser parte de DISTRITON1?</h3>
+      <p>Mantente al tanto de campamentos, vigilias, ensayos y actividades de Generación Emergente en Cantel Norte 1.</p>
+      <a href="https://wa.me/50200000000" target="_blank" class="btn-primary">Contáctanos por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer>
+    <p><strong>DISTRITON1</strong> • Iglesia Generación Emergente — Distrito Cantel Norte 1</p>
+    <p style="margin-top: 0.4rem;">Cantel, Quetzaltenango, Guatemala</p>
+  </footer>
+
+</body>
+</html>
