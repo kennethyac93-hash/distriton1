@@ -3,405 +3,295 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DISTRITON1 | Generación Emergente - Cantel Norte 1</title>
+  <title>Generación Emergente | DISTRITO CANTEL NORTE 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            idgBlue: {
+              950: '#061836',
+              900: '#0B2C5F',
+              800: '#123D82',
+              700: '#1D4ED8',
+              100: '#DBEAFE',
+              50: '#EFF6FF',
+            },
+            idgRed: {
+              700: '#9E0B22',
+              600: '#C8102E',
+              500: '#E11D48',
+              100: '#FFE4E6',
+              50: '#FFF1F2',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg-dark: #07090e;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent-primary: #3b82f6;
-      --accent-secondary: #f59e0b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+    .hero-gradient {
+      background: linear-gradient(135deg, #061836 0%, #0B2C5F 55%, #9E0B22 100%);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Outfit', sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    /* Fondo animado con luces ambientales */
-    .ambient-light {
-      position: fixed;
-      top: -20%;
-      left: -10%;
-      width: 60vw;
-      height: 60vw;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
-      z-index: -1;
-      pointer-events: none;
-      animation: floatLight 12s infinite alternate ease-in-out;
-    }
-
-    .ambient-light-2 {
-      position: fixed;
-      bottom: -20%;
-      right: -10%;
-      width: 55vw;
-      height: 55vw;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
-      z-index: -1;
-      pointer-events: none;
-      animation: floatLight 15s infinite alternate-reverse ease-in-out;
-    }
-
-    @keyframes floatLight {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 30px) scale(1.1); }
-    }
-
-    /* Navegación */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      padding: 1.2rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(7, 9, 14, 0.75);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--card-border);
-      z-index: 100;
-    }
-
-    .logo {
-      font-weight: 900;
-      font-size: 1.4rem;
-      letter-spacing: 1px;
-      color: #fff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .logo span {
-      color: var(--accent-secondary);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-    }
-
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 7rem 1.5rem 4rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.45rem 1.2rem;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fbbf24;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(3rem, 8vw, 6.2rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -2px;
-      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 70%, #f59e0b 100%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 1rem;
-    }
-
-    .hero h2 {
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      max-width: 620px;
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .cta-group {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn-primary {
-      padding: 0.9rem 2rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      color: #fff;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.25s, box-shadow 0.25s;
-      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.45);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.65);
-    }
-
-    .btn-secondary {
-      padding: 0.9rem 2rem;
-      border-radius: 999px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      font-weight: 600;
-      text-decoration: none;
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      transition: background 0.25s, border-color 0.25s;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    /* Secciones generales */
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 5rem 1.5rem;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-
-    .section-header span {
-      color: var(--accent-secondary);
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .section-header h3 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 800;
-      margin-top: 0.4rem;
-    }
-
-    /* Tarjetas Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 1.5rem;
-      padding: 2.2rem;
-      backdrop-filter: blur(12px);
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(59, 130, 246, 0.5);
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 1.2rem;
-    }
-
-    .card h4 {
-      font-size: 1.35rem;
-      margin-bottom: 0.6rem;
-      color: #fff;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    /* Banner Destacado */
-    .event-banner {
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.35), rgba(15, 23, 42, 0.8));
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: 2rem;
-      padding: 3rem 2rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .event-banner h3 {
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      margin-bottom: 1rem;
-    }
-
-    .event-banner p {
-      color: #cbd5e1;
-      max-width: 600px;
-      margin: 0 auto 2rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--card-border);
-      padding: 3rem 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    footer strong {
-      color: #fff;
-    }
-
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-idgRed-600 selection:text-white">
 
-  <div class="ambient-light"></div>
-  <div class="ambient-light-2"></div>
+  <!-- NAVEGACIÓN -->
+  <header class="sticky top-0 z-40 bg-idgBlue-950/95 backdrop-blur-md border-b border-white/10 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-idgRed-600 to-idgBlue-700 flex items-center justify-center font-extrabold text-white shadow-md border border-white/20">
+          GE
+        </div>
+        <div>
+          <span class="block text-sm font-bold tracking-wide uppercase leading-tight">Generación Emergente</span>
+          <span class="block text-[11px] text-blue-200 font-medium tracking-wider">DISTRITO CANTEL NORTE 1</span>
+        </div>
+      </a>
 
-  <!-- Navegación -->
-  <nav>
-    <a href="#" class="logo">DISTRITO<span>N1</span></a>
-    <ul class="nav-links">
-      <li><a href="#vision">Visión</a></li>
-      <li><a href="#reuniones">Reuniones</a></li>
-      <li><a href="#conecta">Conecta</a></li>
-    </ul>
-  </nav>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-blue-100">
+        <a href="#inicio" class="hover:text-white transition">Inicio</a>
+        <a href="#identidad" class="hover:text-white transition">Misión y Visión</a>
+        <a href="#galeria" class="hover:text-white transition">Galería de Actividades</a>
+        <a href="#lideres-section" id="navPrivateLink" class="hidden text-amber-300 hover:text-amber-200 font-semibold transition">Panel Líderes</a>
+      </nav>
 
-  <!-- Hero Principal -->
-  <header class="hero">
-    <div class="pill">Iglesia Generación Emergente</div>
-    <h1>DISTRITON1</h1>
-    <h2>Distrito Cantel Norte 1</h2>
-    <p>Una generación apasionada por Cristo, unida en fe, propósito y servicio en todo el sector de Cantel Norte 1.</p>
-    <div class="cta-group">
-      <a href="#reuniones" class="btn-primary">Ver Reuniones y Eventos</a>
-      <a href="#conecta" class="btn-secondary">Únete al Distrito</a>
+      <div class="flex items-center gap-3">
+        <button id="btnOpenLogin" onclick="openLoginModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold shadow-md transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Acceso Líderes</span>
+        </button>
+
+        <button id="btnLogout" onclick="logoutLeader()" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition">
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Sección Visión / Pilares -->
-  <section id="vision">
-    <div class="section-header">
-      <span>Nuestra Identidad</span>
-      <h3>Generación Emergente</h3>
+  <!-- HERO PRINCIPAL -->
+  <section id="inicio" class="hero-gradient text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase text-blue-100 mb-6">
+          <span class="w-2 h-2 rounded-full bg-idgRed-500 animate-pulse"></span>
+          Iglesia de Dios Evangelio Completo • Guatemala
+        </div>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+          Generación Emergente <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-white to-rose-200">
+            Distrito Cantel Norte 1
+          </span>
+        </h1>
+        <p class="text-lg sm:text-xl text-blue-100/90 leading-relaxed mb-8 max-w-2xl">
+          Un movimiento juvenil apasionado por Cristo, formando líderes con propósito, unidad y servicio en cada congregación de nuestro distrito.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#galeria" class="px-6 py-3.5 rounded-xl bg-idgRed-600 hover:bg-idgRed-700 text-white font-semibold shadow-lg shadow-idgRed-700/30 transition">
+            Ver Fotos de Actividades
+          </a>
+          <a href="#identidad" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/25 backdrop-blur-sm transition">
+            Nuestra Misión y Visión
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">01</div>
-        <h4>Adoración Viva</h4>
-        <p>Buscamos una relación auténtica con Dios a través de la alabanza, la oración y el estudio de Su Palabra.</p>
+    <!-- Franja decorativa institucional -->
+    <div class="h-2 w-full bg-gradient-to-r from-idgBlue-800 via-idgRed-600 to-idgBlue-900"></div>
+  </section>
+
+  <!-- MISIÓN Y VISIÓN -->
+  <section id="identidad" class="py-16 md:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-idgRed-600">Identidad y Propósito</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-idgBlue-950 mt-2">Misión y Visión</h2>
+      <p class="text-slate-600 mt-3">El fundamento espiritual y organizativo que guía a la juventud de Generación Emergente en el Distrito Cantel Norte 1.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Tarjeta Misión -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 border-t-4 border-t-idgBlue-800 hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-idgBlue-50 text-idgBlue-800 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-idgBlue-950 mb-3">Nuestra Misión</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Alcanzar, discipular y equipar a los jóvenes y adolescentes del Distrito Cantel Norte 1 mediante la Palabra de Dios y el poder del Espíritu Santo, impulsándolos a vivir una fe auténtica y a servir activamente en sus iglesias locales y comunidades.
+        </p>
       </div>
-      <div class="card">
-        <div class="card-icon">02</div>
-        <h4>Unidad Distrital</h4>
-        <p>Conectamos a las congregaciones y jóvenes de Cantel Norte 1 para caminar juntos como un solo cuerpo.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">03</div>
-        <h4>Impacto y Servicio</h4>
-        <p>Llevamos esperanza, valores y apoyo activo a nuestras comunidades y familias en Cantel.</p>
+
+      <!-- Tarjeta Visión -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 border-t-4 border-t-idgRed-600 hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-idgRed-50 text-idgRed-600 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-idgBlue-950 mb-3">Nuestra Visión</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Ser una generación emergente unida, íntegra y relevante en todo el distrito, levantando nuevos líderes comprometidos con los principios bíblicos de la Iglesia de Dios Evangelio Completo que transformen su entorno con el mensaje de salvación.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Sección Reuniones / Horarios -->
-  <section id="reuniones">
-    <div class="section-header">
-      <span>Agenda Semanal</span>
-      <h3>Nuestros Encuentros</h3>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <h4>Culto de Jóvenes</h4>
-        <p><strong>Sábados • 5:00 PM</strong><br>Tiempo de alabanza, palabra dinámica y compañerismo juvenil.</p>
+  <!-- GALERÍA DE FOTOS DE ACTIVIDADES -->
+  <section id="galeria" class="py-16 md:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-idgRed-600">Memoria Distrital</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-idgBlue-950 mt-2">Galería de Actividades</h2>
+          <p class="text-slate-600 mt-2 max-w-xl">Momentos destacados de confraternidades, campamentos, vigilias y encuentros juveniles del Distrito Cantel Norte 1.</p>
+        </div>
+
+        <button onclick="togglePhotoForm()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-idgBlue-900 hover:bg-idgBlue-800 text-white text-sm font-semibold shadow-sm transition self-start md:self-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>Subir Foto de Actividad</span>
+        </button>
       </div>
-      <div class="card">
-        <h4>Servicio Dominical</h4>
-        <p><strong>Domingos • 9:00 AM</strong><br>Reunión general para toda la familia en las iglesias del distrito.</p>
+
+      <!-- Formulario desplegable para subir fotos -->
+      <div id="photoUploadBox" class="hidden mb-10 bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-inner">
+        <h3 class="text-lg font-bold text-idgBlue-950 mb-4">Agregar nueva fotografía</h3>
+        <form onsubmit="handlePhotoUpload(event)" class="grid sm:grid-cols-3 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Título de la actividad</label>
+            <input type="text" id="photoTitle" required placeholder="Ej. Confraternidad Distrital" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Fecha / Lugar</label>
+            <input type="text" id="photoMeta" required placeholder="Ej. Noviembre 2026 • Cantel" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Seleccionar imagen</label>
+            <input type="file" id="photoFile" accept="image/*" required class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-idgRed-600 file:text-white hover:file:bg-idgRed-700" />
+          </div>
+          <div class="sm:col-span-3 flex justify-end gap-3 pt-2">
+            <button type="button" onclick="togglePhotoForm()" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-200 transition">Cancelar</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold shadow-sm transition">Publicar en Galería</button>
+          </div>
+        </form>
       </div>
-      <div class="card">
-        <h4>Reunión Distrital N1</h4>
-        <p><strong>Mensual • Fecha por anunciar</strong><br>Confraternidad especial de todo el Distrito Cantel Norte 1.</p>
+
+      <!-- Grid de Fotos -->
+      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Se llena dinámicamente con JS -->
       </div>
     </div>
   </section>
 
-  <!-- Sección Conecta / Llamado a la acción -->
-  <section id="conecta">
-    <div class="event-banner">
-      <h3>¿Quieres ser parte de DISTRITON1?</h3>
-      <p>Mantente al tanto de campamentos, vigilias, ensayos y actividades de Generación Emergente en Cantel Norte 1.</p>
-      <a href="https://wa.me/50200000000" target="_blank" class="btn-primary">Contáctanos por WhatsApp</a>
+  <!-- PANEL EXCLUSIVO PARA LÍDERES (OCULTO HASTA INICIAR SESIÓN) -->
+  <section id="lideres-section" class="hidden py-16 md:py-24 bg-idgBlue-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/15 mb-10">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-idgRed-600/20 border border-idgRed-500/40 text-rose-200 text-xs font-bold uppercase tracking-wider">
+            Área Privada • Directiva Distrital
+          </span>
+          <h2 class="text-3xl font-extrabold mt-2">Panel Exclusivo de Líderes</h2>
+          <p class="text-blue-200 text-sm mt-1">Gestión interna de agenda distrital y documentación oficial de Generación Emergente.</p>
+        </div>
+        <button onclick="logoutLeader()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase tracking-wider border border-white/20 self-start">
+          Salir del Panel
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- COLUMNA 1: AGENDA DE ACTIVIDADES DE LÍDERES (7 cols) -->
+        <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-idgBlue-950">Agenda Exclusiva de Líderes</h3>
+              <p class="text-xs text-slate-500">Calendario de reuniones, planificación y actividades distritales</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-idgBlue-50 text-idgBlue-800 text-xs font-bold">Calendario</span>
+          </div>
+
+          <!-- Formulario para agregar evento a la agenda -->
+          <form onsubmit="addLeaderEvent(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 grid sm:grid-cols-2 gap-3">
+            <input type="text" id="evTitle" required placeholder="Actividad / Reunión de líderes" class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
+            <input type="date" id="evDate" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
+            <input type="text" id="evLocation" required placeholder="Lugar / Iglesia sede" class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
+            <div class="flex gap-2">
+              <input type="text" id="evLead" required placeholder="Responsable" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
+              <button type="submit" class="px-4 py-2 rounded-lg bg-idgRed-600 hover:bg-idgRed-700 text-white text-sm font-semibold whitespace-nowrap transition">
+                + Agregar
+              </button>
+            </div>
+          </form>
+
+          <!-- Lista de Agenda -->
+          <div id="leaderAgendaList" class="space-y-3">
+            <!-- Se llena dinámicamente con JS -->
+          </div>
+        </div>
+
+        <!-- COLUMNA 2: DOCUMENTACIÓN Y ARCHIVOS (5 cols) -->
+        <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-idgBlue-950">Documentación Oficial</h3>
+              <p class="text-xs text-slate-500">Subida y descarga de archivos distritales</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-idgRed-50 text-idgRed-600 text-xs font-bold">Archivos</span>
+          </div>
+
+          <!-- Formulario para subir documento -->
+          <form onsubmit="handleDocUpload(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 space-y-3">
+            <input type="text" id="docName" required placeholder="Nombre del documento (Ej. Plan Anual 2026)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-idgBlue-700" />
+            <input type="file" id="docFile" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-idgBlue-900 file:text-white hover:file:bg-idgBlue-800" />
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-idgBlue-900 hover:bg-idgBlue-800 text-white text-sm font-semibold transition">
+              Subir Documento
+            </button>
+          </form>
+
+          <!-- Lista de Documentos -->
+          <div id="leaderDocsList" class="space-y-2.5 flex-1">
+            <!-- Se llena dinámicamente con JS -->
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Pie de página -->
-  <footer>
-    <p><strong>DISTRITON1</strong> • Iglesia Generación Emergente — Distrito Cantel Norte 1</p>
-    <p style="margin-top: 0.4rem;">Cantel, Quetzaltenango, Guatemala</p>
+  <!-- FOOTER -->
+  <footer class="bg-idgBlue-950 text-blue-200 border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-idgRed-600 flex items-center justify-center font-bold text-white text-xs">GE</div>
+        <div>
+          <p class="font-semibold text-white">Generación Emergente • Distrito Cantel Norte 1</p>
+          <p class="text-xs text-blue-300">Iglesia de Dios Evangelio Completo</p>
+        </div>
+      </div>
+      <p class="text-xs text-blue-300/80">© 2026 Generación Emergente Cantel Norte 1. Todos los derechos reservados.</p>
+    </div>
   </footer>
 
-</body>
-</html>
+  <!-- MODAL DE LOGIN PARA LÍDERES -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-t-4 border-t-idgRed-600 relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round
