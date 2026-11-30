@@ -490,4 +490,100 @@
     }
 
     const tabIngresar = document.getElementById('tabIngresar');
-    const tabRegistrar = document.get
+    const tabRegistrar = document.getElementById('tabRegistrar');
+    const formLogin = document.getElementById('formLogin');
+    const formRegistro = document.getElementById('formRegistro');
+
+    tabIngresar.addEventListener('click', () => {
+      formLogin.classList.remove('hidden');
+      formRegistro.classList.add('hidden');
+      tabIngresar.classList.add('border-rojo-600', 'text-azul-950');
+      tabIngresar.classList.remove('border-transparent', 'text-slate-400');
+      tabRegistrar.classList.remove('border-rojo-600', 'text-azul-950');
+      tabRegistrar.classList.add('border-transparent', 'text-slate-400');
+    });
+
+    tabRegistrar.addEventListener('click', () => {
+      formRegistro.classList.remove('hidden');
+      formLogin.classList.add('hidden');
+      tabRegistrar.classList.add('border-rojo-600', 'text-azul-950');
+      tabRegistrar.classList.remove('border-transparent', 'text-slate-400');
+      tabIngresar.classList.remove('border-rojo-600', 'text-azul-950');
+      tabIngresar.classList.add('border-transparent', 'text-slate-400');
+    });
+
+    document.getElementById('btnLogin').addEventListener('click', () => {
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('regMensaje').classList.add('hidden');
+      document.getElementById('modalLogin').classList.remove('hidden');
+    });
+
+    document.getElementById('btnCerrarModal').addEventListener('click', () => {
+      document.getElementById('modalLogin').classList.add('hidden');
+    });
+
+    formLogin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUsuario').value.trim().toLowerCase();
+      const p = document.getElementById('loginClave').value.trim();
+      const encontrado = usuarios.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
+
+      if (encontrado) {
+        sessionStorage.setItem('ge_sesion_activa', JSON.stringify(encontrado));
+        document.getElementById('modalLogin').classList.add('hidden');
+        formLogin.reset();
+        actualizarSesion();
+        document.getElementById('panel-lideres').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    });
+
+    formRegistro.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('regNombre').value.trim();
+      const user = document.getElementById('regUsuario').value.trim().toLowerCase();
+      const pass = document.getElementById('regClave').value.trim();
+      const llave = document.getElementById('regLlave').value.trim();
+      const msg = document.getElementById('regMensaje');
+
+      if (llave !== LLAVE_CREADOR) {
+        msg.textContent = 'Llave de credencial inválida. Solo el creador puede autorizar registros.';
+        msg.className = 'text-xs font-semibold text-rojo-600';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      if (usuarios.some(acc => acc.user.toLowerCase() === user)) {
+        msg.textContent = 'Ese nombre de usuario ya está registrado.';
+        msg.className = 'text-xs font-semibold text-rojo-600';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      const nuevoLider = { nombre, user, pass, rol: 'Líder' };
+      usuarios.push(nuevoLider);
+      guardar('ge_usuarios_v3', usuarios);
+      sessionStorage.setItem('ge_sesion_activa', JSON.stringify(nuevoLider));
+
+      formRegistro.reset();
+      document.getElementById('modalLogin').classList.add('hidden');
+      actualizarSesion();
+      document.getElementById('panel-lideres').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function cerrarSesion() {
+      sessionStorage.removeItem('ge_sesion_activa');
+      actualizarSesion();
+    }
+
+    document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
+    document.getElementById('btnSalirPanel').addEventListener('click', cerrarSesion);
+
+    pintarFotos();
+    pintarAgenda();
+    pintarDocs();
+    actualizarSesion();
+  </script>
+</body>
+</html>
