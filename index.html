@@ -34,7 +34,13 @@
   <header class="sticky top-0 z-40 bg-azul-950/95 backdrop-blur-md text-white border-b border-white/10 shadow-md">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <a href="#inicio" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rojo-600 to-azul-800 flex items-center justify-center font-extrabold text-sm border border-white/20 shadow">GE</div>
+        <img
+          src="logo-ge.jpg"
+          alt="Logo Generación Emergente Distrito Norte 1 Cantel"
+          onerror="this.style.display='none'; document.getElementById('navFallbackLogo').classList.remove('hidden');"
+          class="w-10 h-10 rounded-full object-cover bg-white p-0.5 border border-white/30 shadow shrink-0"
+        />
+        <div id="navFallbackLogo" class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-rojo-600 to-azul-800 flex items-center justify-center font-extrabold text-sm border border-white/20 shadow shrink-0">GE</div>
         <div>
           <span class="block text-sm font-bold uppercase leading-tight">Generación Emergente</span>
           <span class="block text-[11px] text-blue-200 tracking-wider">DISTRITO NORTE 1 CANTEL</span>
@@ -62,7 +68,18 @@
 
   <!-- PORTADA CENTRADA JUVENIL -->
   <section id="inicio" class="portada-juvenil text-white relative overflow-hidden">
-    <div class="max-w-5xl mx-auto px-4 py-24 md:py-32 text-center relative z-10">
+    <div class="max-w-5xl mx-auto px-4 py-20 md:py-28 text-center relative z-10">
+      <div class="mb-7 flex justify-center">
+        <div class="p-1.5 rounded-full bg-gradient-to-tr from-rojo-600 via-white/80 to-azul-800 shadow-2xl shadow-black/50">
+          <img
+            src="logo-ge.jpg"
+            alt="Generación Emergente Distrito Norte 1 Cantel"
+            onerror="this.parentElement.style.display='none';"
+            class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover bg-white"
+          />
+        </div>
+      </div>
+
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-widest text-blue-100 mb-6 shadow-sm">
         <span class="w-2 h-2 rounded-full bg-rojo-500 animate-ping"></span>
         <span>Distrito Norte 1 Cantel • Quetzaltenango</span>
@@ -79,7 +96,6 @@
         Una juventud encendida por Cristo, en unidad, propósito y acción en el <strong class="text-white font-bold">Distrito Norte 1 Cantel</strong>.
       </p>
 
-      <!-- ETIQUETAS RÁPIDAS DE IMPULSO JUVENIL -->
       <div class="flex flex-wrap justify-center gap-2 mb-10 text-xs font-bold uppercase tracking-wider">
         <span class="px-3.5 py-1.5 rounded-full bg-azul-900/80 border border-blue-300/25 text-blue-100">Conquista</span>
         <span class="px-3.5 py-1.5 rounded-full bg-rojo-700/75 border border-rose-300/25 text-rose-100">Clamor Juvenil</span>
@@ -87,7 +103,6 @@
         <span class="px-3.5 py-1.5 rounded-full bg-rojo-700/75 border border-rose-300/25 text-rose-100">Campamento Regional</span>
       </div>
 
-      <!-- BOTONES PRINCIPALES CENTRADOS -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#galeria" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rojo-600 hover:bg-rojo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-rojo-700/40 transition transform hover:-translate-y-0.5">
           Explorar Actividades
@@ -244,7 +259,15 @@
   <!-- PIE DE PÁGINA -->
   <footer class="bg-azul-950 text-blue-200 border-t border-white/10 py-8 text-sm">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span class="font-semibold text-white">Generación Emergente • Distrito Norte 1 Cantel</span>
+      <div class="flex items-center gap-3">
+        <img
+          src="logo-ge.jpg"
+          alt="Logo Generación Emergente"
+          onerror="this.style.display='none';"
+          class="w-9 h-9 rounded-full object-cover bg-white p-0.5 border border-white/25"
+        />
+        <span class="font-semibold text-white">Generación Emergente • Distrito Norte 1 Cantel</span>
+      </div>
       <span class="text-xs text-blue-300">© 2026 Distrito Norte 1 Cantel, Quetzaltenango</span>
     </div>
   </footer>
@@ -296,319 +319,349 @@
   </div>
 
   <script>
-    const LLAVE_CREADOR = 'CANTEL-CREADOR-2026';
+    document.addEventListener('DOMContentLoaded', () => {
+      const LLAVE_CREADOR = 'CANTEL-CREADOR-2026';
 
-    const usuariosBase = [
-      { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'Creador' },
-      { nombre: 'Directiva G.E.', user: 'lideres', pass: 'cantel2026', rol: 'Líder' }
-    ];
+      const usuariosBase = [
+        { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'Creador' },
+        { nombre: 'Directiva G.E.', user: 'lideres', pass: 'cantel2026', rol: 'Líder' }
+      ];
 
-    const fotosBase = [
-      { titulo: 'Confraternidad Juvenil', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80' },
-      { titulo: 'Vigilia Distrital', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80' },
-      { titulo: 'Reunión de Líderes', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80' }
-    ];
+      const fotosBase = [
+        { titulo: 'Confraternidad Juvenil', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80' },
+        { titulo: 'Vigilia Distrital', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80' },
+        { titulo: 'Reunión de Líderes', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80' }
+      ];
 
-    const agendaBase = [
-      { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am' },
-      { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel' },
-      { mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital' },
-      { mes: 'Abril', fecha: '13 Abril', titulo: '95 Aniversario', lugar: 'Territorial' },
-      { mes: 'Abril', fecha: '25 Abril', titulo: 'Reunión de trabajo', lugar: 'Shadai • 9:00 am' },
-      { mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel' },
-      { mes: 'Junio', fecha: '19 Junio', titulo: 'Retiro para hijos de pastores', lugar: 'Distrito Norte 1 Cantel' },
-      { mes: 'Julio', fecha: '11 Julio', titulo: 'Reunión de trabajo', lugar: 'Tzan juyub • 9:00 am' },
-      { mes: 'Julio', fecha: '31 Julio', titulo: 'Masiva', lugar: 'Distrital' },
-      { mes: 'Agosto', fecha: '22 Agosto', titulo: 'Clamor Evangelístico', lugar: 'Xecam' },
-      { mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional' },
-      { mes: 'Septiembre', fecha: '4 Septiembre', titulo: 'Torneo de Destrezas', lugar: 'Lugar: P.' },
-      { mes: 'Octubre', fecha: '2 Octubre', titulo: 'Torneo Regional', lugar: 'Lugar y Hora: P.' },
-      { mes: 'Octubre', fecha: '23 Octubre', titulo: '1 día 1 millón', lugar: 'Distrito Norte 1 Cantel' },
-      { mes: 'Octubre', fecha: '31 Octubre', titulo: 'Convivio', lugar: 'Lugar y Hora pendiente' },
-      { mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional' }
-    ];
+      const agendaBase = [
+        { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am' },
+        { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel' },
+        { mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital' },
+        { mes: 'Abril', fecha: '13 Abril', titulo: '95 Aniversario', lugar: 'Territorial' },
+        { mes: 'Abril', fecha: '25 Abril', titulo: 'Reunión de trabajo', lugar: 'Shadai • 9:00 am' },
+        { mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel' },
+        { mes: 'Junio', fecha: '19 Junio', titulo: 'Retiro para hijos de pastores', lugar: 'Distrito Norte 1 Cantel' },
+        { mes: 'Julio', fecha: '11 Julio', titulo: 'Reunión de trabajo', lugar: 'Tzan juyub • 9:00 am' },
+        { mes: 'Julio', fecha: '31 Julio', titulo: 'Masiva', lugar: 'Distrital' },
+        { mes: 'Agosto', fecha: '22 Agosto', titulo: 'Clamor Evangelístico', lugar: 'Xecam' },
+        { mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional' },
+        { mes: 'Septiembre', fecha: '4 Septiembre', titulo: 'Torneo de Destrezas', lugar: 'Lugar: P.' },
+        { mes: 'Octubre', fecha: '2 Octubre', titulo: 'Torneo Regional', lugar: 'Lugar y Hora: P.' },
+        { mes: 'Octubre', fecha: '23 Octubre', titulo: '1 día 1 millón', lugar: 'Distrito Norte 1 Cantel' },
+        { mes: 'Octubre', fecha: '31 Octubre', titulo: 'Convivio', lugar: 'Lugar y Hora pendiente' },
+        { mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional' }
+      ];
 
-    const docsBase = [
-      { nombre: 'Calendario Oficial G.E. Distrito Norte 1 Cantel.pdf', fecha: '2026', url: '#' }
-    ];
+      const docsBase = [
+        { nombre: 'Calendario Oficial G.E. Distrito Norte 1 Cantel.pdf', fecha: '2026', url: '#' }
+      ];
 
-    function leer(clave, defecto) {
-      try { return JSON.parse(localStorage.getItem(clave)) || defecto; } catch { return defecto; }
-    }
-    function guardar(clave, valor) {
-      try { localStorage.setItem(clave, JSON.stringify(valor)); return true; } catch { return false; }
-    }
+      function leer(clave, defecto) {
+        try {
+          const val = JSON.parse(localStorage.getItem(clave));
+          return Array.isArray(val) && val.length ? val : defecto;
+        } catch {
+          return defecto;
+        }
+      }
 
-    let usuarios = leer('ge_usuarios_v6', usuariosBase);
-    let fotos = leer('ge_fotos_v6', fotosBase);
-    let agenda = leer('ge_agenda_v6', agendaBase);
-    let docs = leer('ge_docs_v6', docsBase);
+      function guardar(clave, valor) {
+        try {
+          localStorage.setItem(clave, JSON.stringify(valor));
+          return true;
+        } catch {
+          return false;
+        }
+      }
 
-    function pintarFotos() {
-      const cont = document.getElementById('gridFotos');
-      cont.innerHTML = fotos.map((f, i) => `
-        <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-          <div class="aspect-[4/3] bg-slate-200 relative overflow-hidden">
-            <img src="${f.url}" alt="${f.titulo}" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-azul-950/85 text-white text-[11px] font-semibold">${f.lugar}</span>
+      let usuarios = leer('ge_usuarios_v8', usuariosBase);
+      let fotos = leer('ge_fotos_v8', fotosBase);
+      let agenda = leer('ge_agenda_v8', agendaBase);
+      let docs = leer('ge_docs_v8', docsBase);
+
+      function pintarFotos() {
+        const cont = document.getElementById('gridFotos');
+        if (!cont) return;
+        cont.innerHTML = fotos.map((f, i) => `
+          <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+            <div class="aspect-[4/3] bg-slate-200 relative overflow-hidden">
+              <img src="${f.url}" alt="${f.titulo}" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-azul-950/85 text-white text-[11px] font-semibold">${f.lugar}</span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <h4 class="font-bold text-azul-950 text-sm">${f.titulo}</h4>
+              ${i >= fotosBase.length ? `<button type="button" data-del-foto="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>` : ''}
+            </div>
           </div>
-          <div class="p-4 flex items-center justify-between gap-2">
-            <h4 class="font-bold text-azul-950 text-sm">${f.titulo}</h4>
-            ${i >= fotosBase.length ? `<button type="button" onclick="borrarFoto(${i})" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>` : ''}
+        `).join('');
+
+        cont.querySelectorAll('[data-del-foto]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-del-foto'));
+            fotos.splice(idx, 1);
+            guardar('ge_fotos_v8', fotos);
+            pintarFotos();
+          });
+        });
+      }
+
+      function comprimirFoto(archivo) {
+        return new Promise((resolve) => {
+          const lector = new FileReader();
+          lector.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const escala = Math.min(1, 800 / (img.width || 800));
+              canvas.width = Math.max(1, Math.round((img.width || 800) * escala));
+              canvas.height = Math.max(1, Math.round((img.height || 600) * escala));
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.7));
+            };
+            img.onerror = () => resolve(ev.target.result);
+            img.src = ev.target.result;
+          };
+          lector.onerror = () => resolve('');
+          lector.readAsDataURL(archivo);
+        });
+      }
+
+      document.getElementById('btnToggleFoto').addEventListener('click', () => {
+        document.getElementById('formFoto').classList.toggle('hidden');
+      });
+
+      document.getElementById('btnCancelarFoto').addEventListener('click', () => {
+        document.getElementById('formFoto').classList.add('hidden');
+      });
+
+      document.getElementById('formFoto').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const titulo = document.getElementById('fotoTitulo').value.trim();
+        const lugar = document.getElementById('fotoLugar').value.trim();
+        const archivo = document.getElementById('fotoArchivo').files[0];
+        if (!archivo) return;
+
+        const url = await comprimirFoto(archivo);
+        if (!url) {
+          alert('No se pudo leer la imagen. Prueba con otra.');
+          return;
+        }
+        fotos.unshift({ titulo, lugar, url });
+        if (!guardar('ge_fotos_v8', fotos)) {
+          fotos.shift();
+          alert('El espacio local del navegador está lleno. Borra alguna foto anterior para subir otra.');
+          return;
+        }
+        pintarFotos();
+        e.target.reset();
+        document.getElementById('formFoto').classList.add('hidden');
+      });
+
+      function pintarAgenda() {
+        const mesFiltro = document.getElementById('filtroMes').value;
+        const cont = document.getElementById('listaAgenda');
+        const filtrados = agenda
+          .map((item, idx) => ({ ...item, idx }))
+          .filter(item => mesFiltro === 'TODOS' || item.mes === mesFiltro);
+
+        cont.innerHTML = filtrados.map(item => `
+          <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-rojo-600">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-azul-100 text-azul-900 text-[11px] font-bold uppercase">${item.mes}</span>
+                <span class="text-xs font-bold text-rojo-700">${item.fecha}</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mt-1">${item.titulo}</h4>
+              <p class="text-xs text-slate-600 mt-0.5">📍 ${item.lugar}</p>
+            </div>
+            <button type="button" data-del-ev="${item.idx}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer px-1">✕</button>
           </div>
-        </div>
-      `).join('');
-    }
+        `).join('');
 
-    window.borrarFoto = function(i) {
-      fotos.splice(i, 1);
-      guardar('ge_fotos_v6', fotos);
-      pintarFotos();
-    };
+        cont.querySelectorAll('[data-del-ev]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-del-ev'));
+            agenda.splice(idx, 1);
+            guardar('ge_agenda_v8', agenda);
+            pintarAgenda();
+          });
+        });
+      }
 
-    function comprimirFoto(archivo) {
-      return new Promise((resolve) => {
+      document.getElementById('filtroMes').addEventListener('change', pintarAgenda);
+
+      document.getElementById('formAgenda').addEventListener('submit', (e) => {
+        e.preventDefault();
+        agenda.push({
+          fecha: document.getElementById('agFecha').value.trim(),
+          mes: document.getElementById('agMes').value,
+          titulo: document.getElementById('agTitulo').value.trim(),
+          lugar: document.getElementById('agLugar').value.trim()
+        });
+        guardar('ge_agenda_v8', agenda);
+        pintarAgenda();
+        e.target.reset();
+      });
+
+      function pintarDocs() {
+        const cont = document.getElementById('listaDocs');
+        cont.innerHTML = docs.map((d, i) => `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-azul-950 truncate">${d.nombre}</p>
+              <span class="text-[11px] text-slate-500">${d.fecha}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${d.url}" download="${d.nombre}" class="px-3 py-1 rounded-lg bg-azul-100 text-azul-900 text-xs font-bold">Descargar</a>
+              <button type="button" data-del-doc="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>
+            </div>
+          </div>
+        `).join('');
+
+        cont.querySelectorAll('[data-del-doc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-del-doc'));
+            docs.splice(idx, 1);
+            guardar('ge_docs_v8', docs);
+            pintarDocs();
+          });
+        });
+      }
+
+      document.getElementById('formDoc').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('docNombre').value.trim();
+        const archivo = document.getElementById('docArchivo').files[0];
+        if (!archivo) return;
+
         const lector = new FileReader();
         lector.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const escala = Math.min(1, 800 / img.width);
-            canvas.width = Math.round(img.width * escala);
-            canvas.height = Math.round(img.height * escala);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.7));
-          };
-          img.src = ev.target.result;
+          docs.unshift({
+            nombre: `${nombre} (${archivo.name})`,
+            fecha: new Date().toLocaleDateString('es-GT'),
+            url: ev.target.result
+          });
+          guardar('ge_docs_v8', docs);
+          pintarDocs();
+          e.target.reset();
         };
         lector.readAsDataURL(archivo);
       });
-    }
 
-    document.getElementById('btnToggleFoto').addEventListener('click', () => {
-      document.getElementById('formFoto').classList.toggle('hidden');
-    });
+      function actualizarSesion() {
+        let sesion = null;
+        try { sesion = JSON.parse(sessionStorage.getItem('ge_sesion_activa') || 'null'); } catch {}
+        const activa = Boolean(sesion);
+        document.getElementById('panel-lideres').classList.toggle('hidden', !activa);
+        document.getElementById('btnLogin').classList.toggle('hidden', activa);
+        document.getElementById('btnLogout').classList.toggle('hidden', !activa);
+        document.getElementById('navPanel').classList.toggle('hidden', !activa);
 
-    document.getElementById('btnCancelarFoto').addEventListener('click', () => {
-      document.getElementById('formFoto').classList.add('hidden');
-    });
-
-    document.getElementById('formFoto').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const titulo = document.getElementById('fotoTitulo').value.trim();
-      const lugar = document.getElementById('fotoLugar').value.trim();
-      const archivo = document.getElementById('fotoArchivo').files[0];
-      if (!archivo) return;
-
-      const url = await comprimirFoto(archivo);
-      fotos.unshift({ titulo, lugar, url });
-      if (!guardar('ge_fotos_v6', fotos)) {
-        fotos.shift();
-        alert('Imagen muy pesada para guardar en el navegador. Prueba con otra foto.');
-        return;
+        const badge = document.getElementById('badgeUsuario');
+        if (activa) {
+          badge.textContent = `${sesion.nombre} (${sesion.rol})`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
       }
-      pintarFotos();
-      e.target.reset();
-      document.getElementById('formFoto').classList.add('hidden');
-    });
 
-    function pintarAgenda() {
-      const mesFiltro = document.getElementById('filtroMes').value;
-      const cont = document.getElementById('listaAgenda');
-      const filtrados = agenda
-        .map((item, idx) => ({ ...item, idx }))
-        .filter(item => mesFiltro === 'TODOS' || item.mes === mesFiltro);
+      const tabIngresar = document.getElementById('tabIngresar');
+      const tabRegistrar = document.getElementById('tabRegistrar');
+      const formLogin = document.getElementById('formLogin');
+      const formRegistro = document.getElementById('formRegistro');
 
-      cont.innerHTML = filtrados.map(item => `
-        <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-rojo-600">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-azul-100 text-azul-900 text-[11px] font-bold uppercase">${item.mes}</span>
-              <span class="text-xs font-bold text-rojo-700">${item.fecha}</span>
-            </div>
-            <h4 class="font-bold text-slate-900 text-sm mt-1">${item.titulo}</h4>
-            <p class="text-xs text-slate-600 mt-0.5">📍 ${item.lugar}</p>
-          </div>
-          <button type="button" onclick="borrarEvento(${item.idx})" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer px-1">✕</button>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('filtroMes').addEventListener('change', pintarAgenda);
-
-    window.borrarEvento = function(i) {
-      agenda.splice(i, 1);
-      guardar('ge_agenda_v6', agenda);
-      pintarAgenda();
-    };
-
-    document.getElementById('formAgenda').addEventListener('submit', (e) => {
-      e.preventDefault();
-      agenda.push({
-        fecha: document.getElementById('agFecha').value.trim(),
-        mes: document.getElementById('agMes').value,
-        titulo: document.getElementById('agTitulo').value.trim(),
-        lugar: document.getElementById('agLugar').value.trim()
+      tabIngresar.addEventListener('click', () => {
+        formLogin.classList.remove('hidden');
+        formRegistro.classList.add('hidden');
+        tabIngresar.classList.add('border-rojo-600', 'text-azul-950');
+        tabIngresar.classList.remove('border-transparent', 'text-slate-400');
+        tabRegistrar.classList.remove('border-rojo-600', 'text-azul-950');
+        tabRegistrar.classList.add('border-transparent', 'text-slate-400');
       });
-      guardar('ge_agenda_v6', agenda);
-      pintarAgenda();
-      e.target.reset();
-    });
 
-    function pintarDocs() {
-      const cont = document.getElementById('listaDocs');
-      cont.innerHTML = docs.map((d, i) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="min-w-0">
-            <p class="text-sm font-semibold text-azul-950 truncate">${d.nombre}</p>
-            <span class="text-[11px] text-slate-500">${d.fecha}</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a href="${d.url}" download="${d.nombre}" class="px-3 py-1 rounded-lg bg-azul-100 text-azul-900 text-xs font-bold">Descargar</a>
-            <button type="button" onclick="borrarDoc(${i})" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
+      tabRegistrar.addEventListener('click', () => {
+        formRegistro.classList.remove('hidden');
+        formLogin.classList.add('hidden');
+        tabRegistrar.classList.add('border-rojo-600', 'text-azul-950');
+        tabRegistrar.classList.remove('border-transparent', 'text-slate-400');
+        tabIngresar.classList.remove('border-rojo-600', 'text-azul-950');
+        tabIngresar.classList.add('border-transparent', 'text-slate-400');
+      });
 
-    window.borrarDoc = function(i) {
-      docs.splice(i, 1);
-      guardar('ge_docs_v6', docs);
-      pintarDocs();
-    };
+      document.getElementById('btnLogin').addEventListener('click', () => {
+        document.getElementById('loginError').classList.add('hidden');
+        document.getElementById('regMensaje').classList.add('hidden');
+        document.getElementById('modalLogin').classList.remove('hidden');
+      });
 
-    document.getElementById('formDoc').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById('docNombre').value.trim();
-      const archivo = document.getElementById('docArchivo').files[0];
-      if (!archivo) return;
-
-      const lector = new FileReader();
-      lector.onload = (ev) => {
-        docs.unshift({
-          nombre: `${nombre} (${archivo.name})`,
-          fecha: new Date().toLocaleDateString('es-GT'),
-          url: ev.target.result
-        });
-        guardar('ge_docs_v6', docs);
-        pintarDocs();
-        e.target.reset();
-      };
-      lector.readAsDataURL(archivo);
-    });
-
-    function actualizarSesion() {
-      const sesion = JSON.parse(sessionStorage.getItem('ge_sesion_activa') || 'null');
-      const activa = Boolean(sesion);
-      document.getElementById('panel-lideres').classList.toggle('hidden', !activa);
-      document.getElementById('btnLogin').classList.toggle('hidden', activa);
-      document.getElementById('btnLogout').classList.toggle('hidden', !activa);
-      document.getElementById('navPanel').classList.toggle('hidden', !activa);
-
-      const badge = document.getElementById('badgeUsuario');
-      if (activa) {
-        badge.textContent = `${sesion.nombre} (${sesion.rol})`;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    const tabIngresar = document.getElementById('tabIngresar');
-    const tabRegistrar = document.getElementById('tabRegistrar');
-    const formLogin = document.getElementById('formLogin');
-    const formRegistro = document.getElementById('formRegistro');
-
-    tabIngresar.addEventListener('click', () => {
-      formLogin.classList.remove('hidden');
-      formRegistro.classList.add('hidden');
-      tabIngresar.classList.add('border-rojo-600', 'text-azul-950');
-      tabIngresar.classList.remove('border-transparent', 'text-slate-400');
-      tabRegistrar.classList.remove('border-rojo-600', 'text-azul-950');
-      tabRegistrar.classList.add('border-transparent', 'text-slate-400');
-    });
-
-    tabRegistrar.addEventListener('click', () => {
-      formRegistro.classList.remove('hidden');
-      formLogin.classList.add('hidden');
-      tabRegistrar.classList.add('border-rojo-600', 'text-azul-950');
-      tabRegistrar.classList.remove('border-transparent', 'text-slate-400');
-      tabIngresar.classList.remove('border-rojo-600', 'text-azul-950');
-      tabIngresar.classList.add('border-transparent', 'text-slate-400');
-    });
-
-    document.getElementById('btnLogin').addEventListener('click', () => {
-      document.getElementById('loginError').classList.add('hidden');
-      document.getElementById('regMensaje').classList.add('hidden');
-      document.getElementById('modalLogin').classList.remove('hidden');
-    });
-
-    document.getElementById('btnCerrarModal').addEventListener('click', () => {
-      document.getElementById('modalLogin').classList.add('hidden');
-    });
-
-    formLogin.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const u = document.getElementById('loginUsuario').value.trim().toLowerCase();
-      const p = document.getElementById('loginClave').value.trim();
-      const encontrado = usuarios.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
-
-      if (encontrado) {
-        sessionStorage.setItem('ge_sesion_activa', JSON.stringify(encontrado));
+      document.getElementById('btnCerrarModal').addEventListener('click', () => {
         document.getElementById('modalLogin').classList.add('hidden');
-        formLogin.reset();
+      });
+
+      formLogin.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('loginUsuario').value.trim().toLowerCase();
+        const p = document.getElementById('loginClave').value.trim();
+        const encontrado = usuarios.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
+
+        if (encontrado) {
+          sessionStorage.setItem('ge_sesion_activa', JSON.stringify(encontrado));
+          document.getElementById('modalLogin').classList.add('hidden');
+          formLogin.reset();
+          actualizarSesion();
+          document.getElementById('panel-lideres').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          document.getElementById('loginError').classList.remove('hidden');
+        }
+      });
+
+      formRegistro.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('regNombre').value.trim();
+        const user = document.getElementById('regUsuario').value.trim().toLowerCase();
+        const pass = document.getElementById('regClave').value.trim();
+        const llave = document.getElementById('regLlave').value.trim();
+        const msg = document.getElementById('regMensaje');
+
+        if (llave !== LLAVE_CREADOR) {
+          msg.textContent = 'Llave de credencial inválida. Solo el creador puede autorizar registros.';
+          msg.className = 'text-xs font-semibold text-rojo-600';
+          msg.classList.remove('hidden');
+          return;
+        }
+
+        if (usuarios.some(acc => acc.user.toLowerCase() === user)) {
+          msg.textContent = 'Ese nombre de usuario ya está registrado.';
+          msg.className = 'text-xs font-semibold text-rojo-600';
+          msg.classList.remove('hidden');
+          return;
+        }
+
+        const nuevoLider = { nombre, user, pass, rol: 'Líder' };
+        usuarios.push(nuevoLider);
+        guardar('ge_usuarios_v8', usuarios);
+        sessionStorage.setItem('ge_sesion_activa', JSON.stringify(nuevoLider));
+
+        formRegistro.reset();
+        document.getElementById('modalLogin').classList.add('hidden');
         actualizarSesion();
         document.getElementById('panel-lideres').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        document.getElementById('loginError').classList.remove('hidden');
-      }
-    });
+      });
 
-    formRegistro.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById('regNombre').value.trim();
-      const user = document.getElementById('regUsuario').value.trim().toLowerCase();
-      const pass = document.getElementById('regClave').value.trim();
-      const llave = document.getElementById('regLlave').value.trim();
-      const msg = document.getElementById('regMensaje');
-
-      if (llave !== LLAVE_CREADOR) {
-        msg.textContent = 'Llave de credencial inválida. Solo el creador puede autorizar registros.';
-        msg.className = 'text-xs font-semibold text-rojo-600';
-        msg.classList.remove('hidden');
-        return;
+      function cerrarSesion() {
+        sessionStorage.removeItem('ge_sesion_activa');
+        actualizarSesion();
       }
 
-      if (usuarios.some(acc => acc.user.toLowerCase() === user)) {
-        msg.textContent = 'Ese nombre de usuario ya está registrado.';
-        msg.className = 'text-xs font-semibold text-rojo-600';
-        msg.classList.remove('hidden');
-        return;
-      }
+      document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
+      document.getElementById('btnSalirPanel').addEventListener('click', cerrarSesion);
 
-      const nuevoLider = { nombre, user, pass, rol: 'Líder' };
-      usuarios.push(nuevoLider);
-      guardar('ge_usuarios_v6', usuarios);
-      sessionStorage.setItem('ge_sesion_activa', JSON.stringify(nuevoLider));
-
-      formRegistro.reset();
-      document.getElementById('modalLogin').classList.add('hidden');
+      pintarFotos();
+      pintarAgenda();
+      pintarDocs();
       actualizarSesion();
-      document.getElementById('panel-lideres').scrollIntoView({ behavior: 'smooth' });
     });
-
-    function cerrarSesion() {
-      sessionStorage.removeItem('ge_sesion_activa');
-      actualizarSesion();
-    }
-
-    document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
-    document.getElementById('btnSalirPanel').addEventListener('click', cerrarSesion);
-
-    pintarFotos();
-    pintarAgenda();
-    pintarDocs();
-    actualizarSesion();
   </script>
 </body>
 </html>
