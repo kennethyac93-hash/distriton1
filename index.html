@@ -22,8 +22,8 @@
   <style>
     .portada-juvenil {
       background:
-        radial-gradient(circle at 20% 20%, rgba(200, 16, 46, 0.34), transparent 45%),
-        radial-gradient(circle at 80% 25%, rgba(29, 78, 216, 0.42), transparent 48%),
+        radial-gradient(circle at 20% 20%, rgba(200, 16, 46, 0.36), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(29, 78, 216, 0.44), transparent 48%),
         linear-gradient(160deg, #051329 0%, #0B2C5F 55%, #19091A 100%);
     }
   </style>
@@ -55,7 +55,7 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <span id="badgeUsuario" class="hidden text-xs font-semibold text-blue-200 bg-white/10 px-3 py-1 rounded-full"></span>
+        <span id="badgeUsuario" class="hidden text-xs font-semibold text-amber-300 bg-white/10 border border-amber-300/30 px-3 py-1 rounded-full"></span>
         <button id="btnLogin" type="button" class="px-4 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold transition cursor-pointer shadow">
           Acceso Líderes
         </button>
@@ -66,26 +66,30 @@
     </div>
   </header>
 
-  <!-- PORTADA CENTRADA JUVENIL -->
+  <!-- PORTADA CENTRADA JUVENIL + CONTADOR REGRESIVO -->
   <section id="inicio" class="portada-juvenil text-white relative overflow-hidden">
-    <div class="max-w-5xl mx-auto px-4 py-20 md:py-28 text-center relative z-10">
-      <div class="mb-7 flex justify-center">
-        <div class="p-1.5 rounded-full bg-gradient-to-tr from-rojo-600 via-white/80 to-azul-800 shadow-2xl shadow-black/50">
+    <div class="max-w-5xl mx-auto px-4 py-20 md:py-24 text-center relative z-10">
+      <div class="mb-6 flex justify-center">
+        <div id="heroLogoWrap" class="p-1.5 rounded-full bg-gradient-to-tr from-rojo-600 via-white/80 to-azul-800 shadow-2xl shadow-black/50">
           <img
             src="logo-ge.jpg"
             alt="Generación Emergente Distrito Norte 1 Cantel"
-            onerror="this.parentElement.style.display='none';"
-            class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover bg-white"
+            onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');"
+            class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover bg-white"
           />
+          <div id="heroLogoFallback" class="hidden w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-azul-950 border-4 border-white/80 flex flex-col items-center justify-center text-center px-3">
+            <span class="text-3xl sm:text-4xl font-black tracking-tight text-white">GE</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200 mt-1">Distrito Norte 1 Cantel</span>
+          </div>
         </div>
       </div>
 
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-widest text-blue-100 mb-6 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-widest text-blue-100 mb-5 shadow-sm">
         <span class="w-2 h-2 rounded-full bg-rojo-500 animate-ping"></span>
         <span>Distrito Norte 1 Cantel • Quetzaltenango</span>
       </div>
 
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.06] mb-6">
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.06] mb-5">
         GENERACIÓN
         <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-white to-rose-300">
           EMERGENTE
@@ -96,11 +100,42 @@
         Una juventud encendida por Cristo, en unidad, propósito y acción en el <strong class="text-white font-bold">Distrito Norte 1 Cantel</strong>.
       </p>
 
-      <div class="flex flex-wrap justify-center gap-2 mb-10 text-xs font-bold uppercase tracking-wider">
-        <span class="px-3.5 py-1.5 rounded-full bg-azul-900/80 border border-blue-300/25 text-blue-100">Conquista</span>
-        <span class="px-3.5 py-1.5 rounded-full bg-rojo-700/75 border border-rose-300/25 text-rose-100">Clamor Juvenil</span>
-        <span class="px-3.5 py-1.5 rounded-full bg-azul-900/80 border border-blue-300/25 text-blue-100">Go Day</span>
-        <span class="px-3.5 py-1.5 rounded-full bg-rojo-700/75 border border-rose-300/25 text-rose-100">Campamento Regional</span>
+      <!-- TARJETA DE ACTIVIDAD ESPECIAL (ESTILO GOODAY) + CONTADOR REGRESIVO -->
+      <div class="max-w-2xl mx-auto mb-9 rounded-2xl bg-slate-950/65 border border-rose-300/30 backdrop-blur-md p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-rojo-600 text-white text-[11px] font-extrabold uppercase tracking-wider">
+            Edición Especial • Estilo Gooday
+          </span>
+          <span id="heroEventoFecha" class="px-3 py-1 rounded-full bg-white/10 text-blue-100 text-xs font-semibold">
+            3, 4 y 5 Diciembre
+          </span>
+        </div>
+
+        <h2 id="heroEventoTitulo" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+          Campamento Regional
+        </h2>
+        <p id="heroEventoLugar" class="text-xs sm:text-sm text-rose-200 mt-1">
+          📍 Regional • Distrito Norte 1 Cantel
+        </p>
+
+        <div id="contadorRegresivo" class="grid grid-cols-4 gap-2 sm:gap-3 mt-5 max-w-md mx-auto">
+          <div class="rounded-xl bg-white/10 border border-white/15 py-2.5 px-2">
+            <span id="cdDias" class="block text-2xl sm:text-3xl font-black text-white">00</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Días</span>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 py-2.5 px-2">
+            <span id="cdHoras" class="block text-2xl sm:text-3xl font-black text-white">00</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Horas</span>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 py-2.5 px-2">
+            <span id="cdMinutos" class="block text-2xl sm:text-3xl font-black text-white">00</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Min</span>
+          </div>
+          <div class="rounded-xl bg-rojo-600/90 border border-rose-300/30 py-2.5 px-2">
+            <span id="cdSegundos" class="block text-2xl sm:text-3xl font-black text-white">00</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-100">Seg</span>
+          </div>
+        </div>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -162,7 +197,7 @@
       <form id="formFoto" class="hidden mb-10 bg-slate-50 p-6 rounded-2xl border border-slate-200 grid sm:grid-cols-3 gap-4 items-end">
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Actividad</label>
-          <input id="fotoTitulo" type="text" required placeholder="Ej. Confraternidad Juvenil" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <input id="fotoTitulo" type="text" required placeholder="Ej. Gooday / Confraternidad" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Fecha / Lugar</label>
@@ -182,14 +217,14 @@
     </div>
   </section>
 
-  <!-- PANEL EXCLUSIVO DE LÍDERES -->
+  <!-- PANEL PRIVADO DE ADMINISTRACIÓN -->
   <section id="panel-lideres" class="hidden py-16 md:py-20 bg-azul-950 text-white">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/15 mb-10">
         <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-rojo-600/25 border border-rojo-600/50 text-rose-200 text-xs font-bold uppercase">Área Privada de Líderes</span>
-          <h2 class="text-3xl font-extrabold mt-2">Calendario G.E. y Documentación</h2>
-          <p class="text-xs text-blue-200 mt-1">Programación oficial del Distrito Norte 1 Cantel</p>
+          <span class="inline-block px-3 py-1 rounded-full bg-rojo-600/25 border border-rojo-600/50 text-rose-200 text-xs font-bold uppercase">Panel Privado • Acceso Exclusivo Creador</span>
+          <h2 class="text-3xl font-extrabold mt-2">Calendario G.E., Eventos Especiales y Documentación</h2>
+          <p class="text-xs text-blue-200 mt-1">Las actividades que no son reuniones distritales se publican como Gooday con contador regresivo</p>
         </div>
         <button id="btnSalirPanel" type="button" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase border border-white/20 cursor-pointer self-start">
           Cerrar Sesión
@@ -197,27 +232,34 @@
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8">
-        <!-- AGENDA DE LÍDERES -->
+        <!-- AGENDA DE ACTIVIDADES -->
         <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 class="text-xl font-bold text-azul-950">Calendario G.E. — Distrito Norte 1 Cantel</h3>
-            <select id="filtroMes" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-azul-950 bg-slate-50">
-              <option value="TODOS">Todos los meses</option>
-              <option value="Enero">Enero</option>
-              <option value="Febrero">Febrero</option>
-              <option value="Abril">Abril</option>
-              <option value="Mayo">Mayo</option>
-              <option value="Junio">Junio</option>
-              <option value="Julio">Julio</option>
-              <option value="Agosto">Agosto</option>
-              <option value="Septiembre">Septiembre</option>
-              <option value="Octubre">Octubre</option>
-              <option value="Diciembre">Diciembre</option>
-            </select>
+            <div class="flex items-center gap-2">
+              <select id="filtroTipo" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-rojo-700 bg-rojo-50/50">
+                <option value="TODOS">Todos los tipos</option>
+                <option value="ESPECIAL">Solo estilo Gooday (No reunión distrital)</option>
+                <option value="REUNION">Solo reuniones distritales</option>
+              </select>
+              <select id="filtroMes" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-azul-950 bg-slate-50">
+                <option value="TODOS">Todos los meses</option>
+                <option value="Enero">Enero</option>
+                <option value="Febrero">Febrero</option>
+                <option value="Abril">Abril</option>
+                <option value="Mayo">Mayo</option>
+                <option value="Junio">Junio</option>
+                <option value="Julio">Julio</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Septiembre">Septiembre</option>
+                <option value="Octubre">Octubre</option>
+                <option value="Diciembre">Diciembre</option>
+              </select>
+            </div>
           </div>
 
           <form id="formAgenda" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5 grid sm:grid-cols-2 gap-3">
-            <input id="agFecha" type="text" required placeholder="Fecha (Ej. 15 Noviembre)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="agFecha" type="text" required placeholder="Fecha visible (Ej. 15 Mayo)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <select id="agMes" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
               <option value="Enero">Enero</option>
               <option value="Febrero">Febrero</option>
@@ -232,14 +274,21 @@
               <option value="Noviembre">Noviembre</option>
               <option value="Diciembre">Diciembre</option>
             </select>
-            <input id="agTitulo" type="text" required placeholder="Actividad (Ej. Reunión de trabajo)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+
+            <input id="agTitulo" type="text" required placeholder="Actividad (Ej. Gooday / Campamento)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <select id="agTipo" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-medium">
+              <option value="ESPECIAL">No es reunión distrital (Publicar como Gooday)</option>
+              <option value="REUNION">Reunión distrital</option>
+            </select>
+
+            <input id="agLugar" type="text" required placeholder="Lugar / Hora / Alcance" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <div class="flex gap-2">
-              <input id="agLugar" type="text" required placeholder="Lugar / Hora / Alcance" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-              <button type="submit" class="px-4 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer">Agregar</button>
+              <input id="agObjetivo" type="datetime-local" title="Fecha y hora para el contador regresivo" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+              <button type="submit" class="px-4 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer shrink-0">Agregar</button>
             </div>
           </form>
 
-          <div id="listaAgenda" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+          <div id="listaAgenda" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
         </div>
 
         <!-- DOCUMENTACIÓN -->
@@ -272,15 +321,13 @@
     </div>
   </footer>
 
-  <!-- MODAL DE LOGIN Y REGISTRO CON LLAVE DE CREADOR -->
+  <!-- MODAL DE LOGIN EXCLUSIVO PARA EL CREADOR -->
   <div id="modalLogin" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-t-rojo-600 relative">
       <button id="btnCerrarModal" type="button" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 font-bold px-2 py-1 cursor-pointer">✕</button>
 
-      <div class="flex border-b border-slate-200 mb-4">
-        <button id="tabIngresar" type="button" class="flex-1 py-2 text-xs font-bold uppercase border-b-2 border-rojo-600 text-azul-950 cursor-pointer">Iniciar Sesión</button>
-        <button id="tabRegistrar" type="button" class="flex-1 py-2 text-xs font-bold uppercase border-b-2 border-transparent text-slate-400 hover:text-slate-700 cursor-pointer">Registrar Líder</button>
-      </div>
+      <h3 class="text-xl font-extrabold text-azul-950 mb-1">Acceso de Creador</h3>
+      <p class="text-xs text-slate-500 mb-4">Ingreso privado para administrar el calendario, eventos Gooday y documentos.</p>
 
       <form id="formLogin" class="space-y-3">
         <div>
@@ -291,41 +338,16 @@
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Contraseña</label>
           <input id="loginClave" type="password" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
-        <p id="loginError" class="hidden text-xs font-semibold text-rojo-600">Usuario o contraseña incorrectos.</p>
+        <p id="loginError" class="hidden text-xs font-semibold text-rojo-600">Credenciales incorrectas.</p>
         <button type="submit" class="w-full py-2.5 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer">Ingresar</button>
-      </form>
-
-      <form id="formRegistro" class="hidden space-y-3">
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nombre del Líder</label>
-          <input id="regNombre" type="text" required placeholder="Ej. Juan Pérez" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nuevo Usuario</label>
-          <input id="regUsuario" type="text" required placeholder="Ej. juanperez" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nueva Contraseña</label>
-          <input id="regClave" type="password" required placeholder="Crea tu contraseña" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-rojo-700 mb-1">Llave de Credencial (Creador)</label>
-          <input id="regLlave" type="password" required placeholder="Solicita la llave al creador" class="w-full px-3 py-2 rounded-lg border border-rojo-600/50 bg-rojo-50/40 text-sm" />
-        </div>
-        <p id="regMensaje" class="hidden text-xs font-semibold"></p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold cursor-pointer">Crear Cuenta de Líder</button>
       </form>
     </div>
   </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const LLAVE_CREADOR = 'CANTEL-CREADOR-2026';
-
-      const usuariosBase = [
-        { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'Creador' },
-        { nombre: 'Directiva G.E.', user: 'lideres', pass: 'cantel2026', rol: 'Líder' }
-      ];
+      // CREDENCIAL EXCLUSIVA DEL CREADOR
+      const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026' };
 
       const fotosBase = [
         { titulo: 'Confraternidad Juvenil', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80' },
@@ -333,23 +355,25 @@
         { titulo: 'Reunión de Líderes', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80' }
       ];
 
+      // tipo: 'ESPECIAL' = no es reunión distrital (se publica como Gooday con contador regresivo)
+      // tipo: 'REUNION' = reunión distrital
       const agendaBase = [
-        { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am' },
-        { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel' },
-        { mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital' },
-        { mes: 'Abril', fecha: '13 Abril', titulo: '95 Aniversario', lugar: 'Territorial' },
-        { mes: 'Abril', fecha: '25 Abril', titulo: 'Reunión de trabajo', lugar: 'Shadai • 9:00 am' },
-        { mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel' },
-        { mes: 'Junio', fecha: '19 Junio', titulo: 'Retiro para hijos de pastores', lugar: 'Distrito Norte 1 Cantel' },
-        { mes: 'Julio', fecha: '11 Julio', titulo: 'Reunión de trabajo', lugar: 'Tzan juyub • 9:00 am' },
-        { mes: 'Julio', fecha: '31 Julio', titulo: 'Masiva', lugar: 'Distrital' },
-        { mes: 'Agosto', fecha: '22 Agosto', titulo: 'Clamor Evangelístico', lugar: 'Xecam' },
-        { mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional' },
-        { mes: 'Septiembre', fecha: '4 Septiembre', titulo: 'Torneo de Destrezas', lugar: 'Lugar: P.' },
-        { mes: 'Octubre', fecha: '2 Octubre', titulo: 'Torneo Regional', lugar: 'Lugar y Hora: P.' },
-        { mes: 'Octubre', fecha: '23 Octubre', titulo: '1 día 1 millón', lugar: 'Distrito Norte 1 Cantel' },
-        { mes: 'Octubre', fecha: '31 Octubre', titulo: 'Convivio', lugar: 'Lugar y Hora pendiente' },
-        { mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional' }
+        { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am', tipo: 'REUNION', objetivo: '2026-01-24T09:00:00' },
+        { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-02-20T09:00:00' },
+        { mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital', tipo: 'ESPECIAL', objetivo: '2026-04-11T08:00:00' },
+        { mes: 'Abril', fecha: '13 Abril', titulo: '95 Aniversario', lugar: 'Territorial', tipo: 'ESPECIAL', objetivo: '2026-04-13T09:00:00' },
+        { mes: 'Abril', fecha: '25 Abril', titulo: 'Reunión de trabajo', lugar: 'Shadai • 9:00 am', tipo: 'REUNION', objetivo: '2026-04-25T09:00:00' },
+        { mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-05-15T08:00:00' },
+        { mes: 'Junio', fecha: '19 Junio', titulo: 'Retiro para hijos de pastores', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-06-19T08:00:00' },
+        { mes: 'Julio', fecha: '11 Julio', titulo: 'Reunión de trabajo', lugar: 'Tzan juyub • 9:00 am', tipo: 'REUNION', objetivo: '2026-07-11T09:00:00' },
+        { mes: 'Julio', fecha: '31 Julio', titulo: 'Masiva', lugar: 'Distrital', tipo: 'ESPECIAL', objetivo: '2026-07-31T18:00:00' },
+        { mes: 'Agosto', fecha: '22 Agosto', titulo: 'Clamor Evangelístico', lugar: 'Xecam', tipo: 'ESPECIAL', objetivo: '2026-08-22T17:00:00' },
+        { mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional', tipo: 'ESPECIAL', objetivo: '2026-08-28T09:00:00' },
+        { mes: 'Septiembre', fecha: '4 Septiembre', titulo: 'Torneo de Destrezas', lugar: 'Lugar: P.', tipo: 'ESPECIAL', objetivo: '2026-09-04T09:00:00' },
+        { mes: 'Octubre', fecha: '2 Octubre', titulo: 'Torneo Regional', lugar: 'Lugar y Hora: P.', tipo: 'ESPECIAL', objetivo: '2026-10-02T09:00:00' },
+        { mes: 'Octubre', fecha: '23 Octubre', titulo: '1 día 1 millón', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-10-23T08:00:00' },
+        { mes: 'Octubre', fecha: '31 Octubre', titulo: 'Convivio', lugar: 'Lugar y Hora pendiente', tipo: 'ESPECIAL', objetivo: '2026-10-31T10:00:00' },
+        { mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional', tipo: 'ESPECIAL', objetivo: '2026-12-03T09:00:00' }
       ];
 
       const docsBase = [
@@ -374,10 +398,60 @@
         }
       }
 
-      let usuarios = leer('ge_usuarios_v8', usuariosBase);
-      let fotos = leer('ge_fotos_v8', fotosBase);
-      let agenda = leer('ge_agenda_v8', agendaBase);
-      let docs = leer('ge_docs_v8', docsBase);
+      let fotos = leer('ge_fotos_v9', fotosBase);
+      let agenda = leer('ge_agenda_v9', agendaBase);
+      let docs = leer('ge_docs_v9', docsBase);
+      let eventoDestacadoIdx = Number(localStorage.getItem('ge_destacado_v9'));
+      if (Number.isNaN(eventoDestacadoIdx) || !agenda[eventoDestacadoIdx]) {
+        const idxCamp = agenda.findIndex(e => e.titulo.toLowerCase().includes('campamento'));
+        eventoDestacadoIdx = idxCamp >= 0 ? idxCamp : 0;
+      }
+
+      function calcularTiempoRestante(isoFecha) {
+        const objetivo = new Date(isoFecha).getTime();
+        if (Number.isNaN(objetivo)) return null;
+        const diff = objetivo - Date.now();
+        if (diff <= 0) {
+          return { pasado: true, dias: '00', horas: '00', minutos: '00', segundos: '00', texto: 'En curso o realizado' };
+        }
+        const totalSeg = Math.floor(diff / 1000);
+        const dias = Math.floor(totalSeg / 86400);
+        const horas = Math.floor((totalSeg % 86400) / 3600);
+        const minutos = Math.floor((totalSeg % 3600) / 60);
+        const segundos = totalSeg % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return {
+          pasado: false,
+          dias: pad(dias),
+          horas: pad(horas),
+          minutos: pad(minutos),
+          segundos: pad(segundos),
+          texto: `${dias}d ${pad(horas)}h ${pad(minutos)}m ${pad(segundos)}s`
+        };
+      }
+
+      function actualizarPortadaYContadores() {
+        const ev = agenda[eventoDestacadoIdx] || agenda[0];
+        if (ev) {
+          document.getElementById('heroEventoFecha').textContent = ev.fecha;
+          document.getElementById('heroEventoTitulo').textContent = ev.titulo;
+          document.getElementById('heroEventoLugar').textContent = `📍 ${ev.lugar} • ${ev.tipo === 'REUNION' ? 'Reunión Distrital' : 'Actividad Especial (Estilo Gooday)'}`;
+          const t = calcularTiempoRestante(ev.objetivo);
+          if (t) {
+            document.getElementById('cdDias').textContent = t.dias;
+            document.getElementById('cdHoras').textContent = t.horas;
+            document.getElementById('cdMinutos').textContent = t.minutos;
+            document.getElementById('cdSegundos').textContent = t.segundos;
+          }
+        }
+
+        document.querySelectorAll('[data-countdown-iso]').forEach(el => {
+          const t = calcularTiempoRestante(el.getAttribute('data-countdown-iso'));
+          if (t) {
+            el.textContent = t.pasado ? '🗓️ Fecha cumplida / en curso' : `⏳ Cuenta regresiva: ${t.texto}`;
+          }
+        });
+      }
 
       function pintarFotos() {
         const cont = document.getElementById('gridFotos');
@@ -399,7 +473,7 @@
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-del-foto'));
             fotos.splice(idx, 1);
-            guardar('ge_fotos_v8', fotos);
+            guardar('ge_fotos_v9', fotos);
             pintarFotos();
           });
         });
@@ -447,7 +521,7 @@
           return;
         }
         fotos.unshift({ titulo, lugar, url });
-        if (!guardar('ge_fotos_v8', fotos)) {
+        if (!guardar('ge_fotos_v9', fotos)) {
           fotos.shift();
           alert('El espacio local del navegador está lleno. Borra alguna foto anterior para subir otra.');
           return;
@@ -459,46 +533,99 @@
 
       function pintarAgenda() {
         const mesFiltro = document.getElementById('filtroMes').value;
+        const tipoFiltro = document.getElementById('filtroTipo').value;
         const cont = document.getElementById('listaAgenda');
+
         const filtrados = agenda
           .map((item, idx) => ({ ...item, idx }))
-          .filter(item => mesFiltro === 'TODOS' || item.mes === mesFiltro);
+          .filter(item => {
+            const pasaMes = mesFiltro === 'TODOS' || item.mes === mesFiltro;
+            const esEspecial = item.tipo !== 'REUNION';
+            const pasaTipo =
+              tipoFiltro === 'TODOS' ||
+              (tipoFiltro === 'ESPECIAL' && esEspecial) ||
+              (tipoFiltro === 'REUNION' && !esEspecial);
+            return pasaMes && pasaTipo;
+          });
 
-        cont.innerHTML = filtrados.map(item => `
-          <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-rojo-600">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-azul-100 text-azul-900 text-[11px] font-bold uppercase">${item.mes}</span>
-                <span class="text-xs font-bold text-rojo-700">${item.fecha}</span>
+        cont.innerHTML = filtrados.map(item => {
+          const esEspecial = item.tipo !== 'REUNION';
+          const esDestacado = item.idx === eventoDestacadoIdx;
+          return `
+            <div class="p-3.5 rounded-xl border ${esEspecial ? 'bg-gradient-to-r from-rojo-50/70 to-azul-50/60 border-rojo-600/35 border-l-4 border-l-rojo-600' : 'bg-slate-50 border-slate-200 border-l-4 border-l-azul-800'}">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-azul-100 text-azul-900 text-[11px] font-bold uppercase">${item.mes}</span>
+                    <span class="text-xs font-bold text-rojo-700">${item.fecha}</span>
+                    ${esEspecial
+                      ? '<span class="px-2 py-0.5 rounded-full bg-rojo-600 text-white text-[10px] font-extrabold uppercase">Estilo Gooday</span>'
+                      : '<span class="px-2 py-0.5 rounded-full bg-azul-900 text-white text-[10px] font-bold uppercase">Reunión Distrital</span>'}
+                    ${esDestacado ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">En Portada</span>' : ''}
+                  </div>
+                  <h4 class="font-bold text-slate-900 text-sm mt-1">${item.titulo}</h4>
+                  <p class="text-xs text-slate-600 mt-0.5">📍 ${item.lugar}</p>
+                  ${esEspecial && item.objetivo ? `<p data-countdown-iso="${item.objetivo}" class="text-[11px] font-bold text-rojo-700 mt-1"></p>` : ''}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-destacar-ev="${item.idx}" class="px-2.5 py-1 rounded-lg ${esDestacado ? 'bg-amber-400 text-slate-950' : 'bg-azul-100 hover:bg-azul-200 text-azul-950'} text-[11px] font-bold cursor-pointer">
+                    ${esDestacado ? 'Activo' : 'Contador'}
+                  </button>
+                  <button type="button" data-del-ev="${item.idx}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer px-1">✕</button>
+                </div>
               </div>
-              <h4 class="font-bold text-slate-900 text-sm mt-1">${item.titulo}</h4>
-              <p class="text-xs text-slate-600 mt-0.5">📍 ${item.lugar}</p>
             </div>
-            <button type="button" data-del-ev="${item.idx}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer px-1">✕</button>
-          </div>
-        `).join('');
+          `;
+        }).join('');
+
+        cont.querySelectorAll('[data-destacar-ev]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            eventoDestacadoIdx = Number(btn.getAttribute('data-destacar-ev'));
+            localStorage.setItem('ge_destacado_v9', String(eventoDestacadoIdx));
+            pintarAgenda();
+            actualizarPortadaYContadores();
+          });
+        });
 
         cont.querySelectorAll('[data-del-ev]').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-del-ev'));
             agenda.splice(idx, 1);
-            guardar('ge_agenda_v8', agenda);
+            if (eventoDestacadoIdx >= agenda.length) eventoDestacadoIdx = 0;
+            localStorage.setItem('ge_destacado_v9', String(eventoDestacadoIdx));
+            guardar('ge_agenda_v9', agenda);
             pintarAgenda();
+            actualizarPortadaYContadores();
           });
         });
+
+        actualizarPortadaYContadores();
       }
 
       document.getElementById('filtroMes').addEventListener('change', pintarAgenda);
+      document.getElementById('filtroTipo').addEventListener('change', pintarAgenda);
 
       document.getElementById('formAgenda').addEventListener('submit', (e) => {
         e.preventDefault();
+        const tipo = document.getElementById('agTipo').value;
+        const objetivoInput = document.getElementById('agObjetivo').value;
+        const objetivo = objetivoInput ? new Date(objetivoInput).toISOString() : new Date(Date.now() + 7 * 86400000).toISOString();
+
         agenda.push({
           fecha: document.getElementById('agFecha').value.trim(),
           mes: document.getElementById('agMes').value,
           titulo: document.getElementById('agTitulo').value.trim(),
-          lugar: document.getElementById('agLugar').value.trim()
+          tipo,
+          lugar: document.getElementById('agLugar').value.trim(),
+          objetivo
         });
-        guardar('ge_agenda_v8', agenda);
+
+        if (tipo === 'ESPECIAL') {
+          eventoDestacadoIdx = agenda.length - 1;
+          localStorage.setItem('ge_destacado_v9', String(eventoDestacadoIdx));
+        }
+
+        guardar('ge_agenda_v9', agenda);
         pintarAgenda();
         e.target.reset();
       });
@@ -522,7 +649,7 @@
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-del-doc'));
             docs.splice(idx, 1);
-            guardar('ge_docs_v8', docs);
+            guardar('ge_docs_v9', docs);
             pintarDocs();
           });
         });
@@ -541,7 +668,7 @@
             fecha: new Date().toLocaleDateString('es-GT'),
             url: ev.target.result
           });
-          guardar('ge_docs_v8', docs);
+          guardar('ge_docs_v9', docs);
           pintarDocs();
           e.target.reset();
         };
@@ -550,8 +677,8 @@
 
       function actualizarSesion() {
         let sesion = null;
-        try { sesion = JSON.parse(sessionStorage.getItem('ge_sesion_activa') || 'null'); } catch {}
-        const activa = Boolean(sesion);
+        try { sesion = JSON.parse(sessionStorage.getItem('ge_sesion_creador') || 'null'); } catch {}
+        const activa = Boolean(sesion && sesion.user === CREADOR.user);
         document.getElementById('panel-lideres').classList.toggle('hidden', !activa);
         document.getElementById('btnLogin').classList.toggle('hidden', activa);
         document.getElementById('btnLogout').classList.toggle('hidden', !activa);
@@ -559,39 +686,17 @@
 
         const badge = document.getElementById('badgeUsuario');
         if (activa) {
-          badge.textContent = `${sesion.nombre} (${sesion.rol})`;
+          badge.textContent = sesion.nombre;
           badge.classList.remove('hidden');
         } else {
           badge.classList.add('hidden');
         }
       }
 
-      const tabIngresar = document.getElementById('tabIngresar');
-      const tabRegistrar = document.getElementById('tabRegistrar');
       const formLogin = document.getElementById('formLogin');
-      const formRegistro = document.getElementById('formRegistro');
-
-      tabIngresar.addEventListener('click', () => {
-        formLogin.classList.remove('hidden');
-        formRegistro.classList.add('hidden');
-        tabIngresar.classList.add('border-rojo-600', 'text-azul-950');
-        tabIngresar.classList.remove('border-transparent', 'text-slate-400');
-        tabRegistrar.classList.remove('border-rojo-600', 'text-azul-950');
-        tabRegistrar.classList.add('border-transparent', 'text-slate-400');
-      });
-
-      tabRegistrar.addEventListener('click', () => {
-        formRegistro.classList.remove('hidden');
-        formLogin.classList.add('hidden');
-        tabRegistrar.classList.add('border-rojo-600', 'text-azul-950');
-        tabRegistrar.classList.remove('border-transparent', 'text-slate-400');
-        tabIngresar.classList.remove('border-rojo-600', 'text-azul-950');
-        tabIngresar.classList.add('border-transparent', 'text-slate-400');
-      });
 
       document.getElementById('btnLogin').addEventListener('click', () => {
         document.getElementById('loginError').classList.add('hidden');
-        document.getElementById('regMensaje').classList.add('hidden');
         document.getElementById('modalLogin').classList.remove('hidden');
       });
 
@@ -603,10 +708,9 @@
         e.preventDefault();
         const u = document.getElementById('loginUsuario').value.trim().toLowerCase();
         const p = document.getElementById('loginClave').value.trim();
-        const encontrado = usuarios.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
 
-        if (encontrado) {
-          sessionStorage.setItem('ge_sesion_activa', JSON.stringify(encontrado));
+        if (u === CREADOR.user && p === CREADOR.pass) {
+          sessionStorage.setItem('ge_sesion_creador', JSON.stringify(CREADOR));
           document.getElementById('modalLogin').classList.add('hidden');
           formLogin.reset();
           actualizarSesion();
@@ -616,41 +720,8 @@
         }
       });
 
-      formRegistro.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nombre = document.getElementById('regNombre').value.trim();
-        const user = document.getElementById('regUsuario').value.trim().toLowerCase();
-        const pass = document.getElementById('regClave').value.trim();
-        const llave = document.getElementById('regLlave').value.trim();
-        const msg = document.getElementById('regMensaje');
-
-        if (llave !== LLAVE_CREADOR) {
-          msg.textContent = 'Llave de credencial inválida. Solo el creador puede autorizar registros.';
-          msg.className = 'text-xs font-semibold text-rojo-600';
-          msg.classList.remove('hidden');
-          return;
-        }
-
-        if (usuarios.some(acc => acc.user.toLowerCase() === user)) {
-          msg.textContent = 'Ese nombre de usuario ya está registrado.';
-          msg.className = 'text-xs font-semibold text-rojo-600';
-          msg.classList.remove('hidden');
-          return;
-        }
-
-        const nuevoLider = { nombre, user, pass, rol: 'Líder' };
-        usuarios.push(nuevoLider);
-        guardar('ge_usuarios_v8', usuarios);
-        sessionStorage.setItem('ge_sesion_activa', JSON.stringify(nuevoLider));
-
-        formRegistro.reset();
-        document.getElementById('modalLogin').classList.add('hidden');
-        actualizarSesion();
-        document.getElementById('panel-lideres').scrollIntoView({ behavior: 'smooth' });
-      });
-
       function cerrarSesion() {
-        sessionStorage.removeItem('ge_sesion_activa');
+        sessionStorage.removeItem('ge_sesion_creador');
         actualizarSesion();
       }
 
@@ -661,6 +732,8 @@
       pintarAgenda();
       pintarDocs();
       actualizarSesion();
+      actualizarPortadaYContadores();
+      setInterval(actualizarPortadaYContadores, 1000);
     });
   </script>
 </body>
