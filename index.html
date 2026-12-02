@@ -255,11 +255,24 @@
         </button>
       </div>
 
-      <!-- AVISO SI LA URL DE FIREBASE NO ESTÁ CONFIGURADA -->
-      <div id="alertaSinNube" class="hidden mb-8 rounded-2xl bg-amber-500/15 border border-amber-300/40 p-5 text-amber-100">
-        <p class="font-extrabold text-sm text-amber-300">⚠️ Base de datos en la nube no configurada todavía</p>
-        <p class="text-xs mt-1 leading-relaxed">
-          Actualmente estás guardando solo en este dispositivo porque <code>FIREBASE_DB_URL</code> aún no tiene la URL real de tu proyecto Firebase Realtime Database. Pega tu URL real en <code>index.html</code> y súbelo a Vercel para sincronizar todos los dispositivos.
+      <!-- CONFIGURACIÓN DE BASE DE DATOS EN LA NUBE (EXCLUSIVO CREADOR) -->
+      <div id="bloqueNubeCreador" class="hidden mb-10 bg-white text-slate-800 rounded-2xl p-6 shadow-xl border-t-4 border-t-amber-500">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 mb-4">
+          <div>
+            <h3 class="font-bold text-azul-950 text-base">Conexión a la Nube (Sincronización en todos los dispositivos)</h3>
+            <p class="text-xs text-slate-500">Pega aquí la URL de tu Firebase Realtime Database (ejemplo: <code>https://tu-proyecto-default-rtdb.firebaseio.com</code>) para que tus publicaciones se vean en cualquier teléfono o computadora.</p>
+          </div>
+          <span id="estadoGuardarNube" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">✓ Conectado y sincronizado</span>
+        </div>
+
+        <form id="formNubeCreador" class="flex flex-col sm:flex-row gap-3">
+          <input id="inputFirebaseUrl" type="url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <button type="submit" class="px-5 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-xs sm:text-sm font-bold cursor-pointer shrink-0">
+            Conectar y Sincronizar
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-500 mt-2">
+          Nota: Para que los visitantes sin configurar nada lo vean en sus teléfonos, pega esa misma URL en la constante <code>FIREBASE_DB_URL</code> dentro de <code>index.html</code> y súbelo a Vercel.
         </p>
       </div>
 
@@ -571,24 +584,32 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', async () => {
+    document.addEventListener('DOMContentLoaded', () => {
       // =========================================================================
       // Pega aquí la URL real de tu Firebase Realtime Database (sin / al final)
       // Ejemplo: 'https://distriton1-ge-default-rtdb.firebaseio.com'
       // =========================================================================
       const FIREBASE_DB_URL = 'PEGA_AQUI_TU_URL_DE_FIREBASE';
 
-      const CLOUD_CONFIGURED =
-        typeof FIREBASE_DB_URL === 'string' &&
-        FIREBASE_DB_URL.startsWith('https://') &&
-        !FIREBASE_DB_URL.includes('PEGA_AQUI_TU_URL_DE_FIREBASE');
+      function obtenerUrlNubeActiva() {
+        const guardada = (localStorage.getItem('ge_custom_firebase_url') || '').trim();
+        if (guardada.startsWith('https://')) return guardada.replace(/\/+$/, '');
+        if (
+          typeof FIREBASE_DB_URL === 'string' &&
+          FIREBASE_DB_URL.startsWith('https://') &&
+          !FIREBASE_DB_URL.includes('PEGA_AQUI_TU_URL_DE_FIREBASE')
+        ) {
+          return FIREBASE_DB_URL.replace(/\/+$/, '');
+        }
+        return '';
+      }
 
       let cloudOnline = false;
 
       const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'CREADOR' };
 
       const lideresBase = [
-        { nombre: 'Directiva G.E.', iglesia: 'Distrito Norte 1 Cantel', user: 'lideres', pass: 'cantel2026', rol: 'LIDER' }
+        { id: 'lider-base-0', nombre: 'Directiva G.E.', iglesia: 'Distrito Norte 1 Cantel', user: 'lideres', pass: 'cantel2026', rol: 'LIDER' }
       ];
 
       const fotosBase = [
@@ -598,38 +619,79 @@
       ];
 
       const agendaBase = [
-        { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am', tipo: 'REUNION', objetivo: '2027-01-24T09:00:00' },
-        { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2027-02-20T09:00:00' },
-        { mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital', tipo: 'ESPECIAL', objetivo: '2027-04-11T08:00:00' },
-        { mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2027-05-15T08:00:00' },
-        { mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional', tipo: 'ESPECIAL', objetivo: '2027-08-28T09:00:00' },
-        { mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional', tipo: 'ESPECIAL', objetivo: '2027-12-03T09:00:00' }
+        { id: 'ev-0', orden: 0, mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am', tipo: 'REUNION', objetivo: '2027-01-24T09:00:00' },
+        { id: 'ev-1', orden: 1, mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2027-02-20T09:00:00' },
+        { id: 'ev-2', orden: 2, mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital', tipo: 'ESPECIAL', objetivo: '2027-04-11T08:00:00' },
+        { id: 'ev-3', orden: 3, mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2027-05-15T08:00:00' },
+        { id: 'ev-4', orden: 4, mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional', tipo: 'ESPECIAL', objetivo: '2027-08-28T09:00:00' },
+        { id: 'ev-5', orden: 5, mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional', tipo: 'ESPECIAL', objetivo: '2027-12-03T09:00:00' }
       ];
 
       // ==========================================
-      // ALMACENAMIENTO HÍBRIDO (NUBE COMPARTIDA + LOCAL)
+      // GESTIÓN DE SESIÓN INMEDIATA Y PERSISTENTE
+      // ==========================================
+      const SESSION_KEY = 'ge_sesion_activa_distriton1';
+      let sesionEnMemoria = null;
+
+      function getSesion() {
+        if (sesionEnMemoria) return sesionEnMemoria;
+        try {
+          const s1 = sessionStorage.getItem(SESSION_KEY);
+          if (s1) {
+            sesionEnMemoria = JSON.parse(s1);
+            return sesionEnMemoria;
+          }
+        } catch {}
+        try {
+          const s2 = localStorage.getItem(SESSION_KEY);
+          if (s2) {
+            sesionEnMemoria = JSON.parse(s2);
+            return sesionEnMemoria;
+          }
+        } catch {}
+        return null;
+      }
+
+      function setSesion(usuarioObj) {
+        sesionEnMemoria = usuarioObj || null;
+        try {
+          if (usuarioObj) {
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(usuarioObj));
+          } else {
+            sessionStorage.removeItem(SESSION_KEY);
+          }
+        } catch {}
+        try {
+          if (usuarioObj) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(usuarioObj));
+          } else {
+            localStorage.removeItem(SESSION_KEY);
+          }
+        } catch {}
+      }
+
+      // ==========================================
+      // ALMACENAMIENTO HÍBRIDO (NUBE + INDEXEDDB + LOCALSTORAGE)
       // ==========================================
       const DB_NAME = 'GE_DistritoNorte1_DB';
       const DB_VERSION = 1;
       const canalSync = ('BroadcastChannel' in window) ? new BroadcastChannel('ge_distrito_sync') : null;
+      let dbInstance = null;
 
       function actualizarIndicadorNube() {
         const badge = document.getElementById('badgeEstadoNube');
-        const alerta = document.getElementById('alertaSinNube');
-        if (!badge || !alerta) return;
+        const urlActiva = obtenerUrlNubeActiva();
+        if (!badge) return;
 
-        if (!CLOUD_CONFIGURED) {
+        if (!urlActiva) {
           badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold';
-          badge.textContent = '● Modo Local (Falta URL Firebase)';
-          alerta.classList.remove('hidden');
+          badge.textContent = '● Modo Local (Conecta Firebase abajo)';
         } else if (cloudOnline) {
           badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold';
           badge.textContent = '● Nube Conectada (Todos los dispositivos)';
-          alerta.classList.add('hidden');
         } else {
           badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-200 text-xs font-bold';
-          badge.textContent = '● Error de permisos/red en Firebase';
-          alerta.classList.add('hidden');
+          badge.textContent = '● Sin respuesta de Firebase (Verifica URL/Reglas)';
         }
       }
 
@@ -641,30 +703,27 @@
       }
 
       function abrirBD() {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
           if (!('indexedDB' in window)) {
-            reject(new Error('IndexedDB no disponible'));
+            resolve(null);
             return;
           }
-          const req = indexedDB.open(DB_NAME, DB_VERSION);
-          req.onupgradeneeded = (ev) => {
-            const db = ev.target.result;
-            ['estado', 'fotos', 'archivos', 'publicaciones', 'agenda', 'lideres'].forEach((store) => {
-              if (!db.objectStoreNames.contains(store)) {
-                db.createObjectStore(store, { keyPath: 'id' });
-              }
-            });
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (ev) => {
+              const db = ev.target.result;
+              ['estado', 'fotos', 'archivos', 'publicaciones', 'agenda', 'lideres'].forEach((store) => {
+                if (!db.objectStoreNames.contains(store)) {
+                  db.createObjectStore(store, { keyPath: 'id' });
+                }
+              });
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
         });
-      }
-
-      let dbInstance = null;
-      try {
-        dbInstance = await abrirBD();
-      } catch {
-        dbInstance = null;
       }
 
       function guardarLocalFallback(storeName, item) {
@@ -692,14 +751,11 @@
         }
       }
 
-      function baseNubeLimpia() {
-        return String(FIREBASE_DB_URL || '').replace(/\/+$/, '');
-      }
-
       async function nubeLeerTodos(storeName) {
-        if (!CLOUD_CONFIGURED) return null;
+        const base = obtenerUrlNubeActiva();
+        if (!base) return null;
         try {
-          const res = await fetch(`${baseNubeLimpia()}/distriton1/${storeName}.json`, { cache: 'no-store' });
+          const res = await fetch(`${base}/distriton1/${storeName}.json`, { cache: 'no-store' });
           if (!res.ok) {
             cloudOnline = false;
             actualizarIndicadorNube();
@@ -718,10 +774,11 @@
       }
 
       async function nubeGuardarItem(storeName, item) {
-        if (!CLOUD_CONFIGURED) return false;
+        const base = obtenerUrlNubeActiva();
+        if (!base) return false;
         try {
           const safeId = encodeURIComponent(String(item.id));
-          const res = await fetch(`${baseNubeLimpia()}/distriton1/${storeName}/${safeId}.json`, {
+          const res = await fetch(`${base}/distriton1/${storeName}/${safeId}.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(item)
@@ -737,10 +794,11 @@
       }
 
       async function nubeEliminarItem(storeName, id) {
-        if (!CLOUD_CONFIGURED) return false;
+        const base = obtenerUrlNubeActiva();
+        if (!base) return false;
         try {
           const safeId = encodeURIComponent(String(id));
-          const res = await fetch(`${baseNubeLimpia()}/distriton1/${storeName}/${safeId}.json`, {
+          const res = await fetch(`${base}/distriton1/${storeName}/${safeId}.json`, {
             method: 'DELETE'
           });
           cloudOnline = res.ok;
@@ -759,10 +817,14 @@
             resolve(leerLocalFallback(storeName));
             return;
           }
-          const tx = dbInstance.transaction(storeName, 'readonly');
-          const req = tx.objectStore(storeName).getAll();
-          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
-          req.onerror = () => resolve(leerLocalFallback(storeName));
+          try {
+            const tx = dbInstance.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) && req.result.length ? req.result : leerLocalFallback(storeName));
+            req.onerror = () => resolve(leerLocalFallback(storeName));
+          } catch {
+            resolve(leerLocalFallback(storeName));
+          }
         });
       }
 
@@ -773,10 +835,14 @@
             resolve(true);
             return;
           }
-          const tx = dbInstance.transaction(storeName, 'readwrite');
-          const req = tx.objectStore(storeName).put(item);
-          req.onsuccess = () => resolve(true);
-          req.onerror = () => resolve(true);
+          try {
+            const tx = dbInstance.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).put(item);
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => resolve(true);
+          } catch {
+            resolve(true);
+          }
         });
       }
 
@@ -787,10 +853,14 @@
             resolve(true);
             return;
           }
-          const tx = dbInstance.transaction(storeName, 'readwrite');
-          const req = tx.objectStore(storeName).delete(id);
-          req.onsuccess = () => resolve(true);
-          req.onerror = () => resolve(true);
+          try {
+            const tx = dbInstance.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).delete(id);
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => resolve(true);
+          } catch {
+            resolve(true);
+          }
         });
       }
 
@@ -895,11 +965,11 @@
       }
 
       // ==========================================
-      // ESTADO EN MEMORIA SINCRONIZADO
+      // ESTADO EN MEMORIA INICIALIZADO AL INSTANTE
       // ==========================================
-      let lideres = [];
-      let fotos = [];
-      let agenda = [];
+      let lideres = [...lideresBase];
+      let fotos = [...fotosBase];
+      let agenda = [...agendaBase];
       let docs = [];
       let publicaciones = [];
       let portadaEvento = null;
@@ -982,7 +1052,7 @@
         if (bdLideres.length) {
           lideres = bdLideres;
         } else {
-          lideres = lideresBase.map((l, i) => ({ ...l, id: `lider-${i}` }));
+          lideres = [...lideresBase];
           await bdReemplazarColeccion('lideres', lideres);
         }
 
@@ -998,7 +1068,7 @@
         if (bdAgenda.length) {
           agenda = bdAgenda.sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
         } else {
-          agenda = agendaBase.map((ev, i) => ({ ...ev, id: `ev-${i}`, orden: i }));
+          agenda = [...agendaBase];
           await bdReemplazarColeccion('agenda', agenda);
         }
 
@@ -1044,10 +1114,6 @@
           hero.classList.add('portada-juvenil');
           overlay.classList.add('hidden');
         }
-      }
-
-      function getSesion() {
-        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v21') || 'null'); } catch { return null; }
       }
 
       function obtenerIndiceProximaActividad() {
@@ -1253,6 +1319,33 @@
           document.getElementById('postObjetivo').value = normalizarAInputDatetime(ev.objetivo);
         }
         document.getElementById('postDescripcion').value = `¡Te invitamos a participar en ${ev.titulo} del Distrito Norte 1 Cantel! Te esperamos en ${ev.lugar}.`;
+      });
+
+      document.getElementById('formNubeCreador').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const sesion = getSesion();
+        if (!sesion || sesion.rol !== 'CREADOR') return;
+
+        const rawUrl = document.getElementById('inputFirebaseUrl').value.trim().replace(/\/+$/, '');
+        if (rawUrl && rawUrl.startsWith('https://')) {
+          localStorage.setItem('ge_custom_firebase_url', rawUrl);
+        } else {
+          localStorage.removeItem('ge_custom_firebase_url');
+        }
+
+        // Subir datos locales actuales a la nube recién conectada
+        for (const post of publicaciones) await nubeGuardarItem('publicaciones', post);
+        for (const ev of agenda) await nubeGuardarItem('agenda', ev);
+        for (const foto of fotos) await nubeGuardarItem('fotos', foto);
+        for (const docItem of docs) await nubeGuardarItem('archivos', docItem);
+        for (const lid of lideres) await nubeGuardarItem('lideres', lid);
+        if (portadaEvento) await nubeGuardarItem('estado', { id: 'portada', dato: portadaEvento });
+        await nubeGuardarItem('estado', { id: 'redes', dato: redes });
+
+        await sincronizarDesdeBD();
+        const badge = document.getElementById('estadoGuardarNube');
+        badge.classList.remove('hidden');
+        setTimeout(() => badge.classList.add('hidden'), 3500);
       });
 
       document.getElementById('formPublicarPost').addEventListener('submit', async (e) => {
@@ -1632,12 +1725,17 @@
         document.getElementById('btnLogout').classList.toggle('hidden', !activa);
         document.getElementById('navPanel').classList.toggle('hidden', !activa);
 
+        document.getElementById('bloqueNubeCreador').classList.toggle('hidden', !esCreador);
         document.getElementById('bloqueRedesCreador').classList.toggle('hidden', !esCreador);
         document.getElementById('bloquePublicadorCreador').classList.toggle('hidden', !esCreador);
         document.getElementById('formAgenda').classList.toggle('hidden', !esCreador);
         document.getElementById('formDoc').classList.toggle('hidden', !esCreador);
         document.getElementById('columnaDocs').classList.toggle('hidden', !activa);
         document.getElementById('muroLideresCard').classList.toggle('hidden', !esLider);
+
+        if (esCreador) {
+          document.getElementById('inputFirebaseUrl').value = obtenerUrlNubeActiva();
+        }
 
         const badge = document.getElementById('badgeUsuario');
         if (activa) {
@@ -1697,6 +1795,9 @@
         }
       });
 
+      // ==========================================
+      // MODALES Y LOGIN INMEDIATO (SIN BLOQUEOS)
+      // ==========================================
       const modalLider = document.getElementById('modalLider');
       const vistaLoginLider = document.getElementById('vistaLoginLider');
       const vistaRegistroLider = document.getElementById('vistaRegistroLider');
@@ -1723,22 +1824,21 @@
         vistaLoginLider.classList.remove('hidden');
       });
 
-      document.getElementById('formLoginLider').addEventListener('submit', async (e) => {
+      document.getElementById('formLoginLider').addEventListener('submit', (e) => {
         e.preventDefault();
         const u = document.getElementById('liderUsuario').value.trim().toLowerCase();
         const p = document.getElementById('liderClave').value.trim();
 
-        const bdLideresActuales = await bdLeerTodos('lideres');
-        if (bdLideresActuales.length) lideres = bdLideresActuales;
-
-        const encontrado = lideres.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
+        const listaCompleta = [...lideresBase, ...lideres];
+        const encontrado = listaCompleta.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
 
         if (encontrado) {
-          sessionStorage.setItem('ge_sesion_v21', JSON.stringify(encontrado));
+          setSesion(encontrado);
           modalLider.classList.add('hidden');
           e.target.reset();
-          await sincronizarDesdeBD();
+          actualizarSesion();
           document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
+          sincronizarDesdeBD();
         } else {
           document.getElementById('liderLoginError').classList.remove('hidden');
         }
@@ -1752,7 +1852,8 @@
         const pass = document.getElementById('regClave').value.trim();
         const err = document.getElementById('regError');
 
-        if (lideres.some(acc => acc.user.toLowerCase() === user) || user === CREADOR.user) {
+        const listaCompleta = [...lideresBase, ...lideres];
+        if (listaCompleta.some(acc => acc.user.toLowerCase() === user) || user === CREADOR.user) {
           err.textContent = 'Ese usuario ya existe. Elige otro.';
           err.classList.remove('hidden');
           return;
@@ -1767,13 +1868,13 @@
           rol: 'LIDER'
         };
         lideres.push(nuevoLider);
-        await bdGuardarItem('lideres', nuevoLider);
-        sessionStorage.setItem('ge_sesion_v21', JSON.stringify(nuevoLider));
+        setSesion(nuevoLider);
 
         e.target.reset();
         modalLider.classList.add('hidden');
-        await sincronizarDesdeBD();
+        actualizarSesion();
         document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
+        await bdGuardarItem('lideres', nuevoLider);
       });
 
       const modalCreador = document.getElementById('modalCreador');
@@ -1787,38 +1888,49 @@
         modalCreador.classList.add('hidden');
       });
 
-      document.getElementById('formLoginCreador').addEventListener('submit', async (e) => {
+      document.getElementById('formLoginCreador').addEventListener('submit', (e) => {
         e.preventDefault();
         const u = document.getElementById('creadorUsuario').value.trim().toLowerCase();
         const p = document.getElementById('creadorClave').value.trim();
 
         if (u === CREADOR.user && p === CREADOR.pass) {
-          sessionStorage.setItem('ge_sesion_v21', JSON.stringify(CREADOR));
+          setSesion(CREADOR);
           modalCreador.classList.add('hidden');
           e.target.reset();
-          await sincronizarDesdeBD();
+          actualizarSesion();
           document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
+          sincronizarDesdeBD();
         } else {
           document.getElementById('creadorLoginError').classList.remove('hidden');
         }
       });
 
       function cerrarSesion() {
-        sessionStorage.removeItem('ge_sesion_v21');
+        setSesion(null);
         actualizarSesion();
       }
 
       document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
       document.getElementById('btnSalirPanel').addEventListener('click', cerrarSesion);
 
-      await cargarDatosIniciales();
+      // ==========================================
+      // ARRANQUE INMEDIATO SIN ESPERAR RED
+      // ==========================================
       actualizarSelectorCalendario();
       actualizarSesion();
       actualizarContadores();
       setInterval(actualizarContadores, 1000);
-      if (CLOUD_CONFIGURED) {
-        setInterval(sincronizarDesdeBD, 12000);
-      }
+
+      abrirBD().then(async (db) => {
+        dbInstance = db;
+        await sincronizarDesdeBD();
+      });
+
+      setInterval(() => {
+        if (obtenerUrlNubeActiva()) {
+          sincronizarDesdeBD();
+        }
+      }, 12000);
     });
   </script>
 </body>
