@@ -108,7 +108,7 @@
       <div id="heroEventoCard" class="hidden max-w-2xl mx-auto mb-9 rounded-2xl bg-slate-950/70 border border-rose-300/35 backdrop-blur-md p-5 sm:p-6 shadow-2xl">
         <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
           <span class="px-3 py-1 rounded-full bg-rojo-600 text-white text-[11px] font-extrabold uppercase tracking-wider">
-            Actividad Especial • Estilo Gooday
+            Próxima Actividad
           </span>
           <span id="heroEventoFecha" class="px-3 py-1 rounded-full bg-white/10 text-blue-100 text-xs font-semibold"></span>
         </div>
@@ -207,7 +207,7 @@
       <form id="formFoto" class="hidden mb-10 bg-white p-6 rounded-2xl border border-slate-200 grid sm:grid-cols-3 gap-4 items-end shadow-sm">
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Actividad</label>
-          <input id="fotoTitulo" type="text" required placeholder="Ej. Gooday / Confraternidad" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <input id="fotoTitulo" type="text" required placeholder="Ej. Confraternidad / Vigilia" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Fecha / Lugar</label>
@@ -258,16 +258,16 @@
               <select id="postEventoSelect" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-slate-50"></select>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Estilo de publicación</label>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tipo de publicación</label>
               <select id="postEstilo" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-slate-50">
-                <option value="GOODAY">Actividad Especial (Estilo Gooday + Contador)</option>
+                <option value="ESPECIAL">Actividad Especial (con contador en publicación)</option>
                 <option value="AVISO">Comunicado / Invitación General</option>
               </select>
             </div>
           </div>
 
           <div class="grid sm:grid-cols-3 gap-3">
-            <input id="postTitulo" type="text" required placeholder="Título de la publicación (Ej. Gooday Distrital)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="postTitulo" type="text" required placeholder="Título de la publicación" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <input id="postFechaTexto" type="text" required placeholder="Fecha visible (Ej. 15 Mayo • 8:00 am)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <input id="postLugar" type="text" required placeholder="Lugar (Ej. Distrito Norte 1 Cantel)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
@@ -310,7 +310,7 @@
             <div class="flex items-center gap-2">
               <select id="filtroTipo" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-rojo-700 bg-rojo-50/50">
                 <option value="TODOS">Todos los tipos</option>
-                <option value="ESPECIAL">Estilo Gooday (No reunión distrital)</option>
+                <option value="ESPECIAL">Actividades especiales</option>
                 <option value="REUNION">Reuniones distritales</option>
               </select>
               <select id="filtroMes" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-azul-950 bg-slate-50">
@@ -346,9 +346,9 @@
               <option value="Diciembre">Diciembre</option>
             </select>
 
-            <input id="agTitulo" type="text" required placeholder="Actividad (Ej. Gooday / Reunión)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="agTitulo" type="text" required placeholder="Actividad (Ej. Vigilia / Reunión)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <select id="agTipo" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-medium">
-              <option value="ESPECIAL">No es reunión distrital (Estilo Gooday)</option>
+              <option value="ESPECIAL">Actividad especial</option>
               <option value="REUNION">Reunión distrital</option>
             </select>
 
@@ -544,15 +544,15 @@
         }
       }
 
-      let lideres = leerArray('ge_lideres_v11', lideresBase);
-      let fotos = leerArray('ge_fotos_v11', fotosBase);
-      let agenda = leerArray('ge_agenda_v11', agendaBase);
-      let docs = leerArray('ge_docs_v11', docsBase);
-      let publicaciones = leerArray('ge_posts_v11', []);
-      let portadaEvento = leerObj('ge_portada_v11', null);
+      let lideres = leerArray('ge_lideres_v12', lideresBase);
+      let fotos = leerArray('ge_fotos_v12', fotosBase);
+      let agenda = leerArray('ge_agenda_v12', agendaBase);
+      let docs = leerArray('ge_docs_v12', docsBase);
+      let publicaciones = leerArray('ge_posts_v12', []);
+      let portadaEvento = leerObj('ge_portada_v12', null);
 
       function getSesion() {
-        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v11') || 'null'); } catch { return null; }
+        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v12') || 'null'); } catch { return null; }
       }
 
       function calcularTiempoRestante(isoFecha) {
@@ -621,9 +621,9 @@
         }
 
         cont.innerHTML = publicaciones.map((p, i) => {
-          const esGooday = p.estilo === 'GOODAY';
+          const esEspecial = p.estilo === 'ESPECIAL';
           return `
-            <article class="bg-white rounded-2xl border ${esGooday ? 'border-rojo-600/35' : 'border-slate-200'} shadow-sm overflow-hidden">
+            <article class="bg-white rounded-2xl border ${esEspecial ? 'border-rojo-600/35' : 'border-slate-200'} shadow-sm overflow-hidden">
               <div class="p-5 sm:p-6">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-center gap-3">
@@ -631,8 +631,8 @@
                     <div>
                       <div class="flex flex-wrap items-center gap-2">
                         <span class="font-bold text-azul-950 text-sm">Generación Emergente • Distrito Norte 1 Cantel</span>
-                        ${esGooday
-                          ? '<span class="px-2.5 py-0.5 rounded-full bg-rojo-600 text-white text-[10px] font-extrabold uppercase">Edición Especial • Estilo Gooday</span>'
+                        ${esEspecial
+                          ? '<span class="px-2.5 py-0.5 rounded-full bg-rojo-600 text-white text-[10px] font-extrabold uppercase">Actividad Especial</span>'
                           : '<span class="px-2.5 py-0.5 rounded-full bg-azul-100 text-azul-900 text-[10px] font-bold uppercase">Comunicado Distrital</span>'}
                       </div>
                       <span class="block text-xs text-slate-400 mt-0.5">Publicado el ${p.creadoEl}</span>
@@ -650,7 +650,7 @@
                   <p class="text-slate-700 text-sm sm:text-base leading-relaxed mt-3 whitespace-pre-line">${p.descripcion}</p>
                 </div>
 
-                ${esGooday && p.objetivo ? `
+                ${esEspecial && p.objetivo ? `
                   <div class="mt-4 p-3 rounded-xl bg-gradient-to-r from-azul-950 to-rojo-700 text-white flex items-center justify-between gap-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-blue-100">Cuenta Regresiva</span>
                     <span data-post-countdown="${p.objetivo}" class="text-xs sm:text-sm font-black"></span>
@@ -679,9 +679,9 @@
               portadaEvento.fecha === eliminado.fecha
             ) {
               portadaEvento = null;
-              guardar('ge_portada_v11', null);
+              guardar('ge_portada_v12', null);
             }
-            guardar('ge_posts_v11', publicaciones);
+            guardar('ge_posts_v12', publicaciones);
             pintarPublicaciones();
             actualizarContadores();
           });
@@ -726,7 +726,7 @@
         document.getElementById('postTitulo').value = ev.titulo;
         document.getElementById('postFechaTexto').value = ev.fecha;
         document.getElementById('postLugar').value = ev.lugar;
-        document.getElementById('postEstilo').value = ev.tipo === 'REUNION' ? 'AVISO' : 'GOODAY';
+        document.getElementById('postEstilo').value = ev.tipo === 'REUNION' ? 'AVISO' : 'ESPECIAL';
         if (ev.objetivo) {
           document.getElementById('postObjetivo').value = ev.objetivo.slice(0, 16);
         }
@@ -762,7 +762,7 @@
         };
 
         publicaciones.unshift(nuevoPost);
-        if (!guardar('ge_posts_v11', publicaciones)) {
+        if (!guardar('ge_posts_v12', publicaciones)) {
           publicaciones.shift();
           alert('El espacio del navegador está lleno. Elimina alguna publicación o foto antigua.');
           return;
@@ -770,7 +770,7 @@
 
         if (fijarPortada) {
           portadaEvento = { titulo, fecha, lugar, objetivo };
-          guardar('ge_portada_v11', portadaEvento);
+          guardar('ge_portada_v12', portadaEvento);
         }
 
         pintarPublicaciones();
@@ -781,7 +781,7 @@
 
       document.getElementById('btnQuitarPortada').addEventListener('click', () => {
         portadaEvento = null;
-        guardar('ge_portada_v11', null);
+        guardar('ge_portada_v12', null);
         actualizarContadores();
       });
 
@@ -805,7 +805,7 @@
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-del-foto'));
             fotos.splice(idx, 1);
-            guardar('ge_fotos_v11', fotos);
+            guardar('ge_fotos_v12', fotos);
             pintarFotos();
           });
         });
@@ -829,7 +829,7 @@
         const url = await comprimirImagen(archivo, 800);
         if (!url) return;
         fotos.unshift({ titulo, lugar, url });
-        if (!guardar('ge_fotos_v11', fotos)) {
+        if (!guardar('ge_fotos_v12', fotos)) {
           fotos.shift();
           alert('Espacio local lleno. Borra alguna foto anterior.');
           return;
@@ -841,287 +841,4 @@
 
       function pintarAgenda() {
         const mesFiltro = document.getElementById('filtroMes').value;
-        const tipoFiltro = document.getElementById('filtroTipo').value;
-        const cont = document.getElementById('listaAgenda');
-        const sesion = getSesion();
-        const esCreador = Boolean(sesion && sesion.rol === 'CREADOR');
-
-        const filtrados = agenda
-          .map((item, idx) => ({ ...item, idx }))
-          .filter(item => {
-            const pasaMes = mesFiltro === 'TODOS' || item.mes === mesFiltro;
-            const esEspecial = item.tipo !== 'REUNION';
-            const pasaTipo =
-              tipoFiltro === 'TODOS' ||
-              (tipoFiltro === 'ESPECIAL' && esEspecial) ||
-              (tipoFiltro === 'REUNION' && !esEspecial);
-            return pasaMes && pasaTipo;
-          });
-
-        cont.innerHTML = filtrados.map(item => {
-          const esEspecial = item.tipo !== 'REUNION';
-          return `
-            <div class="p-3.5 rounded-xl border ${esEspecial ? 'bg-gradient-to-r from-rojo-50/70 to-azul-50/60 border-rojo-600/35 border-l-4 border-l-rojo-600' : 'bg-slate-50 border-slate-200 border-l-4 border-l-azul-800'}">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded bg-azul-100 text-azul-900 text-[11px] font-bold uppercase">${item.mes}</span>
-                    <span class="text-xs font-bold text-rojo-700">${item.fecha}</span>
-                    ${esEspecial
-                      ? '<span class="px-2 py-0.5 rounded-full bg-rojo-600 text-white text-[10px] font-extrabold uppercase">Estilo Gooday</span>'
-                      : '<span class="px-2 py-0.5 rounded-full bg-azul-900 text-white text-[10px] font-bold uppercase">Reunión Distrital</span>'}
-                  </div>
-                  <h4 class="font-bold text-slate-900 text-sm mt-1">${item.titulo}</h4>
-                  <p class="text-xs text-slate-600 mt-0.5">📍 ${item.lugar}</p>
-                </div>
-                ${esCreador ? `
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" data-cargar-post="${item.idx}" class="px-2.5 py-1 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-[11px] font-bold cursor-pointer">
-                      Publicar en Muro
-                    </button>
-                    <button type="button" data-del-ev="${item.idx}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer px-1">✕</button>
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        cont.querySelectorAll('[data-cargar-post]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = btn.getAttribute('data-cargar-post');
-            const sel = document.getElementById('postEventoSelect');
-            sel.value = idx;
-            sel.dispatchEvent(new Event('change'));
-            document.getElementById('bloquePublicadorCreador').scrollIntoView({ behavior: 'smooth' });
-          });
-        });
-
-        cont.querySelectorAll('[data-del-ev]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-del-ev'));
-            agenda.splice(idx, 1);
-            guardar('ge_agenda_v11', agenda);
-            actualizarSelectorCalendario();
-            pintarAgenda();
-          });
-        });
-      }
-
-      document.getElementById('filtroMes').addEventListener('change', pintarAgenda);
-      document.getElementById('filtroTipo').addEventListener('change', pintarAgenda);
-
-      document.getElementById('formAgenda').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const objetivoInput = document.getElementById('agObjetivo').value;
-        agenda.push({
-          fecha: document.getElementById('agFecha').value.trim(),
-          mes: document.getElementById('agMes').value,
-          titulo: document.getElementById('agTitulo').value.trim(),
-          tipo: document.getElementById('agTipo').value,
-          lugar: document.getElementById('agLugar').value.trim(),
-          objetivo: objetivoInput ? new Date(objetivoInput).toISOString() : ''
-        });
-        guardar('ge_agenda_v11', agenda);
-        actualizarSelectorCalendario();
-        pintarAgenda();
-        e.target.reset();
-      });
-
-      function pintarDocs() {
-        const cont = document.getElementById('listaDocs');
-        const sesion = getSesion();
-        const esCreador = Boolean(sesion && sesion.rol === 'CREADOR');
-
-        cont.innerHTML = docs.map((d, i) => `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-azul-950 truncate">${d.nombre}</p>
-              <span class="text-[11px] text-slate-500">${d.fecha}</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <a href="${d.url}" download="${d.nombre}" class="px-3 py-1 rounded-lg bg-azul-100 text-azul-900 text-xs font-bold">Descargar</a>
-              ${esCreador ? `<button type="button" data-del-doc="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>` : ''}
-            </div>
-          </div>
-        `).join('');
-
-        cont.querySelectorAll('[data-del-doc]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-del-doc'));
-            docs.splice(idx, 1);
-            guardar('ge_docs_v11', docs);
-            pintarDocs();
-          });
-        });
-      }
-
-      document.getElementById('formDoc').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nombre = document.getElementById('docNombre').value.trim();
-        const archivo = document.getElementById('docArchivo').files[0];
-        if (!archivo) return;
-
-        const lector = new FileReader();
-        lector.onload = (ev) => {
-          docs.unshift({
-            nombre: `${nombre} (${archivo.name})`,
-            fecha: new Date().toLocaleDateString('es-GT'),
-            url: ev.target.result
-          });
-          guardar('ge_docs_v11', docs);
-          pintarDocs();
-          e.target.reset();
-        };
-        lector.readAsDataURL(archivo);
-      });
-
-      function actualizarSesion() {
-        const sesion = getSesion();
-        const activa = Boolean(sesion);
-        const esCreador = Boolean(sesion && sesion.rol === 'CREADOR');
-
-        document.getElementById('panel-privado').classList.toggle('hidden', !activa);
-        document.getElementById('btnAccesoLider').classList.toggle('hidden', activa);
-        document.getElementById('btnAccesoCreador').classList.toggle('hidden', activa);
-        document.getElementById('btnLogout').classList.toggle('hidden', !activa);
-        document.getElementById('navPanel').classList.toggle('hidden', !activa);
-
-        document.getElementById('bloquePublicadorCreador').classList.toggle('hidden', !esCreador);
-        document.getElementById('formAgenda').classList.toggle('hidden', !esCreador);
-
-        const badge = document.getElementById('badgeUsuario');
-        if (activa) {
-          badge.textContent = sesion.nombre;
-          badge.classList.remove('hidden');
-
-          document.getElementById('panelRolBadge').textContent = esCreador
-            ? 'Panel de Creador • Control Total'
-            : `Área Privada de Líderes • ${sesion.iglesia || 'Distrito Norte 1 Cantel'}`;
-          document.getElementById('panelTitulo').textContent = esCreador
-            ? 'Publicador, Calendario y Documentación'
-            : 'Calendario Distrital y Documentación';
-          document.getElementById('panelSubtitulo').textContent = esCreador
-            ? 'Selecciona cualquier actividad de tu calendario para publicarla en el muro principal'
-            : 'Consulta interna de actividades y documentos para líderes del Distrito Norte 1 Cantel';
-        } else {
-          badge.classList.add('hidden');
-        }
-
-        pintarPublicaciones();
-        pintarAgenda();
-        pintarDocs();
-      }
-
-      const modalLider = document.getElementById('modalLider');
-      const vistaLoginLider = document.getElementById('vistaLoginLider');
-      const vistaRegistroLider = document.getElementById('vistaRegistroLider');
-
-      document.getElementById('btnAccesoLider').addEventListener('click', () => {
-        document.getElementById('liderLoginError').classList.add('hidden');
-        document.getElementById('regError').classList.add('hidden');
-        vistaLoginLider.classList.remove('hidden');
-        vistaRegistroLider.classList.add('hidden');
-        modalLider.classList.remove('hidden');
-      });
-
-      document.getElementById('btnCerrarModalLider').addEventListener('click', () => {
-        modalLider.classList.add('hidden');
-      });
-
-      document.getElementById('btnIrRegistroLider').addEventListener('click', () => {
-        vistaLoginLider.classList.add('hidden');
-        vistaRegistroLider.classList.remove('hidden');
-      });
-
-      document.getElementById('btnVolverLoginLider').addEventListener('click', () => {
-        vistaRegistroLider.classList.add('hidden');
-        vistaLoginLider.classList.remove('hidden');
-      });
-
-      document.getElementById('formLoginLider').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const u = document.getElementById('liderUsuario').value.trim().toLowerCase();
-        const p = document.getElementById('liderClave').value.trim();
-        const encontrado = lideres.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
-
-        if (encontrado) {
-          sessionStorage.setItem('ge_sesion_v11', JSON.stringify(encontrado));
-          modalLider.classList.add('hidden');
-          e.target.reset();
-          actualizarSesion();
-          document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
-        } else {
-          document.getElementById('liderLoginError').classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('formRegistroLider').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nombre = document.getElementById('regNombre').value.trim();
-        const iglesia = document.getElementById('regIglesia').value.trim();
-        const user = document.getElementById('regUsuario').value.trim().toLowerCase();
-        const pass = document.getElementById('regClave').value.trim();
-        const err = document.getElementById('regError');
-
-        if (lideres.some(acc => acc.user.toLowerCase() === user) || user === CREADOR.user) {
-          err.textContent = 'Ese usuario ya existe. Elige otro.';
-          err.classList.remove('hidden');
-          return;
-        }
-
-        const nuevoLider = { nombre, iglesia, user, pass, rol: 'LIDER' };
-        lideres.push(nuevoLider);
-        guardar('ge_lideres_v11', lideres);
-        sessionStorage.setItem('ge_sesion_v11', JSON.stringify(nuevoLider));
-
-        e.target.reset();
-        modalLider.classList.add('hidden');
-        actualizarSesion();
-        document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      const modalCreador = document.getElementById('modalCreador');
-
-      document.getElementById('btnAccesoCreador').addEventListener('click', () => {
-        document.getElementById('creadorLoginError').classList.add('hidden');
-        modalCreador.classList.remove('hidden');
-      });
-
-      document.getElementById('btnCerrarModalCreador').addEventListener('click', () => {
-        modalCreador.classList.add('hidden');
-      });
-
-      document.getElementById('formLoginCreador').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const u = document.getElementById('creadorUsuario').value.trim().toLowerCase();
-        const p = document.getElementById('creadorClave').value.trim();
-
-        if (u === CREADOR.user && p === CREADOR.pass) {
-          sessionStorage.setItem('ge_sesion_v11', JSON.stringify(CREADOR));
-          modalCreador.classList.add('hidden');
-          e.target.reset();
-          actualizarSesion();
-          document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
-        } else {
-          document.getElementById('creadorLoginError').classList.remove('hidden');
-        }
-      });
-
-      function cerrarSesion() {
-        sessionStorage.removeItem('ge_sesion_v11');
-        actualizarSesion();
-      }
-
-      document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
-      document.getElementById('btnSalirPanel').addEventListener('click', cerrarSesion);
-
-      actualizarSelectorCalendario();
-      pintarFotos();
-      actualizarSesion();
-      actualizarContadores();
-      setInterval(actualizarContadores, 1000);
-    });
-  </script>
-</body>
-</html>
+        const tipoFiltro = document
