@@ -104,7 +104,7 @@
         Una juventud encendida por Cristo, en unidad, propósito y acción en el <strong class="text-white font-bold">Distrito Norte 1 Cantel</strong>.
       </p>
 
-      <!-- TARJETA DESTACADA CON CONTADOR (SOLO SE MUESTRA SI EL CREADOR LA ACTIVA) -->
+      <!-- TARJETA DESTACADA CON CONTADOR -->
       <div id="heroEventoCard" class="hidden max-w-2xl mx-auto mb-9 rounded-2xl bg-slate-950/70 border border-rose-300/35 backdrop-blur-md p-5 sm:p-6 shadow-2xl">
         <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
           <span class="px-3 py-1 rounded-full bg-rojo-600 text-white text-[11px] font-extrabold uppercase tracking-wider">
@@ -149,7 +149,7 @@
     <div class="h-2 bg-gradient-to-r from-azul-800 via-rojo-600 to-azul-900"></div>
   </section>
 
-  <!-- MURO PÚBLICO DE ACTIVIDADES (SOLO LO QUE EL CREADOR DECIDE PUBLICAR) -->
+  <!-- MURO PÚBLICO DE ACTIVIDADES -->
   <section id="publicaciones" class="py-16 md:py-20 max-w-4xl mx-auto px-4">
     <div class="text-center max-w-2xl mx-auto mb-10">
       <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Actividades y Convocatorias</span>
@@ -227,7 +227,7 @@
     </div>
   </section>
 
-  <!-- PANEL PRIVADO (VISTA DIFERENCIADA PARA CREADOR Y LÍDERES) -->
+  <!-- PANEL PRIVADO -->
   <section id="panel-privado" class="hidden py-16 md:py-20 bg-azul-950 text-white">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/15 mb-10">
@@ -241,7 +241,7 @@
         </button>
       </div>
 
-      <!-- PUBLICADOR TIPO FACEBOOK (SOLO VISIBLE PARA EL CREADOR) -->
+      <!-- PUBLICADOR TIPO FACEBOOK -->
       <div id="bloquePublicadorCreador" class="hidden mb-10 bg-white text-slate-800 rounded-2xl p-6 shadow-xl border-t-4 border-t-rojo-600">
         <div class="flex items-center gap-3 pb-4 border-b border-slate-200 mb-4">
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rojo-600 to-azul-900 text-white font-extrabold flex items-center justify-center text-sm">K</div>
@@ -329,7 +329,6 @@
             </div>
           </div>
 
-          <!-- FORMULARIO PARA AGREGAR AL CALENDARIO (SOLO CREADOR) -->
           <form id="formAgenda" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5 grid sm:grid-cols-2 gap-3">
             <input id="agFecha" type="text" required placeholder="Fecha visible (Ej. 15 Mayo)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <select id="agMes" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
@@ -393,12 +392,11 @@
     </div>
   </footer>
 
-  <!-- MODAL 1: ACCESO LÍDERES (CON OPCIÓN DE REGISTRO ABAJO) -->
+  <!-- MODAL 1: ACCESO LÍDERES -->
   <div id="modalLider" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-t-azul-800 relative">
       <button id="btnCerrarModalLider" type="button" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 font-bold px-2 py-1 cursor-pointer">✕</button>
 
-      <!-- VISTA INICIAR SESIÓN LÍDER -->
       <div id="vistaLoginLider">
         <h3 class="text-xl font-extrabold text-azul-950 mb-1">Acceso de Líderes</h3>
         <p class="text-xs text-slate-500 mb-4">Ingresa con tu cuenta de líder del Distrito Norte 1 Cantel.</p>
@@ -424,7 +422,6 @@
         </div>
       </div>
 
-      <!-- VISTA REGISTRO LÍDER (DEBAJO / ALTERNABLE) -->
       <div id="vistaRegistroLider" class="hidden">
         <h3 class="text-xl font-extrabold text-azul-950 mb-1">Registro de Líder</h3>
         <p class="text-xs text-slate-500 mb-4">Crea tu cuenta para consultar el calendario y documentos.</p>
@@ -489,9 +486,7 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // CREDENCIAL EXCLUSIVA DEL CREADOR
       const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'CREADOR' };
-      // LLAVE PARA QUE SOLO LÍDERES AUTORIZADOS SE REGISTREN
       const LLAVE_REGISTRO_LIDER = 'CANTEL-LIDER-2026';
 
       const lideresBase = [
@@ -504,7 +499,6 @@
         { titulo: 'Reunión de Líderes', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80' }
       ];
 
-      // CALENDARIO PRIVADO (SOLO LO QUE TÚ PUBLIQUES SALDRÁ EN LA PÁGINA PÚBLICA)
       const agendaBase = [
         { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am', tipo: 'REUNION', objetivo: '2026-01-24T09:00:00' },
         { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-02-20T09:00:00' },
@@ -559,7 +553,6 @@
       let fotos = leerArray('ge_fotos_v10', fotosBase);
       let agenda = leerArray('ge_agenda_v10', agendaBase);
       let docs = leerArray('ge_docs_v10', docsBase);
-      // Empieza vacío para que NO aparezca nada que no hayas publicado tú
       let publicaciones = leerArray('ge_posts_v10', []);
       let portadaEvento = leerObj('ge_portada_v10', null);
 
@@ -617,7 +610,6 @@
         });
       }
 
-      // MURO DE PUBLICACIONES TIPO FACEBOOK
       function pintarPublicaciones() {
         const cont = document.getElementById('feedPublicaciones');
         const sesion = getSesion();
@@ -683,9 +675,20 @@
         cont.querySelectorAll('[data-del-post]').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-del-post'));
+            const eliminado = publicaciones[idx];
             publicaciones.splice(idx, 1);
+            if (
+              portadaEvento &&
+              eliminado &&
+              portadaEvento.titulo === eliminado.titulo &&
+              portadaEvento.fecha === eliminado.fecha
+            ) {
+              portadaEvento = null;
+              guardar('ge_portada_v10', null);
+            }
             guardar('ge_posts_v10', publicaciones);
             pintarPublicaciones();
+            actualizarContadores();
           });
         });
 
@@ -713,7 +716,6 @@
         });
       }
 
-      // LLENAR SELECTOR DEL CALENDARIO EN EL PUBLICADOR DEL CREADOR
       function actualizarSelectorCalendario() {
         const sel = document.getElementById('postEventoSelect');
         if (!sel) return;
@@ -788,7 +790,6 @@
         actualizarContadores();
       });
 
-      // GALERÍA DE FOTOS
       function pintarFotos() {
         const cont = document.getElementById('gridFotos');
         if (!cont) return;
@@ -843,7 +844,6 @@
         document.getElementById('formFoto').classList.add('hidden');
       });
 
-      // CALENDARIO PRIVADO (CREADOR + LÍDERES)
       function pintarAgenda() {
         const mesFiltro = document.getElementById('filtroMes').value;
         const tipoFiltro = document.getElementById('filtroTipo').value;
@@ -933,7 +933,6 @@
         e.target.reset();
       });
 
-      // DOCUMENTACIÓN
       function pintarDocs() {
         const cont = document.getElementById('listaDocs');
         const sesion = getSesion();
@@ -982,7 +981,6 @@
         lector.readAsDataURL(archivo);
       });
 
-      // GESTIÓN DE SESIONES (CREADOR vs LÍDER)
       function actualizarSesion() {
         const sesion = getSesion();
         const activa = Boolean(sesion);
@@ -994,7 +992,6 @@
         document.getElementById('btnLogout').classList.toggle('hidden', !activa);
         document.getElementById('navPanel').classList.toggle('hidden', !activa);
 
-        // Solo el creador ve el publicador tipo Facebook y el formulario de agregar al calendario
         document.getElementById('bloquePublicadorCreador').classList.toggle('hidden', !esCreador);
         document.getElementById('formAgenda').classList.toggle('hidden', !esCreador);
 
@@ -1021,7 +1018,6 @@
         pintarDocs();
       }
 
-      // MODAL LÍDERES (LOGIN + REGISTRO ABAJO)
       const modalLider = document.getElementById('modalLider');
       const vistaLoginLider = document.getElementById('vistaLoginLider');
       const vistaRegistroLider = document.getElementById('vistaRegistroLider');
@@ -1097,7 +1093,6 @@
         document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
       });
 
-      // MODAL CREADOR (EXCLUSIVO PARA TI)
       const modalCreador = document.getElementById('modalCreador');
 
       document.getElementById('btnAccesoCreador').addEventListener('click', () => {
