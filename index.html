@@ -32,8 +32,8 @@
 
   <!-- ENCABEZADO -->
   <header class="sticky top-0 z-40 bg-azul-950/95 backdrop-blur-md text-white border-b border-white/10 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-3">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-3 min-w-0">
         <img
           src="logo-ge.jpg"
           alt="Logo Generación Emergente Distrito Norte 1 Cantel"
@@ -41,36 +41,40 @@
           class="w-10 h-10 rounded-full object-cover bg-white p-0.5 border border-white/30 shadow shrink-0"
         />
         <div id="navFallbackLogo" class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-rojo-600 to-azul-800 flex items-center justify-center font-extrabold text-sm border border-white/20 shadow shrink-0">GE</div>
-        <div>
-          <span class="block text-sm font-bold uppercase leading-tight">Generación Emergente</span>
-          <span class="block text-[11px] text-blue-200 tracking-wider">DISTRITO NORTE 1 CANTEL</span>
+        <div class="truncate">
+          <span class="block text-sm font-bold uppercase leading-tight truncate">Generación Emergente</span>
+          <span class="block text-[11px] text-blue-200 tracking-wider truncate">DISTRITO NORTE 1 CANTEL</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-blue-100">
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-blue-100">
         <a href="#inicio" class="hover:text-white transition">Inicio</a>
+        <a href="#publicaciones" class="hover:text-white transition">Actividades</a>
         <a href="#mision-vision" class="hover:text-white transition">Misión y Visión</a>
         <a href="#galeria" class="hover:text-white transition">Galería</a>
-        <a href="#panel-lideres" id="navPanel" class="hidden text-amber-300 font-semibold">Panel Líderes</a>
+        <a href="#panel-privado" id="navPanel" class="hidden text-amber-300 font-semibold">Mi Panel</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 shrink-0">
         <span id="badgeUsuario" class="hidden text-xs font-semibold text-amber-300 bg-white/10 border border-amber-300/30 px-3 py-1 rounded-full"></span>
-        <button id="btnLogin" type="button" class="px-4 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold transition cursor-pointer shadow">
+        <button id="btnAccesoLider" type="button" class="px-3.5 py-2 rounded-lg bg-azul-800 hover:bg-azul-900 border border-white/20 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
           Acceso Líderes
         </button>
-        <button id="btnLogout" type="button" class="hidden px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition cursor-pointer">
+        <button id="btnAccesoCreador" type="button" class="px-3.5 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow">
+          Creador
+        </button>
+        <button id="btnLogout" type="button" class="hidden px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/20 transition cursor-pointer">
           Salir
         </button>
       </div>
     </div>
   </header>
 
-  <!-- PORTADA CENTRADA JUVENIL + CONTADOR REGRESIVO -->
+  <!-- PORTADA CENTRADA JUVENIL -->
   <section id="inicio" class="portada-juvenil text-white relative overflow-hidden">
     <div class="max-w-5xl mx-auto px-4 py-20 md:py-24 text-center relative z-10">
       <div class="mb-6 flex justify-center">
-        <div id="heroLogoWrap" class="p-1.5 rounded-full bg-gradient-to-tr from-rojo-600 via-white/80 to-azul-800 shadow-2xl shadow-black/50">
+        <div class="p-1.5 rounded-full bg-gradient-to-tr from-rojo-600 via-white/80 to-azul-800 shadow-2xl shadow-black/50">
           <img
             src="logo-ge.jpg"
             alt="Generación Emergente Distrito Norte 1 Cantel"
@@ -100,25 +104,19 @@
         Una juventud encendida por Cristo, en unidad, propósito y acción en el <strong class="text-white font-bold">Distrito Norte 1 Cantel</strong>.
       </p>
 
-      <!-- TARJETA DE ACTIVIDAD ESPECIAL (ESTILO GOODAY) + CONTADOR REGRESIVO -->
-      <div class="max-w-2xl mx-auto mb-9 rounded-2xl bg-slate-950/65 border border-rose-300/30 backdrop-blur-md p-5 sm:p-6 shadow-2xl">
+      <!-- TARJETA DESTACADA CON CONTADOR (SOLO SE MUESTRA SI EL CREADOR LA ACTIVA) -->
+      <div id="heroEventoCard" class="hidden max-w-2xl mx-auto mb-9 rounded-2xl bg-slate-950/70 border border-rose-300/35 backdrop-blur-md p-5 sm:p-6 shadow-2xl">
         <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
           <span class="px-3 py-1 rounded-full bg-rojo-600 text-white text-[11px] font-extrabold uppercase tracking-wider">
-            Edición Especial • Estilo Gooday
+            Actividad Especial • Estilo Gooday
           </span>
-          <span id="heroEventoFecha" class="px-3 py-1 rounded-full bg-white/10 text-blue-100 text-xs font-semibold">
-            3, 4 y 5 Diciembre
-          </span>
+          <span id="heroEventoFecha" class="px-3 py-1 rounded-full bg-white/10 text-blue-100 text-xs font-semibold"></span>
         </div>
 
-        <h2 id="heroEventoTitulo" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-          Campamento Regional
-        </h2>
-        <p id="heroEventoLugar" class="text-xs sm:text-sm text-rose-200 mt-1">
-          📍 Regional • Distrito Norte 1 Cantel
-        </p>
+        <h2 id="heroEventoTitulo" class="text-2xl sm:text-3xl font-extrabold text-white mt-1"></h2>
+        <p id="heroEventoLugar" class="text-xs sm:text-sm text-rose-200 mt-1"></p>
 
-        <div id="contadorRegresivo" class="grid grid-cols-4 gap-2 sm:gap-3 mt-5 max-w-md mx-auto">
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 mt-5 max-w-md mx-auto">
           <div class="rounded-xl bg-white/10 border border-white/15 py-2.5 px-2">
             <span id="cdDias" class="block text-2xl sm:text-3xl font-black text-white">00</span>
             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Días</span>
@@ -139,8 +137,8 @@
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#galeria" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rojo-600 hover:bg-rojo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-rojo-700/40 transition transform hover:-translate-y-0.5">
-          Explorar Actividades
+        <a href="#publicaciones" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rojo-600 hover:bg-rojo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-rojo-700/40 transition transform hover:-translate-y-0.5">
+          Ver Publicaciones
         </a>
         <a href="#mision-vision" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base border border-white/25 backdrop-blur-sm transition">
           Misión y Visión
@@ -151,42 +149,54 @@
     <div class="h-2 bg-gradient-to-r from-azul-800 via-rojo-600 to-azul-900"></div>
   </section>
 
-  <!-- MISIÓN Y VISIÓN -->
-  <section id="mision-vision" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Generación Emergente • Guatemala y Distrito Norte 1 Cantel</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-azul-950 mt-1">Misión y Visión</h2>
+  <!-- MURO PÚBLICO DE ACTIVIDADES (SOLO LO QUE EL CREADOR DECIDE PUBLICAR) -->
+  <section id="publicaciones" class="py-16 md:py-20 max-w-4xl mx-auto px-4">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Actividades y Convocatorias</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-azul-950 mt-1">Publicaciones del Distrito</h2>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 border-t-4 border-t-azul-800 space-y-4">
-        <h3 class="text-2xl font-bold text-azul-950">Misión</h3>
-        <p class="text-slate-600 leading-relaxed">
-          <strong class="text-azul-950">Generación Emergente Guatemala:</strong> Perpetuar el evangelio completo de Jesucristo en el Espíritu y poder de Pentecostés, integrando a los jóvenes y señoritas en el discipulado, la oración, la formación de liderazgo, el servicio y la misión global a través de iniciativas como 1 Día 1 Millón, Conquista, Clamor Juvenil y Go Day.
-        </p>
-        <p class="text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-          <strong class="text-azul-950">Distrito Norte 1 Cantel:</strong> Alcanzar, discipular y equipar a la juventud de nuestras iglesias locales para vivir una fe activa y servir con propósito en cada actividad distrital.
-        </p>
+    <div id="feedPublicaciones" class="space-y-6"></div>
+  </section>
+
+  <!-- MISIÓN Y VISIÓN -->
+  <section id="mision-vision" class="py-16 md:py-20 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Generación Emergente • Guatemala y Distrito Norte 1 Cantel</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-azul-950 mt-1">Misión y Visión</h2>
       </div>
 
-      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 border-t-4 border-t-rojo-600 space-y-4">
-        <h3 class="text-2xl font-bold text-azul-950">Visión</h3>
-        <p class="text-slate-600 leading-relaxed">
-          <strong class="text-azul-950">Generación Emergente Guatemala:</strong> Ver una juventud llena del Espíritu Santo, en constante crecimiento, apasionada por los perdidos, comprometida con el discipulado, la plantación de iglesias y el servicio que transforma comunidades en Guatemala y toda la región.
-        </p>
-        <p class="text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-          <strong class="text-azul-950">Distrito Norte 1 Cantel:</strong> Consolidar una generación emergente unida, íntegra y comprometida con la Palabra de Dios que levante líderes transformadores en el distrito.
-        </p>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-slate-50 rounded-2xl p-8 shadow-sm border border-slate-200 border-t-4 border-t-azul-800 space-y-4">
+          <h3 class="text-2xl font-bold text-azul-950">Misión</h3>
+          <p class="text-slate-600 leading-relaxed">
+            <strong class="text-azul-950">Generación Emergente Guatemala:</strong> Perpetuar el evangelio completo de Jesucristo en el Espíritu y poder de Pentecostés, integrando a los jóvenes y señoritas en el discipulado, la oración, la formación de liderazgo, el servicio y la misión global a través de iniciativas como 1 Día 1 Millón, Conquista, Clamor Juvenil y Go Day.
+          </p>
+          <p class="text-slate-600 leading-relaxed border-t border-slate-200 pt-3">
+            <strong class="text-azul-950">Distrito Norte 1 Cantel:</strong> Alcanzar, discipular y equipar a la juventud de nuestras iglesias locales para vivir una fe activa y servir con propósito en cada actividad distrital.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-8 shadow-sm border border-slate-200 border-t-4 border-t-rojo-600 space-y-4">
+          <h3 class="text-2xl font-bold text-azul-950">Visión</h3>
+          <p class="text-slate-600 leading-relaxed">
+            <strong class="text-azul-950">Generación Emergente Guatemala:</strong> Ver una juventud llena del Espíritu Santo, en constante crecimiento, apasionada por los perdidos, comprometida con el discipulado, la plantación de iglesias y el servicio que transforma comunidades en Guatemala y toda la región.
+          </p>
+          <p class="text-slate-600 leading-relaxed border-t border-slate-200 pt-3">
+            <strong class="text-azul-950">Distrito Norte 1 Cantel:</strong> Consolidar una generación emergente unida, íntegra y comprometida con la Palabra de Dios que levante líderes transformadores en el distrito.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- GALERÍA DE FOTOS DE ACTIVIDADES -->
-  <section id="galeria" class="py-16 md:py-20 bg-white border-y border-slate-200">
+  <section id="galeria" class="py-16 md:py-20 bg-slate-50 border-t border-slate-200">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Actividades</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Recuerdos</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-azul-950 mt-1">Galería de Actividades</h2>
         </div>
         <button id="btnToggleFoto" type="button" class="px-5 py-2.5 rounded-xl bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold transition cursor-pointer self-start sm:self-auto">
@@ -194,7 +204,7 @@
         </button>
       </div>
 
-      <form id="formFoto" class="hidden mb-10 bg-slate-50 p-6 rounded-2xl border border-slate-200 grid sm:grid-cols-3 gap-4 items-end">
+      <form id="formFoto" class="hidden mb-10 bg-white p-6 rounded-2xl border border-slate-200 grid sm:grid-cols-3 gap-4 items-end shadow-sm">
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Actividad</label>
           <input id="fotoTitulo" type="text" required placeholder="Ej. Gooday / Confraternidad" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
@@ -217,30 +227,91 @@
     </div>
   </section>
 
-  <!-- PANEL PRIVADO DE ADMINISTRACIÓN -->
-  <section id="panel-lideres" class="hidden py-16 md:py-20 bg-azul-950 text-white">
+  <!-- PANEL PRIVADO (VISTA DIFERENCIADA PARA CREADOR Y LÍDERES) -->
+  <section id="panel-privado" class="hidden py-16 md:py-20 bg-azul-950 text-white">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/15 mb-10">
         <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-rojo-600/25 border border-rojo-600/50 text-rose-200 text-xs font-bold uppercase">Panel Privado • Acceso Exclusivo Creador</span>
-          <h2 class="text-3xl font-extrabold mt-2">Calendario G.E., Eventos Especiales y Documentación</h2>
-          <p class="text-xs text-blue-200 mt-1">Las actividades que no son reuniones distritales se publican como Gooday con contador regresivo</p>
+          <span id="panelRolBadge" class="inline-block px-3 py-1 rounded-full bg-rojo-600/25 border border-rojo-600/50 text-rose-200 text-xs font-bold uppercase"></span>
+          <h2 id="panelTitulo" class="text-3xl font-extrabold mt-2"></h2>
+          <p id="panelSubtitulo" class="text-xs text-blue-200 mt-1"></p>
         </div>
         <button id="btnSalirPanel" type="button" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase border border-white/20 cursor-pointer self-start">
           Cerrar Sesión
         </button>
       </div>
 
+      <!-- PUBLICADOR TIPO FACEBOOK (SOLO VISIBLE PARA EL CREADOR) -->
+      <div id="bloquePublicadorCreador" class="hidden mb-10 bg-white text-slate-800 rounded-2xl p-6 shadow-xl border-t-4 border-t-rojo-600">
+        <div class="flex items-center gap-3 pb-4 border-b border-slate-200 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rojo-600 to-azul-900 text-white font-extrabold flex items-center justify-center text-sm">K</div>
+          <div>
+            <h3 class="font-bold text-azul-950 text-base">Publicar Actividad en la Página Principal</h3>
+            <p class="text-xs text-slate-500">Solo lo que publiques aquí aparecerá visible para los jóvenes y visitantes</p>
+          </div>
+        </div>
+
+        <form id="formPublicarPost" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Seleccionar actividad del calendario (opcional)</label>
+              <select id="postEventoSelect" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-slate-50"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Estilo de publicación</label>
+              <select id="postEstilo" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-slate-50">
+                <option value="GOODAY">Actividad Especial (Estilo Gooday + Contador)</option>
+                <option value="AVISO">Comunicado / Invitación General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input id="postTitulo" type="text" required placeholder="Título de la publicación (Ej. Gooday Distrital)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="postFechaTexto" type="text" required placeholder="Fecha visible (Ej. 15 Mayo • 8:00 am)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="postLugar" type="text" required placeholder="Lugar (Ej. Distrito Norte 1 Cantel)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+
+          <textarea id="postDescripcion" rows="3" required placeholder="Escribe aquí el mensaje o invitación para publicar tipo Facebook..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+
+          <div class="grid sm:grid-cols-2 gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Fecha y hora para el contador regresivo</label>
+              <input id="postObjetivo" type="datetime-local" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Imagen / Afiche (opcional)</label>
+              <input id="postImagen" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-azul-900 file:text-white" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="postFijarPortada" type="checkbox" checked class="rounded text-rojo-600" />
+              Mostrar también con contador regresivo en la portada
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="btnQuitarPortada" type="button" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
+                Ocultar Contador de Portada
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-bold cursor-pointer shadow">
+                Publicar Ahora
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
       <div class="grid lg:grid-cols-12 gap-8">
-        <!-- AGENDA DE ACTIVIDADES -->
+        <!-- CALENDARIO DISTRITAL -->
         <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 class="text-xl font-bold text-azul-950">Calendario G.E. — Distrito Norte 1 Cantel</h3>
             <div class="flex items-center gap-2">
               <select id="filtroTipo" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-rojo-700 bg-rojo-50/50">
                 <option value="TODOS">Todos los tipos</option>
-                <option value="ESPECIAL">Solo estilo Gooday (No reunión distrital)</option>
-                <option value="REUNION">Solo reuniones distritales</option>
+                <option value="ESPECIAL">Estilo Gooday (No reunión distrital)</option>
+                <option value="REUNION">Reuniones distritales</option>
               </select>
               <select id="filtroMes" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-azul-950 bg-slate-50">
                 <option value="TODOS">Todos los meses</option>
@@ -258,7 +329,8 @@
             </div>
           </div>
 
-          <form id="formAgenda" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5 grid sm:grid-cols-2 gap-3">
+          <!-- FORMULARIO PARA AGREGAR AL CALENDARIO (SOLO CREADOR) -->
+          <form id="formAgenda" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5 grid sm:grid-cols-2 gap-3">
             <input id="agFecha" type="text" required placeholder="Fecha visible (Ej. 15 Mayo)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <select id="agMes" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
               <option value="Enero">Enero</option>
@@ -275,16 +347,16 @@
               <option value="Diciembre">Diciembre</option>
             </select>
 
-            <input id="agTitulo" type="text" required placeholder="Actividad (Ej. Gooday / Campamento)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="agTitulo" type="text" required placeholder="Actividad (Ej. Gooday / Reunión)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <select id="agTipo" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-medium">
-              <option value="ESPECIAL">No es reunión distrital (Publicar como Gooday)</option>
+              <option value="ESPECIAL">No es reunión distrital (Estilo Gooday)</option>
               <option value="REUNION">Reunión distrital</option>
             </select>
 
             <input id="agLugar" type="text" required placeholder="Lugar / Hora / Alcance" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <div class="flex gap-2">
               <input id="agObjetivo" type="datetime-local" title="Fecha y hora para el contador regresivo" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-              <button type="submit" class="px-4 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer shrink-0">Agregar</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer shrink-0">Guardar</button>
             </div>
           </form>
 
@@ -321,25 +393,96 @@
     </div>
   </footer>
 
-  <!-- MODAL DE LOGIN EXCLUSIVO PARA EL CREADOR -->
-  <div id="modalLogin" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+  <!-- MODAL 1: ACCESO LÍDERES (CON OPCIÓN DE REGISTRO ABAJO) -->
+  <div id="modalLider" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-t-azul-800 relative">
+      <button id="btnCerrarModalLider" type="button" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 font-bold px-2 py-1 cursor-pointer">✕</button>
+
+      <!-- VISTA INICIAR SESIÓN LÍDER -->
+      <div id="vistaLoginLider">
+        <h3 class="text-xl font-extrabold text-azul-950 mb-1">Acceso de Líderes</h3>
+        <p class="text-xs text-slate-500 mb-4">Ingresa con tu cuenta de líder del Distrito Norte 1 Cantel.</p>
+
+        <form id="formLoginLider" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Usuario</label>
+            <input id="liderUsuario" type="text" required placeholder="Tu usuario de líder" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Contraseña</label>
+            <input id="liderClave" type="password" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <p id="liderLoginError" class="hidden text-xs font-semibold text-rojo-600">Usuario o contraseña incorrectos.</p>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold cursor-pointer">Ingresar como Líder</button>
+        </form>
+
+        <div class="mt-4 pt-3 border-t border-slate-200 text-center">
+          <p class="text-xs text-slate-500 mb-1">¿Aún no tienes usuario de líder?</p>
+          <button id="btnIrRegistroLider" type="button" class="text-xs font-bold text-rojo-600 hover:text-rojo-700 underline cursor-pointer">
+            Registrarme como Líder aquí
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA REGISTRO LÍDER (DEBAJO / ALTERNABLE) -->
+      <div id="vistaRegistroLider" class="hidden">
+        <h3 class="text-xl font-extrabold text-azul-950 mb-1">Registro de Líder</h3>
+        <p class="text-xs text-slate-500 mb-4">Crea tu cuenta para consultar el calendario y documentos.</p>
+
+        <form id="formRegistroLider" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nombre completo</label>
+            <input id="regNombre" type="text" required placeholder="Ej. Juan Pérez" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Iglesia Local</label>
+            <input id="regIglesia" type="text" required placeholder="Ej. Chuisuc / Shadai" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Usuario</label>
+            <input id="regUsuario" type="text" required placeholder="Ej. juanperez" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Contraseña</label>
+            <input id="regClave" type="password" required placeholder="Crea tu contraseña" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-rojo-700 mb-1">Código de Autorización del Distrito</label>
+            <input id="regLlave" type="password" required placeholder="Clave brindada por el creador" class="w-full px-3 py-2 rounded-lg border border-rojo-600/50 bg-rojo-50/40 text-sm" />
+          </div>
+          <p id="regError" class="hidden text-xs font-semibold text-rojo-600"></p>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer">Completar Registro</button>
+        </form>
+
+        <div class="mt-4 pt-3 border-t border-slate-200 text-center">
+          <button id="btnVolverLoginLider" type="button" class="text-xs font-bold text-azul-900 hover:underline cursor-pointer">
+            ← Volver a Iniciar Sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ACCESO EXCLUSIVO CREADOR -->
+  <div id="modalCreador" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-t-rojo-600 relative">
-      <button id="btnCerrarModal" type="button" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 font-bold px-2 py-1 cursor-pointer">✕</button>
+      <button id="btnCerrarModalCreador" type="button" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 font-bold px-2 py-1 cursor-pointer">✕</button>
 
-      <h3 class="text-xl font-extrabold text-azul-950 mb-1">Acceso de Creador</h3>
-      <p class="text-xs text-slate-500 mb-4">Ingreso privado para administrar el calendario, eventos Gooday y documentos.</p>
+      <span class="inline-block px-2.5 py-0.5 rounded bg-rojo-100 text-rojo-700 text-[10px] font-extrabold uppercase mb-2">Acceso Privado</span>
+      <h3 class="text-xl font-extrabold text-azul-950 mb-1">Ingreso de Creador</h3>
+      <p class="text-xs text-slate-500 mb-4">Solo para administrar publicaciones, calendario y contador regresivo.</p>
 
-      <form id="formLogin" class="space-y-3">
+      <form id="formLoginCreador" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Usuario</label>
-          <input id="loginUsuario" type="text" required placeholder="Ingresa tu usuario" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Usuario Creador</label>
+          <input id="creadorUsuario" type="text" required placeholder="Ingresa tu usuario" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Contraseña</label>
-          <input id="loginClave" type="password" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <input id="creadorClave" type="password" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
-        <p id="loginError" class="hidden text-xs font-semibold text-rojo-600">Credenciales incorrectas.</p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer">Ingresar</button>
+        <p id="creadorLoginError" class="hidden text-xs font-semibold text-rojo-600">Credenciales de creador incorrectas.</p>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer">Entrar como Creador</button>
       </form>
     </div>
   </div>
@@ -347,7 +490,13 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // CREDENCIAL EXCLUSIVA DEL CREADOR
-      const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026' };
+      const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'CREADOR' };
+      // LLAVE PARA QUE SOLO LÍDERES AUTORIZADOS SE REGISTREN
+      const LLAVE_REGISTRO_LIDER = 'CANTEL-LIDER-2026';
+
+      const lideresBase = [
+        { nombre: 'Directiva G.E.', iglesia: 'Distrito Norte 1 Cantel', user: 'lideres', pass: 'cantel2026', rol: 'LIDER' }
+      ];
 
       const fotosBase = [
         { titulo: 'Confraternidad Juvenil', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80' },
@@ -355,8 +504,7 @@
         { titulo: 'Reunión de Líderes', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80' }
       ];
 
-      // tipo: 'ESPECIAL' = no es reunión distrital (se publica como Gooday con contador regresivo)
-      // tipo: 'REUNION' = reunión distrital
+      // CALENDARIO PRIVADO (SOLO LO QUE TÚ PUBLIQUES SALDRÁ EN LA PÁGINA PÚBLICA)
       const agendaBase = [
         { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am', tipo: 'REUNION', objetivo: '2026-01-24T09:00:00' },
         { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-02-20T09:00:00' },
@@ -380,10 +528,19 @@
         { nombre: 'Calendario Oficial G.E. Distrito Norte 1 Cantel.pdf', fecha: '2026', url: '#' }
       ];
 
-      function leer(clave, defecto) {
+      function leerArray(clave, defecto) {
         try {
           const val = JSON.parse(localStorage.getItem(clave));
-          return Array.isArray(val) && val.length ? val : defecto;
+          return Array.isArray(val) ? val : defecto;
+        } catch {
+          return defecto;
+        }
+      }
+
+      function leerObj(clave, defecto) {
+        try {
+          const val = JSON.parse(localStorage.getItem(clave));
+          return val !== undefined ? val : defecto;
         } catch {
           return defecto;
         }
@@ -398,21 +555,25 @@
         }
       }
 
-      let fotos = leer('ge_fotos_v9', fotosBase);
-      let agenda = leer('ge_agenda_v9', agendaBase);
-      let docs = leer('ge_docs_v9', docsBase);
-      let eventoDestacadoIdx = Number(localStorage.getItem('ge_destacado_v9'));
-      if (Number.isNaN(eventoDestacadoIdx) || !agenda[eventoDestacadoIdx]) {
-        const idxCamp = agenda.findIndex(e => e.titulo.toLowerCase().includes('campamento'));
-        eventoDestacadoIdx = idxCamp >= 0 ? idxCamp : 0;
+      let lideres = leerArray('ge_lideres_v10', lideresBase);
+      let fotos = leerArray('ge_fotos_v10', fotosBase);
+      let agenda = leerArray('ge_agenda_v10', agendaBase);
+      let docs = leerArray('ge_docs_v10', docsBase);
+      // Empieza vacío para que NO aparezca nada que no hayas publicado tú
+      let publicaciones = leerArray('ge_posts_v10', []);
+      let portadaEvento = leerObj('ge_portada_v10', null);
+
+      function getSesion() {
+        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v10') || 'null'); } catch { return null; }
       }
 
       function calcularTiempoRestante(isoFecha) {
+        if (!isoFecha) return null;
         const objetivo = new Date(isoFecha).getTime();
         if (Number.isNaN(objetivo)) return null;
         const diff = objetivo - Date.now();
         if (diff <= 0) {
-          return { pasado: true, dias: '00', horas: '00', minutos: '00', segundos: '00', texto: 'En curso o realizado' };
+          return { pasado: true, dias: '00', horas: '00', minutos: '00', segundos: '00', texto: 'Actividad en curso o realizada' };
         }
         const totalSeg = Math.floor(diff / 1000);
         const dias = Math.floor(totalSeg / 86400);
@@ -430,311 +591,95 @@
         };
       }
 
-      function actualizarPortadaYContadores() {
-        const ev = agenda[eventoDestacadoIdx] || agenda[0];
-        if (ev) {
-          document.getElementById('heroEventoFecha').textContent = ev.fecha;
-          document.getElementById('heroEventoTitulo').textContent = ev.titulo;
-          document.getElementById('heroEventoLugar').textContent = `📍 ${ev.lugar} • ${ev.tipo === 'REUNION' ? 'Reunión Distrital' : 'Actividad Especial (Estilo Gooday)'}`;
-          const t = calcularTiempoRestante(ev.objetivo);
+      function actualizarContadores() {
+        const card = document.getElementById('heroEventoCard');
+        if (portadaEvento && portadaEvento.titulo) {
+          card.classList.remove('hidden');
+          document.getElementById('heroEventoFecha').textContent = portadaEvento.fecha || '';
+          document.getElementById('heroEventoTitulo').textContent = portadaEvento.titulo;
+          document.getElementById('heroEventoLugar').textContent = `📍 ${portadaEvento.lugar || 'Distrito Norte 1 Cantel'}`;
+          const t = calcularTiempoRestante(portadaEvento.objetivo);
           if (t) {
             document.getElementById('cdDias').textContent = t.dias;
             document.getElementById('cdHoras').textContent = t.horas;
             document.getElementById('cdMinutos').textContent = t.minutos;
             document.getElementById('cdSegundos').textContent = t.segundos;
           }
+        } else {
+          card.classList.add('hidden');
         }
 
-        document.querySelectorAll('[data-countdown-iso]').forEach(el => {
-          const t = calcularTiempoRestante(el.getAttribute('data-countdown-iso'));
+        document.querySelectorAll('[data-post-countdown]').forEach(el => {
+          const t = calcularTiempoRestante(el.getAttribute('data-post-countdown'));
           if (t) {
-            el.textContent = t.pasado ? '🗓️ Fecha cumplida / en curso' : `⏳ Cuenta regresiva: ${t.texto}`;
+            el.textContent = t.pasado ? '🗓️ Fecha cumplida' : `⏳ Faltan: ${t.texto}`;
           }
         });
       }
 
-      function pintarFotos() {
-        const cont = document.getElementById('gridFotos');
-        if (!cont) return;
-        cont.innerHTML = fotos.map((f, i) => `
-          <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-            <div class="aspect-[4/3] bg-slate-200 relative overflow-hidden">
-              <img src="${f.url}" alt="${f.titulo}" class="w-full h-full object-cover" />
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-azul-950/85 text-white text-[11px] font-semibold">${f.lugar}</span>
+      // MURO DE PUBLICACIONES TIPO FACEBOOK
+      function pintarPublicaciones() {
+        const cont = document.getElementById('feedPublicaciones');
+        const sesion = getSesion();
+        const esCreador = Boolean(sesion && sesion.rol === 'CREADOR');
+
+        if (!publicaciones.length) {
+          cont.innerHTML = `
+            <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+              <p class="text-slate-600 font-semibold">Aún no hay actividades publicadas en el muro.</p>
+              <p class="text-xs text-slate-400 mt-1">Las convocatorias oficiales del Distrito Norte 1 Cantel aparecerán aquí cuando sean publicadas.</p>
             </div>
-            <div class="p-4 flex items-center justify-between gap-2">
-              <h4 class="font-bold text-azul-950 text-sm">${f.titulo}</h4>
-              ${i >= fotosBase.length ? `<button type="button" data-del-foto="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>` : ''}
-            </div>
-          </div>
-        `).join('');
-
-        cont.querySelectorAll('[data-del-foto]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-del-foto'));
-            fotos.splice(idx, 1);
-            guardar('ge_fotos_v9', fotos);
-            pintarFotos();
-          });
-        });
-      }
-
-      function comprimirFoto(archivo) {
-        return new Promise((resolve) => {
-          const lector = new FileReader();
-          lector.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-              const canvas = document.createElement('canvas');
-              const escala = Math.min(1, 800 / (img.width || 800));
-              canvas.width = Math.max(1, Math.round((img.width || 800) * escala));
-              canvas.height = Math.max(1, Math.round((img.height || 600) * escala));
-              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-              resolve(canvas.toDataURL('image/jpeg', 0.7));
-            };
-            img.onerror = () => resolve(ev.target.result);
-            img.src = ev.target.result;
-          };
-          lector.onerror = () => resolve('');
-          lector.readAsDataURL(archivo);
-        });
-      }
-
-      document.getElementById('btnToggleFoto').addEventListener('click', () => {
-        document.getElementById('formFoto').classList.toggle('hidden');
-      });
-
-      document.getElementById('btnCancelarFoto').addEventListener('click', () => {
-        document.getElementById('formFoto').classList.add('hidden');
-      });
-
-      document.getElementById('formFoto').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const titulo = document.getElementById('fotoTitulo').value.trim();
-        const lugar = document.getElementById('fotoLugar').value.trim();
-        const archivo = document.getElementById('fotoArchivo').files[0];
-        if (!archivo) return;
-
-        const url = await comprimirFoto(archivo);
-        if (!url) {
-          alert('No se pudo leer la imagen. Prueba con otra.');
+          `;
           return;
         }
-        fotos.unshift({ titulo, lugar, url });
-        if (!guardar('ge_fotos_v9', fotos)) {
-          fotos.shift();
-          alert('El espacio local del navegador está lleno. Borra alguna foto anterior para subir otra.');
-          return;
-        }
-        pintarFotos();
-        e.target.reset();
-        document.getElementById('formFoto').classList.add('hidden');
-      });
 
-      function pintarAgenda() {
-        const mesFiltro = document.getElementById('filtroMes').value;
-        const tipoFiltro = document.getElementById('filtroTipo').value;
-        const cont = document.getElementById('listaAgenda');
-
-        const filtrados = agenda
-          .map((item, idx) => ({ ...item, idx }))
-          .filter(item => {
-            const pasaMes = mesFiltro === 'TODOS' || item.mes === mesFiltro;
-            const esEspecial = item.tipo !== 'REUNION';
-            const pasaTipo =
-              tipoFiltro === 'TODOS' ||
-              (tipoFiltro === 'ESPECIAL' && esEspecial) ||
-              (tipoFiltro === 'REUNION' && !esEspecial);
-            return pasaMes && pasaTipo;
-          });
-
-        cont.innerHTML = filtrados.map(item => {
-          const esEspecial = item.tipo !== 'REUNION';
-          const esDestacado = item.idx === eventoDestacadoIdx;
+        cont.innerHTML = publicaciones.map((p, i) => {
+          const esGooday = p.estilo === 'GOODAY';
           return `
-            <div class="p-3.5 rounded-xl border ${esEspecial ? 'bg-gradient-to-r from-rojo-50/70 to-azul-50/60 border-rojo-600/35 border-l-4 border-l-rojo-600' : 'bg-slate-50 border-slate-200 border-l-4 border-l-azul-800'}">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded bg-azul-100 text-azul-900 text-[11px] font-bold uppercase">${item.mes}</span>
-                    <span class="text-xs font-bold text-rojo-700">${item.fecha}</span>
-                    ${esEspecial
-                      ? '<span class="px-2 py-0.5 rounded-full bg-rojo-600 text-white text-[10px] font-extrabold uppercase">Estilo Gooday</span>'
-                      : '<span class="px-2 py-0.5 rounded-full bg-azul-900 text-white text-[10px] font-bold uppercase">Reunión Distrital</span>'}
-                    ${esDestacado ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">En Portada</span>' : ''}
+            <article class="bg-white rounded-2xl border ${esGooday ? 'border-rojo-600/35' : 'border-slate-200'} shadow-sm overflow-hidden">
+              <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rojo-600 to-azul-900 text-white font-extrabold flex items-center justify-center text-xs shrink-0">GE</div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-azul-950 text-sm">Generación Emergente • Distrito Norte 1 Cantel</span>
+                        ${esGooday
+                          ? '<span class="px-2.5 py-0.5 rounded-full bg-rojo-600 text-white text-[10px] font-extrabold uppercase">Edición Especial • Estilo Gooday</span>'
+                          : '<span class="px-2.5 py-0.5 rounded-full bg-azul-100 text-azul-900 text-[10px] font-bold uppercase">Comunicado Distrital</span>'}
+                      </div>
+                      <span class="block text-xs text-slate-400 mt-0.5">Publicado el ${p.creadoEl}</span>
+                    </div>
                   </div>
-                  <h4 class="font-bold text-slate-900 text-sm mt-1">${item.titulo}</h4>
-                  <p class="text-xs text-slate-600 mt-0.5">📍 ${item.lugar}</p>
-                  ${esEspecial && item.objetivo ? `<p data-countdown-iso="${item.objetivo}" class="text-[11px] font-bold text-rojo-700 mt-1"></p>` : ''}
+                  ${esCreador ? `<button type="button" data-del-post="${i}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rojo-700 text-xs font-bold cursor-pointer">Eliminar</button>` : ''}
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" data-destacar-ev="${item.idx}" class="px-2.5 py-1 rounded-lg ${esDestacado ? 'bg-amber-400 text-slate-950' : 'bg-azul-100 hover:bg-azul-200 text-azul-950'} text-[11px] font-bold cursor-pointer">
-                    ${esDestacado ? 'Activo' : 'Contador'}
-                  </button>
-                  <button type="button" data-del-ev="${item.idx}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer px-1">✕</button>
+
+                <div class="mt-4">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-azul-950">${p.titulo}</h3>
+                  <div class="flex flex-wrap gap-3 text-xs font-semibold text-slate-600 mt-1.5">
+                    <span>📅 ${p.fecha}</span>
+                    <span>📍 ${p.lugar}</span>
+                  </div>
+                  <p class="text-slate-700 text-sm sm:text-base leading-relaxed mt-3 whitespace-pre-line">${p.descripcion}</p>
                 </div>
+
+                ${esGooday && p.objetivo ? `
+                  <div class="mt-4 p-3 rounded-xl bg-gradient-to-r from-azul-950 to-rojo-700 text-white flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-100">Cuenta Regresiva</span>
+                    <span data-post-countdown="${p.objetivo}" class="text-xs sm:text-sm font-black"></span>
+                  </div>
+                ` : ''}
               </div>
-            </div>
+
+              ${p.imagen ? `
+                <div class="bg-slate-100 border-t border-slate-200 max-h-[460px] overflow-hidden">
+                  <img src="${p.imagen}" alt="${p.titulo}" class="w-full h-full object-cover" />
+                </div>
+              ` : ''}
+            </article>
           `;
         }).join('');
 
-        cont.querySelectorAll('[data-destacar-ev]').forEach(btn => {
+        cont.querySelectorAll('[data-del-post]').forEach(btn => {
           btn.addEventListener('click', () => {
-            eventoDestacadoIdx = Number(btn.getAttribute('data-destacar-ev'));
-            localStorage.setItem('ge_destacado_v9', String(eventoDestacadoIdx));
-            pintarAgenda();
-            actualizarPortadaYContadores();
-          });
-        });
-
-        cont.querySelectorAll('[data-del-ev]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-del-ev'));
-            agenda.splice(idx, 1);
-            if (eventoDestacadoIdx >= agenda.length) eventoDestacadoIdx = 0;
-            localStorage.setItem('ge_destacado_v9', String(eventoDestacadoIdx));
-            guardar('ge_agenda_v9', agenda);
-            pintarAgenda();
-            actualizarPortadaYContadores();
-          });
-        });
-
-        actualizarPortadaYContadores();
-      }
-
-      document.getElementById('filtroMes').addEventListener('change', pintarAgenda);
-      document.getElementById('filtroTipo').addEventListener('change', pintarAgenda);
-
-      document.getElementById('formAgenda').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const tipo = document.getElementById('agTipo').value;
-        const objetivoInput = document.getElementById('agObjetivo').value;
-        const objetivo = objetivoInput ? new Date(objetivoInput).toISOString() : new Date(Date.now() + 7 * 86400000).toISOString();
-
-        agenda.push({
-          fecha: document.getElementById('agFecha').value.trim(),
-          mes: document.getElementById('agMes').value,
-          titulo: document.getElementById('agTitulo').value.trim(),
-          tipo,
-          lugar: document.getElementById('agLugar').value.trim(),
-          objetivo
-        });
-
-        if (tipo === 'ESPECIAL') {
-          eventoDestacadoIdx = agenda.length - 1;
-          localStorage.setItem('ge_destacado_v9', String(eventoDestacadoIdx));
-        }
-
-        guardar('ge_agenda_v9', agenda);
-        pintarAgenda();
-        e.target.reset();
-      });
-
-      function pintarDocs() {
-        const cont = document.getElementById('listaDocs');
-        cont.innerHTML = docs.map((d, i) => `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-azul-950 truncate">${d.nombre}</p>
-              <span class="text-[11px] text-slate-500">${d.fecha}</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <a href="${d.url}" download="${d.nombre}" class="px-3 py-1 rounded-lg bg-azul-100 text-azul-900 text-xs font-bold">Descargar</a>
-              <button type="button" data-del-doc="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>
-            </div>
-          </div>
-        `).join('');
-
-        cont.querySelectorAll('[data-del-doc]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-del-doc'));
-            docs.splice(idx, 1);
-            guardar('ge_docs_v9', docs);
-            pintarDocs();
-          });
-        });
-      }
-
-      document.getElementById('formDoc').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nombre = document.getElementById('docNombre').value.trim();
-        const archivo = document.getElementById('docArchivo').files[0];
-        if (!archivo) return;
-
-        const lector = new FileReader();
-        lector.onload = (ev) => {
-          docs.unshift({
-            nombre: `${nombre} (${archivo.name})`,
-            fecha: new Date().toLocaleDateString('es-GT'),
-            url: ev.target.result
-          });
-          guardar('ge_docs_v9', docs);
-          pintarDocs();
-          e.target.reset();
-        };
-        lector.readAsDataURL(archivo);
-      });
-
-      function actualizarSesion() {
-        let sesion = null;
-        try { sesion = JSON.parse(sessionStorage.getItem('ge_sesion_creador') || 'null'); } catch {}
-        const activa = Boolean(sesion && sesion.user === CREADOR.user);
-        document.getElementById('panel-lideres').classList.toggle('hidden', !activa);
-        document.getElementById('btnLogin').classList.toggle('hidden', activa);
-        document.getElementById('btnLogout').classList.toggle('hidden', !activa);
-        document.getElementById('navPanel').classList.toggle('hidden', !activa);
-
-        const badge = document.getElementById('badgeUsuario');
-        if (activa) {
-          badge.textContent = sesion.nombre;
-          badge.classList.remove('hidden');
-        } else {
-          badge.classList.add('hidden');
-        }
-      }
-
-      const formLogin = document.getElementById('formLogin');
-
-      document.getElementById('btnLogin').addEventListener('click', () => {
-        document.getElementById('loginError').classList.add('hidden');
-        document.getElementById('modalLogin').classList.remove('hidden');
-      });
-
-      document.getElementById('btnCerrarModal').addEventListener('click', () => {
-        document.getElementById('modalLogin').classList.add('hidden');
-      });
-
-      formLogin.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const u = document.getElementById('loginUsuario').value.trim().toLowerCase();
-        const p = document.getElementById('loginClave').value.trim();
-
-        if (u === CREADOR.user && p === CREADOR.pass) {
-          sessionStorage.setItem('ge_sesion_creador', JSON.stringify(CREADOR));
-          document.getElementById('modalLogin').classList.add('hidden');
-          formLogin.reset();
-          actualizarSesion();
-          document.getElementById('panel-lideres').scrollIntoView({ behavior: 'smooth' });
-        } else {
-          document.getElementById('loginError').classList.remove('hidden');
-        }
-      });
-
-      function cerrarSesion() {
-        sessionStorage.removeItem('ge_sesion_creador');
-        actualizarSesion();
-      }
-
-      document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
-      document.getElementById('btnSalirPanel').addEventListener('click', cerrarSesion);
-
-      pintarFotos();
-      pintarAgenda();
-      pintarDocs();
-      actualizarSesion();
-      actualizarPortadaYContadores();
-      setInterval(actualizarPortadaYContadores, 1000);
-    });
-  </script>
-</body>
-</html>
+            const idx =
