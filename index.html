@@ -561,7 +561,7 @@
       // para que cualquier persona en cualquier dispositivo vea lo que publiques.
       // =========================================================================
       const FIREBASE_DB_URL = 'https://distriton1-default-rtdb.firebaseio.com';
-      const CLOUD_ENABLED = Boolean(FIREBASE_DB_URL && /^https:\/\/[a-z0-9-]+-default-rtdb\.firebaseio\.com\/?$/i.test(FIREBASE_DB_URL));
+const CLOUD_ENABLED = !FIREBASE_DB_URL.includes('distriton1-default-rtdb.firebaseio.com');
 
       const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'CREADOR' };
 
