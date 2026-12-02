@@ -197,10 +197,10 @@
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Recuerdos</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Recuerdos • Base de Datos Local</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-azul-950 mt-1">Galería de Actividades</h2>
         </div>
-        <button id="btnToggleFoto" type="button" class="px-5 py-2.5 rounded-xl bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold transition cursor-pointer self-start sm:self-auto">
+        <button id="btnToggleFoto" type="button" class="hidden px-5 py-2.5 rounded-xl bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold transition cursor-pointer self-start sm:self-auto">
           + Subir Foto
         </button>
       </div>
@@ -269,7 +269,7 @@
 
           <div class="grid sm:grid-cols-3 gap-3">
             <input id="postTitulo" type="text" required placeholder="Título de la publicación" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-            <input id="postFechaTexto" type="text" required placeholder="Fecha visible (Ej. 15 Mayo • 8:00 am)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="postFechaTexto" type="text" required placeholder="Fecha visible (Ej. 15 Mayo 2027 • 8:00 am)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <input id="postLugar" type="text" required placeholder="Lugar (Ej. Distrito Norte 1 Cantel)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
 
@@ -277,11 +277,11 @@
 
           <div class="grid sm:grid-cols-2 gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Fecha y hora para el contador regresivo</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Fecha y hora objetivo (cualquier año)</label>
               <input id="postObjetivo" type="datetime-local" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Imagen / Afiche (opcional)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Imagen / Afiche (opcional • guardado en BD)</label>
               <input id="postImagen" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-azul-900 file:text-white" />
             </div>
           </div>
@@ -336,7 +336,7 @@
           </div>
 
           <form id="formAgenda" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5 grid sm:grid-cols-2 gap-3">
-            <input id="agFecha" type="text" required placeholder="Fecha visible (Ej. 15 Mayo)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="agFecha" type="text" required placeholder="Fecha visible (Ej. 15 Mayo 2027)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <select id="agMes" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
               <option value="Enero">Enero</option>
               <option value="Febrero">Febrero</option>
@@ -360,7 +360,7 @@
 
             <input id="agLugar" type="text" required placeholder="Lugar / Hora / Alcance" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <div class="flex gap-2">
-              <input id="agObjetivo" type="datetime-local" title="Fecha y hora para el contador regresivo" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+              <input id="agObjetivo" type="datetime-local" title="Fecha y hora para el contador regresivo (cualquier año)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
               <button type="submit" class="px-4 py-2 rounded-lg bg-rojo-600 hover:bg-rojo-700 text-white text-sm font-semibold cursor-pointer shrink-0">Guardar</button>
             </div>
           </form>
@@ -370,11 +370,12 @@
 
         <!-- DOCUMENTACIÓN (SOLO CREADOR) -->
         <div id="columnaDocs" class="hidden lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col">
-          <h3 class="text-xl font-bold text-azul-950 mb-4">Documentación y Archivos</h3>
+          <h3 class="text-xl font-bold text-azul-950 mb-1">Documentación y Archivos</h3>
+          <p class="text-xs text-slate-500 mb-4">Almacenado en base de datos local del navegador (IndexedDB).</p>
           <form id="formDoc" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5 space-y-3">
             <input id="docNombre" type="text" required placeholder="Título del documento" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <input id="docArchivo" type="file" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-azul-900 file:text-white" />
-            <button type="submit" class="w-full py-2.5 rounded-lg bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold cursor-pointer">Subir Archivo</button>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold cursor-pointer">Guardar en Base de Datos</button>
           </form>
           <div id="listaDocs" class="space-y-2.5"></div>
         </div>
@@ -394,7 +395,7 @@
         />
         <span class="font-semibold text-white">Generación Emergente • Distrito Norte 1 Cantel</span>
       </div>
-      <span class="text-xs text-blue-300">© 2026 Distrito Norte 1 Cantel, Quetzaltenango</span>
+      <span class="text-xs text-blue-300">© Distrito Norte 1 Cantel, Quetzaltenango</span>
     </div>
   </footer>
 
@@ -469,7 +470,7 @@
 
       <span class="inline-block px-2.5 py-0.5 rounded bg-rojo-100 text-rojo-700 text-[10px] font-extrabold uppercase mb-2">Acceso Privado</span>
       <h3 class="text-xl font-extrabold text-azul-950 mb-1">Ingreso de Creador</h3>
-      <p class="text-xs text-slate-500 mb-4">Solo para administrar publicaciones, calendario y contador regresivo.</p>
+      <p class="text-xs text-slate-500 mb-4">Solo para administrar publicaciones, calendario, archivos y contador regresivo.</p>
 
       <form id="formLoginCreador" class="space-y-3">
         <div>
@@ -487,7 +488,7 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'CREADOR' };
 
       const lideresBase = [
@@ -495,80 +496,174 @@
       ];
 
       const fotosBase = [
-        { titulo: 'Confraternidad Juvenil', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80' },
-        { titulo: 'Vigilia Distrital', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80' },
-        { titulo: 'Reunión de Líderes', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80' }
+        { id: 'base-1', titulo: 'Confraternidad Juvenil', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80', base: true },
+        { id: 'base-2', titulo: 'Vigilia Distrital', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80', base: true },
+        { id: 'base-3', titulo: 'Reunión de Líderes', lugar: 'Distrito Norte 1 Cantel', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80', base: true }
       ];
 
       const agendaBase = [
-        { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am', tipo: 'REUNION', objetivo: '2026-01-24T09:00:00' },
-        { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-02-20T09:00:00' },
-        { mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital', tipo: 'ESPECIAL', objetivo: '2026-04-11T08:00:00' },
-        { mes: 'Abril', fecha: '13 Abril', titulo: '95 Aniversario', lugar: 'Territorial', tipo: 'ESPECIAL', objetivo: '2026-04-13T09:00:00' },
-        { mes: 'Abril', fecha: '25 Abril', titulo: 'Reunión de trabajo', lugar: 'Shadai • 9:00 am', tipo: 'REUNION', objetivo: '2026-04-25T09:00:00' },
-        { mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-05-15T08:00:00' },
-        { mes: 'Junio', fecha: '19 Junio', titulo: 'Retiro para hijos de pastores', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-06-19T08:00:00' },
-        { mes: 'Julio', fecha: '11 Julio', titulo: 'Reunión de trabajo', lugar: 'Tzan juyub • 9:00 am', tipo: 'REUNION', objetivo: '2026-07-11T09:00:00' },
-        { mes: 'Julio', fecha: '31 Julio', titulo: 'Masiva', lugar: 'Distrital', tipo: 'ESPECIAL', objetivo: '2026-07-31T18:00:00' },
-        { mes: 'Agosto', fecha: '22 Agosto', titulo: 'Clamor Evangelístico', lugar: 'Xecam', tipo: 'ESPECIAL', objetivo: '2026-08-22T17:00:00' },
-        { mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional', tipo: 'ESPECIAL', objetivo: '2026-08-28T09:00:00' },
-        { mes: 'Septiembre', fecha: '4 Septiembre', titulo: 'Torneo de Destrezas', lugar: 'Lugar: P.', tipo: 'ESPECIAL', objetivo: '2026-09-04T09:00:00' },
-        { mes: 'Octubre', fecha: '2 Octubre', titulo: 'Torneo Regional', lugar: 'Lugar y Hora: P.', tipo: 'ESPECIAL', objetivo: '2026-10-02T09:00:00' },
-        { mes: 'Octubre', fecha: '23 Octubre', titulo: '1 día 1 millón', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2026-10-23T08:00:00' },
-        { mes: 'Octubre', fecha: '31 Octubre', titulo: 'Convivio', lugar: 'Lugar y Hora pendiente', tipo: 'ESPECIAL', objetivo: '2026-10-31T10:00:00' },
-        { mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional', tipo: 'ESPECIAL', objetivo: '2026-12-03T09:00:00' }
+        { mes: 'Enero', fecha: '24 Enero', titulo: 'Reunión de trabajo', lugar: 'Chuisuc • 9:00 am', tipo: 'REUNION', objetivo: '2027-01-24T09:00:00' },
+        { mes: 'Febrero', fecha: '20 Febrero', titulo: 'Conquista', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2027-02-20T09:00:00' },
+        { mes: 'Abril', fecha: '11 Abril', titulo: 'Caminata', lugar: 'Local — Distrital', tipo: 'ESPECIAL', objetivo: '2027-04-11T08:00:00' },
+        { mes: 'Mayo', fecha: '15 Mayo', titulo: 'Gooday', lugar: 'Distrito Norte 1 Cantel', tipo: 'ESPECIAL', objetivo: '2027-05-15T08:00:00' },
+        { mes: 'Agosto', fecha: '28 Agosto', titulo: 'DNJ', lugar: 'Nacional', tipo: 'ESPECIAL', objetivo: '2027-08-28T09:00:00' },
+        { mes: 'Diciembre', fecha: '3, 4 y 5 Diciembre', titulo: 'Campamento Regional', lugar: 'Regional', tipo: 'ESPECIAL', objetivo: '2027-12-03T09:00:00' }
       ];
 
-      const docsBase = [
-        { nombre: 'Calendario Oficial G.E. Distrito Norte 1 Cantel.pdf', fecha: '2026', url: '#' }
-      ];
+      // ==========================================
+      // BASE DE DATOS LOCAL EN NAVEGADOR (IndexedDB)
+      // ==========================================
+      const DB_NAME = 'GE_DistritoNorte1_DB';
+      const DB_VERSION = 1;
 
-      function leerArray(clave, defecto) {
-        try {
-          const val = JSON.parse(localStorage.getItem(clave));
-          return Array.isArray(val) ? val : defecto;
-        } catch {
-          return defecto;
-        }
+      function abrirBD() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            reject(new Error('IndexedDB no disponible'));
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            ['estado', 'fotos', 'archivos', 'publicaciones', 'agenda', 'lideres'].forEach((store) => {
+              if (!db.objectStoreNames.contains(store)) {
+                db.createObjectStore(store, { keyPath: 'id' });
+              }
+            });
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
       }
 
-      function leerObj(clave, defecto) {
-        try {
-          const val = JSON.parse(localStorage.getItem(clave));
-          return val !== undefined ? val : defecto;
-        } catch {
-          return defecto;
-        }
+      let dbInstance = null;
+      try {
+        dbInstance = await abrirBD();
+      } catch {
+        dbInstance = null;
       }
 
-      function guardar(clave, valor) {
-        try {
-          localStorage.setItem(clave, JSON.stringify(valor));
-          return true;
-        } catch {
-          return false;
-        }
+      function bdLeerTodos(storeName) {
+        return new Promise((resolve) => {
+          if (!dbInstance) {
+            try {
+              const raw = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]');
+              resolve(Array.isArray(raw) ? raw : []);
+            } catch {
+              resolve([]);
+            }
+            return;
+          }
+          const tx = dbInstance.transaction(storeName, 'readonly');
+          const store = tx.objectStore(storeName);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        });
       }
 
-      let lideres = leerArray('ge_lideres_v13', lideresBase);
-      let fotos = leerArray('ge_fotos_v13', fotosBase);
-      let agenda = leerArray('ge_agenda_v13', agendaBase);
-      let docs = leerArray('ge_docs_v13', docsBase);
-      let publicaciones = leerArray('ge_posts_v13', []);
-      let portadaEvento = leerObj('ge_portada_v13', null);
-
-      function getSesion() {
-        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v13') || 'null'); } catch { return null; }
+      function bdGuardarItem(storeName, item) {
+        return new Promise((resolve) => {
+          if (!dbInstance) {
+            try {
+              const arr = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]');
+              const idx = arr.findIndex(x => x.id === item.id);
+              if (idx >= 0) arr[idx] = item; else arr.push(item);
+              localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(arr));
+              resolve(true);
+            } catch {
+              resolve(false);
+            }
+            return;
+          }
+          const tx = dbInstance.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.put(item);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => resolve(false);
+        });
       }
 
-      function parsearFechaObjetivo(valor) {
+      function bdEliminarItem(storeName, id) {
+        return new Promise((resolve) => {
+          if (!dbInstance) {
+            try {
+              const arr = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]').filter(x => x.id !== id);
+              localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(arr));
+              resolve(true);
+            } catch {
+              resolve(false);
+            }
+            return;
+          }
+          const tx = dbInstance.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.delete(id);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => resolve(false);
+        });
+      }
+
+      function bdReemplazarColeccion(storeName, items) {
+        return new Promise((resolve) => {
+          if (!dbInstance) {
+            try {
+              localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(items));
+              resolve(true);
+            } catch {
+              resolve(false);
+            }
+            return;
+          }
+          const tx = dbInstance.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          store.clear();
+          items.forEach((item, i) => {
+            store.put({ ...item, id: item.id || `${storeName}-${i}-${Date.now()}` });
+          });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      }
+
+      // ==========================================
+      // PARSER UNIVERSAL DE FECHAS (CUALQUIER AÑO)
+      // ==========================================
+      function parsearFechaFlexible(valor) {
         if (!valor) return null;
-        const ts = new Date(valor).getTime();
+        if (typeof valor === 'number' && Number.isFinite(valor)) return valor;
+        const str = String(valor).trim();
+        if (!str) return null;
+
+        // Formato YYYY-MM-DD o YYYY-MM-DDTHH:mm(:ss) o YYYY-MM-DD HH:mm
+        const match = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+        if (match) {
+          const anio = Number(match[1]);
+          const mes = Number(match[2]) - 1;
+          const dia = Number(match[3]);
+          const hora = match[4] ? Number(match[4]) : 0;
+          const min = match[5] ? Number(match[5]) : 0;
+          const seg = match[6] ? Number(match[6]) : 0;
+          const fechaLocal = new Date(anio, mes, dia, hora, min, seg, 0);
+          if (!Number.isNaN(fechaLocal.getTime())) {
+            return fechaLocal.getTime();
+          }
+        }
+
+        const ts = Date.parse(str);
         return Number.isNaN(ts) ? null : ts;
       }
 
-      function calcularTiempoRestante(isoFecha) {
-        const objetivo = parsearFechaObjetivo(isoFecha);
+      function normalizarAInputDatetime(valor) {
+        const ts = parsearFechaFlexible(valor);
+        if (ts === null) return '';
+        const d = new Date(ts);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function calcularTiempoRestante(fechaValor) {
+        const objetivo = parsearFechaFlexible(fechaValor);
         if (objetivo === null) return null;
         const diff = objetivo - Date.now();
         if (diff <= 0) {
@@ -597,13 +692,72 @@
         };
       }
 
+      // ==========================================
+      // ESTADO EN MEMORIA SINCRONIZADO CON BD
+      // ==========================================
+      let lideres = [];
+      let fotos = [];
+      let agenda = [];
+      let docs = [];
+      let publicaciones = [];
+      let portadaEvento = null;
+
+      async function cargarDatosIniciales() {
+        const [bdLideres, bdFotos, bdAgenda, bdDocs, bdPosts, bdEstado] = await Promise.all([
+          bdLeerTodos('lideres'),
+          bdLeerTodos('fotos'),
+          bdLeerTodos('agenda'),
+          bdLeerTodos('archivos'),
+          bdLeerTodos('publicaciones'),
+          bdLeerTodos('estado')
+        ]);
+
+        if (bdLideres.length) {
+          lideres = bdLideres;
+        } else {
+          lideres = lideresBase.map((l, i) => ({ ...l, id: `lider-${i}` }));
+          await bdReemplazarColeccion('lideres', lideres);
+        }
+
+        if (bdFotos.length) {
+          fotos = bdFotos;
+        } else {
+          fotos = [...fotosBase];
+          for (const f of fotos) {
+            await bdGuardarItem('fotos', f);
+          }
+        }
+
+        if (bdAgenda.length) {
+          agenda = bdAgenda.sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
+        } else {
+          agenda = agendaBase.map((ev, i) => ({ ...ev, id: `ev-${i}`, orden: i }));
+          await bdReemplazarColeccion('agenda', agenda);
+        }
+
+        docs = bdDocs.sort((a, b) => (b.creadoTs ?? 0) - (a.creadoTs ?? 0));
+        publicaciones = bdPosts.sort((a, b) => (b.creadoTs ?? 0) - (a.creadoTs ?? 0));
+
+        const portadaItem = bdEstado.find(x => x.id === 'portada');
+        portadaEvento = portadaItem && portadaItem.dato ? portadaItem.dato : null;
+      }
+
+      async function guardarPortada(dato) {
+        portadaEvento = dato;
+        await bdGuardarItem('estado', { id: 'portada', dato: dato || null });
+      }
+
+      function getSesion() {
+        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v14') || 'null'); } catch { return null; }
+      }
+
       function obtenerIndiceProximaActividad() {
         const ahora = Date.now();
         let mejorIdx = -1;
         let mejorDiff = Infinity;
 
         agenda.forEach((ev, idx) => {
-          const ts = parsearFechaObjetivo(ev.objetivo);
+          const ts = parsearFechaFlexible(ev.objetivo);
           if (ts !== null && ts >= ahora) {
             const diff = ts - ahora;
             if (diff < mejorDiff) {
@@ -643,7 +797,7 @@
             document.getElementById('cdHoras').textContent = '00';
             document.getElementById('cdMinutos').textContent = '00';
             document.getElementById('cdSegundos').textContent = '00';
-            estadoEl.textContent = 'Asigna una fecha y hora objetivo al publicar para activar la cuenta regresiva.';
+            estadoEl.textContent = 'Selecciona fecha y hora al publicar para activar la cuenta regresiva.';
             estadoEl.classList.remove('hidden');
           }
         } else {
@@ -721,30 +875,32 @@
           `;
         }).join('');
 
-        cont.querySelectorAll('[data-del-post]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-del-post'));
-            const eliminado = publicaciones[idx];
-            publicaciones.splice(idx, 1);
-            if (
-              portadaEvento &&
-              eliminado &&
-              portadaEvento.titulo === eliminado.titulo &&
-              portadaEvento.fecha === eliminado.fecha
-            ) {
-              portadaEvento = null;
-              guardar('ge_portada_v13', null);
-            }
-            guardar('ge_posts_v13', publicaciones);
-            pintarPublicaciones();
-            actualizarContadores();
+        if (esCreador) {
+          cont.querySelectorAll('[data-del-post]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const idx = Number(btn.getAttribute('data-del-post'));
+              const eliminado = publicaciones[idx];
+              if (!eliminado) return;
+              publicaciones.splice(idx, 1);
+              await bdEliminarItem('publicaciones', eliminado.id);
+
+              if (
+                portadaEvento &&
+                portadaEvento.titulo === eliminado.titulo &&
+                portadaEvento.fecha === eliminado.fecha
+              ) {
+                await guardarPortada(null);
+              }
+              pintarPublicaciones();
+              actualizarContadores();
+            });
           });
-        });
+        }
 
         actualizarContadores();
       }
 
-      function comprimirImagen(archivo, maxAncho = 900) {
+      function comprimirImagen(archivo, maxAncho = 1000) {
         return new Promise((resolve) => {
           const lector = new FileReader();
           lector.onload = (ev) => {
@@ -755,7 +911,7 @@
               canvas.width = Math.max(1, Math.round((img.width || maxAncho) * escala));
               canvas.height = Math.max(1, Math.round((img.height || 600) * escala));
               canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-              resolve(canvas.toDataURL('image/jpeg', 0.72));
+              resolve(canvas.toDataURL('image/jpeg', 0.78));
             };
             img.onerror = () => resolve(ev.target.result);
             img.src = ev.target.result;
@@ -782,7 +938,7 @@
         document.getElementById('postLugar').value = ev.lugar;
         document.getElementById('postEstilo').value = ev.tipo === 'REUNION' ? 'AVISO' : 'ESPECIAL';
         if (ev.objetivo) {
-          document.getElementById('postObjetivo').value = ev.objetivo.slice(0, 16);
+          document.getElementById('postObjetivo').value = normalizarAInputDatetime(ev.objetivo);
         }
         document.getElementById('postDescripcion').value = `¡Te invitamos a participar en ${ev.titulo} del Distrito Norte 1 Cantel! Te esperamos en ${ev.lugar}.`;
       });
@@ -798,16 +954,18 @@
         const descripcion = document.getElementById('postDescripcion').value.trim();
         const estilo = document.getElementById('postEstilo').value;
         const objInput = document.getElementById('postObjetivo').value;
-        const objetivo = objInput ? new Date(objInput).toISOString() : '';
+        const objetivo = objInput ? objInput : '';
         const fijarPortada = document.getElementById('postFijarPortada').checked;
         const archivoImg = document.getElementById('postImagen').files[0];
 
         let imagen = '';
         if (archivoImg) {
-          imagen = await comprimirImagen(archivoImg, 900);
+          imagen = await comprimirImagen(archivoImg, 1000);
         }
 
         const nuevoPost = {
+          id: `post-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          creadoTs: Date.now(),
           titulo,
           fecha,
           lugar,
@@ -819,15 +977,10 @@
         };
 
         publicaciones.unshift(nuevoPost);
-        if (!guardar('ge_posts_v13', publicaciones)) {
-          publicaciones.shift();
-          alert('El espacio del navegador está lleno. Elimina alguna publicación o foto antigua.');
-          return;
-        }
+        await bdGuardarItem('publicaciones', nuevoPost);
 
         if (fijarPortada) {
-          portadaEvento = { titulo, fecha, lugar, objetivo };
-          guardar('ge_portada_v13', portadaEvento);
+          await guardarPortada({ titulo, fecha, lugar, objetivo });
         }
 
         pintarPublicaciones();
@@ -836,17 +989,24 @@
         document.getElementById('publicaciones').scrollIntoView({ behavior: 'smooth' });
       });
 
-      document.getElementById('btnQuitarPortada').addEventListener('click', () => {
+      document.getElementById('btnQuitarPortada').addEventListener('click', async () => {
         const sesion = getSesion();
         if (!sesion || sesion.rol !== 'CREADOR') return;
-        portadaEvento = null;
-        guardar('ge_portada_v13', null);
+        await guardarPortada(null);
         actualizarContadores();
       });
 
       function pintarFotos() {
         const cont = document.getElementById('gridFotos');
         if (!cont) return;
+        const sesion = getSesion();
+        const esCreador = Boolean(sesion && sesion.rol === 'CREADOR');
+
+        document.getElementById('btnToggleFoto').classList.toggle('hidden', !esCreador);
+        if (!esCreador) {
+          document.getElementById('formFoto').classList.add('hidden');
+        }
+
         cont.innerHTML = fotos.map((f, i) => `
           <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
             <div class="aspect-[4/3] bg-slate-200 relative overflow-hidden">
@@ -855,22 +1015,28 @@
             </div>
             <div class="p-4 flex items-center justify-between gap-2">
               <h4 class="font-bold text-azul-950 text-sm">${f.titulo}</h4>
-              ${i >= fotosBase.length ? `<button type="button" data-del-foto="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>` : ''}
+              ${esCreador && !f.base ? `<button type="button" data-del-foto="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>` : ''}
             </div>
           </div>
         `).join('');
 
-        cont.querySelectorAll('[data-del-foto]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-del-foto'));
-            fotos.splice(idx, 1);
-            guardar('ge_fotos_v13', fotos);
-            pintarFotos();
+        if (esCreador) {
+          cont.querySelectorAll('[data-del-foto]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const idx = Number(btn.getAttribute('data-del-foto'));
+              const item = fotos[idx];
+              if (!item) return;
+              fotos.splice(idx, 1);
+              await bdEliminarItem('fotos', item.id);
+              pintarFotos();
+            });
           });
-        });
+        }
       }
 
       document.getElementById('btnToggleFoto').addEventListener('click', () => {
+        const sesion = getSesion();
+        if (!sesion || sesion.rol !== 'CREADOR') return;
         document.getElementById('formFoto').classList.toggle('hidden');
       });
 
@@ -880,19 +1046,27 @@
 
       document.getElementById('formFoto').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const sesion = getSesion();
+        if (!sesion || sesion.rol !== 'CREADOR') return;
+
         const titulo = document.getElementById('fotoTitulo').value.trim();
         const lugar = document.getElementById('fotoLugar').value.trim();
         const archivo = document.getElementById('fotoArchivo').files[0];
         if (!archivo) return;
 
-        const url = await comprimirImagen(archivo, 800);
+        const url = await comprimirImagen(archivo, 1000);
         if (!url) return;
-        fotos.unshift({ titulo, lugar, url });
-        if (!guardar('ge_fotos_v13', fotos)) {
-          fotos.shift();
-          alert('Espacio local lleno. Borra alguna foto anterior.');
-          return;
-        }
+
+        const nuevaFoto = {
+          id: `foto-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          titulo,
+          lugar,
+          url,
+          base: false
+        };
+
+        fotos.unshift(nuevaFoto);
+        await bdGuardarItem('fotos', nuevaFoto);
         pintarFotos();
         e.target.reset();
         document.getElementById('formFoto').classList.add('hidden');
@@ -977,10 +1151,12 @@
           });
 
           cont.querySelectorAll('[data-del-ev]').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
               const idx = Number(btn.getAttribute('data-del-ev'));
+              const ev = agenda[idx];
+              if (!ev) return;
               agenda.splice(idx, 1);
-              guardar('ge_agenda_v13', agenda);
+              await bdEliminarItem('agenda', ev.id);
               actualizarSelectorCalendario();
               pintarAgenda();
             });
@@ -991,21 +1167,24 @@
       document.getElementById('filtroMes').addEventListener('change', pintarAgenda);
       document.getElementById('filtroTipo').addEventListener('change', pintarAgenda);
 
-      document.getElementById('formAgenda').addEventListener('submit', (e) => {
+      document.getElementById('formAgenda').addEventListener('submit', async (e) => {
         e.preventDefault();
         const sesion = getSesion();
         if (!sesion || sesion.rol !== 'CREADOR') return;
 
         const objetivoInput = document.getElementById('agObjetivo').value;
-        agenda.push({
+        const nuevoEv = {
+          id: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          orden: agenda.length,
           fecha: document.getElementById('agFecha').value.trim(),
           mes: document.getElementById('agMes').value,
           titulo: document.getElementById('agTitulo').value.trim(),
           tipo: document.getElementById('agTipo').value,
           lugar: document.getElementById('agLugar').value.trim(),
-          objetivo: objetivoInput ? new Date(objetivoInput).toISOString() : ''
-        });
-        guardar('ge_agenda_v13', agenda);
+          objetivo: objetivoInput ? objetivoInput : ''
+        };
+        agenda.push(nuevoEv);
+        await bdGuardarItem('agenda', nuevoEv);
         actualizarSelectorCalendario();
         pintarAgenda();
         e.target.reset();
@@ -1021,6 +1200,11 @@
           return;
         }
 
+        if (!docs.length) {
+          cont.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No hay archivos guardados en la base de datos.</p>`;
+          return;
+        }
+
         cont.innerHTML = docs.map((d, i) => `
           <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <div class="min-w-0">
@@ -1028,17 +1212,19 @@
               <span class="text-[11px] text-slate-500">${d.fecha}</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <a href="${d.url}" download="${d.nombre}" class="px-3 py-1 rounded-lg bg-azul-100 text-azul-900 text-xs font-bold">Descargar</a>
+              <a href="${d.url}" download="${d.archivoNombre || d.nombre}" class="px-3 py-1 rounded-lg bg-azul-100 text-azul-900 text-xs font-bold">Descargar</a>
               <button type="button" data-del-doc="${i}" class="text-xs font-bold text-slate-400 hover:text-rojo-600 cursor-pointer">✕</button>
             </div>
           </div>
         `).join('');
 
         cont.querySelectorAll('[data-del-doc]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const idx = Number(btn.getAttribute('data-del-doc'));
+            const item = docs[idx];
+            if (!item) return;
             docs.splice(idx, 1);
-            guardar('ge_docs_v13', docs);
+            await bdEliminarItem('archivos', item.id);
             pintarDocs();
           });
         });
@@ -1054,13 +1240,17 @@
         if (!archivo) return;
 
         const lector = new FileReader();
-        lector.onload = (ev) => {
-          docs.unshift({
+        lector.onload = async (ev) => {
+          const nuevoDoc = {
+            id: `doc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            creadoTs: Date.now(),
             nombre: `${nombre} (${archivo.name})`,
+            archivoNombre: archivo.name,
             fecha: new Date().toLocaleDateString('es-GT'),
             url: ev.target.result
-          });
-          guardar('ge_docs_v13', docs);
+          };
+          docs.unshift(nuevoDoc);
+          await bdGuardarItem('archivos', nuevoDoc);
           pintarDocs();
           e.target.reset();
         };
@@ -1119,6 +1309,7 @@
         pintarPublicaciones();
         pintarAgenda();
         pintarDocs();
+        pintarFotos();
       }
 
       const modalLider = document.getElementById('modalLider');
@@ -1154,7 +1345,7 @@
         const encontrado = lideres.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
 
         if (encontrado) {
-          sessionStorage.setItem('ge_sesion_v13', JSON.stringify(encontrado));
+          sessionStorage.setItem('ge_sesion_v14', JSON.stringify(encontrado));
           modalLider.classList.add('hidden');
           e.target.reset();
           actualizarSesion();
@@ -1164,7 +1355,7 @@
         }
       });
 
-      document.getElementById('formRegistroLider').addEventListener('submit', (e) => {
+      document.getElementById('formRegistroLider').addEventListener('submit', async (e) => {
         e.preventDefault();
         const nombre = document.getElementById('regNombre').value.trim();
         const iglesia = document.getElementById('regIglesia').value.trim();
@@ -1178,10 +1369,17 @@
           return;
         }
 
-        const nuevoLider = { nombre, iglesia, user, pass, rol: 'LIDER' };
+        const nuevoLider = {
+          id: `lider-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          nombre,
+          iglesia,
+          user,
+          pass,
+          rol: 'LIDER'
+        };
         lideres.push(nuevoLider);
-        guardar('ge_lideres_v13', lideres);
-        sessionStorage.setItem('ge_sesion_v13', JSON.stringify(nuevoLider));
+        await bdGuardarItem('lideres', nuevoLider);
+        sessionStorage.setItem('ge_sesion_v14', JSON.stringify(nuevoLider));
 
         e.target.reset();
         modalLider.classList.add('hidden');
@@ -1206,7 +1404,7 @@
         const p = document.getElementById('creadorClave').value.trim();
 
         if (u === CREADOR.user && p === CREADOR.pass) {
-          sessionStorage.setItem('ge_sesion_v13', JSON.stringify(CREADOR));
+          sessionStorage.setItem('ge_sesion_v14', JSON.stringify(CREADOR));
           modalCreador.classList.add('hidden');
           e.target.reset();
           actualizarSesion();
@@ -1217,15 +1415,15 @@
       });
 
       function cerrarSesion() {
-        sessionStorage.removeItem('ge_sesion_v13');
+        sessionStorage.removeItem('ge_sesion_v14');
         actualizarSesion();
       }
 
       document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
       document.getElementById('btnSalirPanel').addEventListener('click', cerrarSesion);
 
+      await cargarDatosIniciales();
       actualizarSelectorCalendario();
-      pintarFotos();
       actualizarSesion();
       actualizarContadores();
       setInterval(actualizarContadores, 1000);
