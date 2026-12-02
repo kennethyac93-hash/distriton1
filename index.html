@@ -557,13 +557,11 @@
     document.addEventListener('DOMContentLoaded', async () => {
       // =========================================================================
       // CONFIGURACIÓN DE BASE DE DATOS COMPARTIDA EN LA NUBE (FIREBASE RTDB)
-      // Reemplaza la URL de abajo por la URL real de tu Firebase Realtime Database
-      // sin barra al final, por ejemplo: https://mi-proyecto-default-rtdb.firebaseio.com
+      // Reemplaza la URL de abajo por la de tu Firebase Realtime Database real
+      // para que cualquier persona en cualquier dispositivo vea lo que publiques.
       // =========================================================================
       const FIREBASE_DB_URL = 'https://distriton1-default-rtdb.firebaseio.com';
-      const CLOUD_ENABLED =
-        Boolean(FIREBASE_DB_URL) &&
-        !FIREBASE_DB_URL.includes('distriton1-default-rtdb.firebaseio.com');
+      const CLOUD_ENABLED = Boolean(FIREBASE_DB_URL && /^https:\/\/[a-z0-9-]+-default-rtdb\.firebaseio\.com\/?$/i.test(FIREBASE_DB_URL));
 
       const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'CREADOR' };
 
@@ -652,14 +650,10 @@
         }
       }
 
-      function baseNubeLimpia() {
-        return String(FIREBASE_DB_URL || '').replace(/\/+$/, '');
-      }
-
       async function nubeLeerTodos(storeName) {
         if (!CLOUD_ENABLED) return null;
         try {
-          const res = await fetch(`${baseNubeLimpia()}/distriton1/${storeName}.json`, { cache: 'no-store' });
+          const res = await fetch(`${FIREBASE_DB_URL}/distriton1/${storeName}.json`, { cache: 'no-store' });
           if (!res.ok) return null;
           const data = await res.json();
           if (!data || typeof data !== 'object') return [];
@@ -673,7 +667,7 @@
         if (!CLOUD_ENABLED) return false;
         try {
           const safeId = encodeURIComponent(String(item.id));
-          const res = await fetch(`${baseNubeLimpia()}/distriton1/${storeName}/${safeId}.json`, {
+          const res = await fetch(`${FIREBASE_DB_URL}/distriton1/${storeName}/${safeId}.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(item)
@@ -688,7 +682,7 @@
         if (!CLOUD_ENABLED) return false;
         try {
           const safeId = encodeURIComponent(String(id));
-          const res = await fetch(`${baseNubeLimpia()}/distriton1/${storeName}/${safeId}.json`, {
+          const res = await fetch(`${FIREBASE_DB_URL}/distriton1/${storeName}/${safeId}.json`, {
             method: 'DELETE'
           });
           return res.ok;
@@ -751,9 +745,10 @@
 
       async function bdGuardarItem(storeName, item) {
         await idbGuardarItem(storeName, item);
-        await nubeGuardarItem(storeName, item);
+        const sincronizadoEnNube = await nubeGuardarItem(storeName, item);
         notificarCambioGlobal();
-        return true;
+        // Si Firebase está habilitado, informar si realmente aceptó el guardado.
+        return !CLOUD_ENABLED || sincronizadoEnNube;
       }
 
       async function bdEliminarItem(storeName, id) {
@@ -990,7 +985,7 @@
       }
 
       function getSesion() {
-        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v20') || 'null'); } catch { return null; }
+        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v19') || 'null'); } catch { return null; }
       }
 
       function obtenerIndiceProximaActividad() {
@@ -1124,8 +1119,10 @@
         const sesion = getSesion();
         const esCreador = Boolean(sesion && sesion.rol === 'CREADOR');
 
+        // Muro general siempre visible para personas sin registro y con sesión
         contPrincipal.innerHTML = generarHtmlTarjetasPublicaciones(esCreador, false);
 
+        // Muro oficial de líderes siempre sincronizado con las publicaciones del creador
         if (contLideres) {
           contLideres.innerHTML = generarHtmlTarjetasPublicaciones(false, true);
         }
@@ -1239,7 +1236,10 @@
         };
 
         publicaciones.unshift(nuevoPost);
-        await bdGuardarItem('publicaciones', nuevoPost);
+        const postSincronizado = await bdGuardarItem('publicaciones', nuevoPost);
+        if (CLOUD_ENABLED && !postSincronizado) {
+          alert('La publicación se guardó en este navegador, pero Firebase no aceptó la sincronización. Los líderes que ingresen desde otros dispositivos no podrán verla todavía. Revisa la conexión y las reglas de acceso de Firebase Realtime Database.');
+        }
 
         if (fijarPortada) {
           await guardarPortada({
@@ -1624,6 +1624,41 @@
         }
       });
 
+      // Sincronización entre dispositivos: el canal local solo funciona en el mismo navegador.
+      // Consultamos únicamente las publicaciones de Firebase cada 15 segundos para actualizar
+      // también los perfiles de líderes que ya tienen la sesión abierta en otro dispositivo.
+      let sincronizacionPostsEnCurso = false;
+      async function sincronizarPublicacionesDesdeNube() {
+        if (!CLOUD_ENABLED || sincronizacionPostsEnCurso) return;
+        sincronizacionPostsEnCurso = true;
+        try {
+          const postsNube = await nubeLeerTodos('publicaciones');
+          if (Array.isArray(postsNube)) {
+            publicaciones = postsNube.sort((a, b) => (b.creadoTs ?? 0) - (a.creadoTs ?? 0));
+            await Promise.all(publicaciones.map(post => idbGuardarItem('publicaciones', post)));
+            pintarPublicaciones();
+          }
+        } catch (error) {
+          console.error('No se pudieron actualizar las publicaciones desde Firebase:', error);
+        } finally {
+          sincronizacionPostsEnCurso = false;
+        }
+      }
+
+      if (CLOUD_ENABLED) {
+        setInterval(() => {
+          if (document.visibilityState === 'visible') {
+            sincronizarPublicacionesDesdeNube();
+          }
+        }, 15000);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            sincronizarPublicacionesDesdeNube();
+          }
+        });
+      }
+
       const modalLider = document.getElementById('modalLider');
       const vistaLoginLider = document.getElementById('vistaLoginLider');
       const vistaRegistroLider = document.getElementById('vistaRegistroLider');
@@ -1661,7 +1696,7 @@
         const encontrado = lideres.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
 
         if (encontrado) {
-          sessionStorage.setItem('ge_sesion_v20', JSON.stringify(encontrado));
+          sessionStorage.setItem('ge_sesion_v19', JSON.stringify(encontrado));
           modalLider.classList.add('hidden');
           e.target.reset();
           await sincronizarDesdeBD();
@@ -1695,7 +1730,7 @@
         };
         lideres.push(nuevoLider);
         await bdGuardarItem('lideres', nuevoLider);
-        sessionStorage.setItem('ge_sesion_v20', JSON.stringify(nuevoLider));
+        sessionStorage.setItem('ge_sesion_v19', JSON.stringify(nuevoLider));
 
         e.target.reset();
         modalLider.classList.add('hidden');
@@ -1720,7 +1755,7 @@
         const p = document.getElementById('creadorClave').value.trim();
 
         if (u === CREADOR.user && p === CREADOR.pass) {
-          sessionStorage.setItem('ge_sesion_v20', JSON.stringify(CREADOR));
+          sessionStorage.setItem('ge_sesion_v19', JSON.stringify(CREADOR));
           modalCreador.classList.add('hidden');
           e.target.reset();
           await sincronizarDesdeBD();
@@ -1731,7 +1766,7 @@
       });
 
       function cerrarSesion() {
-        sessionStorage.removeItem('ge_sesion_v20');
+        sessionStorage.removeItem('ge_sesion_v19');
         actualizarSesion();
       }
 
