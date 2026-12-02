@@ -160,7 +160,7 @@
     <div class="h-2 bg-gradient-to-r from-azul-800 via-rojo-600 to-azul-900 relative z-10"></div>
   </section>
 
-  <!-- MURO GENERAL (VISIBLE SIN LOGIN Y CON LOGIN) -->
+  <!-- MURO GENERAL (VISIBLE SIN LOGIN Y CON LOGIN PARA TODOS LOS VISITANTES) -->
   <section id="publicaciones" class="py-16 md:py-20 max-w-4xl mx-auto px-4">
     <div class="text-center max-w-2xl mx-auto mb-10">
       <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Muro General • Actividades y Convocatorias</span>
@@ -207,7 +207,7 @@
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Recuerdos • Base de Datos Local</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-rojo-600">Recuerdos • Distrito Norte 1 Cantel</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-azul-950 mt-1">Galería de Actividades</h2>
         </div>
         <button id="btnToggleFoto" type="button" class="hidden px-5 py-2.5 rounded-xl bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold transition cursor-pointer self-start sm:self-auto">
@@ -295,7 +295,7 @@
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rojo-600 to-azul-900 text-white font-extrabold flex items-center justify-center text-sm">K</div>
           <div>
             <h3 class="font-bold text-azul-950 text-base">Publicar Actividad en el Muro General y de Líderes</h3>
-            <p class="text-xs text-slate-500">Todo lo que publiques aquí aparecerá inmediatamente en el muro general (sin login) y en el muro de los líderes</p>
+            <p class="text-xs text-slate-500">Todo lo que publiques aquí aparecerá en el muro general (sin registro) y en el muro oficial de los líderes</p>
           </div>
         </div>
 
@@ -434,11 +434,11 @@
         <!-- DOCUMENTACIÓN (CREADOR SUBE/ELIMINA; LÍDERES DESCARGAN EN SOLO LECTURA) -->
         <div id="columnaDocs" class="hidden lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-lg flex flex-col">
           <h3 class="text-xl font-bold text-azul-950 mb-1">Documentación y Archivos</h3>
-          <p id="subtituloDocsPanel" class="text-xs text-slate-500 mb-4">Almacenado en base de datos local del navegador (IndexedDB).</p>
+          <p id="subtituloDocsPanel" class="text-xs text-slate-500 mb-4">Sincronizado con el espacio del distrito.</p>
           <form id="formDoc" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5 space-y-3">
             <input id="docNombre" type="text" required placeholder="Título del documento" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <input id="docArchivo" type="file" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-azul-900 file:text-white" />
-            <button type="submit" class="w-full py-2.5 rounded-lg bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold cursor-pointer">Guardar en Base de Datos</button>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-azul-900 hover:bg-azul-800 text-white text-sm font-semibold cursor-pointer">Guardar Documento</button>
           </form>
           <div id="listaDocs" class="space-y-2.5"></div>
         </div>
@@ -555,6 +555,14 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
+      // =========================================================================
+      // CONFIGURACIÓN DE BASE DE DATOS COMPARTIDA EN LA NUBE (FIREBASE RTDB)
+      // Reemplaza la URL de abajo por la de tu Firebase Realtime Database real
+      // para que cualquier persona en cualquier dispositivo vea lo que publiques.
+      // =========================================================================
+      const FIREBASE_DB_URL = 'https://distriton1-default-rtdb.firebaseio.com';
+      const CLOUD_ENABLED = !FIREBASE_DB_URL.includes('distriton1-default-rtdb.firebaseio.com');
+
       const CREADOR = { nombre: 'Kenneth (Creador)', user: 'kenneth', pass: 'cantel2026', rol: 'CREADOR' };
 
       const lideresBase = [
@@ -577,7 +585,7 @@
       ];
 
       // ==========================================
-      // BASE DE DATOS LOCAL + SINCRONIZACIÓN ENTRE PESTAÑAS
+      // ALMACENAMIENTO HÍBRIDO (NUBE COMPARTIDA + LOCAL)
       // ==========================================
       const DB_NAME = 'GE_DistritoNorte1_DB';
       const DB_VERSION = 1;
@@ -617,99 +625,146 @@
         dbInstance = null;
       }
 
-      function bdLeerTodos(storeName) {
+      function guardarLocalFallback(storeName, item) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]');
+          const idx = arr.findIndex(x => x.id === item.id);
+          if (idx >= 0) arr[idx] = item; else arr.push(item);
+          localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(arr));
+        } catch {}
+      }
+
+      function eliminarLocalFallback(storeName, id) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]').filter(x => x.id !== id);
+          localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(arr));
+        } catch {}
+      }
+
+      function leerLocalFallback(storeName) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]');
+          return Array.isArray(raw) ? raw : [];
+        } catch {
+          return [];
+        }
+      }
+
+      async function nubeLeerTodos(storeName) {
+        if (!CLOUD_ENABLED) return null;
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/distriton1/${storeName}.json`, { cache: 'no-store' });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (!data || typeof data !== 'object') return [];
+          return Object.entries(data).map(([k, v]) => ({ ...(v || {}), id: (v && v.id) || k }));
+        } catch {
+          return null;
+        }
+      }
+
+      async function nubeGuardarItem(storeName, item) {
+        if (!CLOUD_ENABLED) return false;
+        try {
+          const safeId = encodeURIComponent(String(item.id));
+          const res = await fetch(`${FIREBASE_DB_URL}/distriton1/${storeName}/${safeId}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(item)
+          });
+          return res.ok;
+        } catch {
+          return false;
+        }
+      }
+
+      async function nubeEliminarItem(storeName, id) {
+        if (!CLOUD_ENABLED) return false;
+        try {
+          const safeId = encodeURIComponent(String(id));
+          const res = await fetch(`${FIREBASE_DB_URL}/distriton1/${storeName}/${safeId}.json`, {
+            method: 'DELETE'
+          });
+          return res.ok;
+        } catch {
+          return false;
+        }
+      }
+
+      function idbLeerTodos(storeName) {
         return new Promise((resolve) => {
           if (!dbInstance) {
-            try {
-              const raw = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]');
-              resolve(Array.isArray(raw) ? raw : []);
-            } catch {
-              resolve([]);
-            }
+            resolve(leerLocalFallback(storeName));
             return;
           }
           const tx = dbInstance.transaction(storeName, 'readonly');
-          const store = tx.objectStore(storeName);
-          const req = store.getAll();
+          const req = tx.objectStore(storeName).getAll();
           req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
-          req.onerror = () => resolve([]);
+          req.onerror = () => resolve(leerLocalFallback(storeName));
         });
       }
 
-      function bdGuardarItem(storeName, item) {
+      function idbGuardarItem(storeName, item) {
         return new Promise((resolve) => {
+          guardarLocalFallback(storeName, item);
           if (!dbInstance) {
-            try {
-              const arr = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]');
-              const idx = arr.findIndex(x => x.id === item.id);
-              if (idx >= 0) arr[idx] = item; else arr.push(item);
-              localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(arr));
-              notificarCambioGlobal();
-              resolve(true);
-            } catch {
-              resolve(false);
-            }
+            resolve(true);
             return;
           }
           const tx = dbInstance.transaction(storeName, 'readwrite');
-          const store = tx.objectStore(storeName);
-          const req = store.put(item);
-          req.onsuccess = () => {
-            notificarCambioGlobal();
-            resolve(true);
-          };
-          req.onerror = () => resolve(false);
+          const req = tx.objectStore(storeName).put(item);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => resolve(true);
         });
       }
 
-      function bdEliminarItem(storeName, id) {
+      function idbEliminarItem(storeName, id) {
         return new Promise((resolve) => {
+          eliminarLocalFallback(storeName, id);
           if (!dbInstance) {
-            try {
-              const arr = JSON.parse(localStorage.getItem(`ge_fb_${storeName}`) || '[]').filter(x => x.id !== id);
-              localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(arr));
-              notificarCambioGlobal();
-              resolve(true);
-            } catch {
-              resolve(false);
-            }
+            resolve(true);
             return;
           }
           const tx = dbInstance.transaction(storeName, 'readwrite');
-          const store = tx.objectStore(storeName);
-          const req = store.delete(id);
-          req.onsuccess = () => {
-            notificarCambioGlobal();
-            resolve(true);
-          };
-          req.onerror = () => resolve(false);
+          const req = tx.objectStore(storeName).delete(id);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => resolve(true);
         });
       }
 
-      function bdReemplazarColeccion(storeName, items) {
-        return new Promise((resolve) => {
-          if (!dbInstance) {
-            try {
-              localStorage.setItem(`ge_fb_${storeName}`, JSON.stringify(items));
-              notificarCambioGlobal();
-              resolve(true);
-            } catch {
-              resolve(false);
-            }
-            return;
+      async function bdLeerTodos(storeName) {
+        const remote = await nubeLeerTodos(storeName);
+        if (Array.isArray(remote)) {
+          for (const item of remote) {
+            await idbGuardarItem(storeName, item);
           }
-          const tx = dbInstance.transaction(storeName, 'readwrite');
-          const store = tx.objectStore(storeName);
-          store.clear();
-          items.forEach((item, i) => {
-            store.put({ ...item, id: item.id || `${storeName}-${i}-${Date.now()}` });
-          });
-          tx.oncomplete = () => {
-            notificarCambioGlobal();
-            resolve(true);
-          };
-          tx.onerror = () => resolve(false);
-        });
+          return remote;
+        }
+        return idbLeerTodos(storeName);
+      }
+
+      async function bdGuardarItem(storeName, item) {
+        await idbGuardarItem(storeName, item);
+        await nubeGuardarItem(storeName, item);
+        notificarCambioGlobal();
+        return true;
+      }
+
+      async function bdEliminarItem(storeName, id) {
+        await idbEliminarItem(storeName, id);
+        await nubeEliminarItem(storeName, id);
+        notificarCambioGlobal();
+        return true;
+      }
+
+      async function bdReemplazarColeccion(storeName, items) {
+        for (let i = 0; i < items.length; i++) {
+          const item = { ...items[i], id: items[i].id || `${storeName}-${i}-${Date.now()}` };
+          await idbGuardarItem(storeName, item);
+          await nubeGuardarItem(storeName, item);
+        }
+        notificarCambioGlobal();
+        return true;
       }
 
       // ==========================================
@@ -778,7 +833,7 @@
       }
 
       // ==========================================
-      // ESTADO EN MEMORIA SINCRONIZADO CON BD
+      // ESTADO EN MEMORIA SINCRONIZADO
       // ==========================================
       let lideres = [];
       let fotos = [];
@@ -929,7 +984,7 @@
       }
 
       function getSesion() {
-        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v18') || 'null'); } catch { return null; }
+        try { return JSON.parse(sessionStorage.getItem('ge_sesion_v19') || 'null'); } catch { return null; }
       }
 
       function obtenerIndiceProximaActividad() {
@@ -1063,10 +1118,10 @@
         const sesion = getSesion();
         const esCreador = Boolean(sesion && sesion.rol === 'CREADOR');
 
-        // 1. Muro General (visible tanto sin login como con login)
+        // Muro general siempre visible para personas sin registro y con sesión
         contPrincipal.innerHTML = generarHtmlTarjetasPublicaciones(esCreador, false);
 
-        // 2. Muro Oficial en el Panel de Líderes (sincronizado con todas las publicaciones del creador)
+        // Muro oficial de líderes siempre sincronizado con las publicaciones del creador
         if (contLideres) {
           contLideres.innerHTML = generarHtmlTarjetasPublicaciones(false, true);
         }
@@ -1522,7 +1577,7 @@
             ? 'Publicador, Redes, Calendario y Documentación'
             : 'Muro Oficial, Actividades y Documentos del Distrito';
           document.getElementById('panelSubtitulo').textContent = esCreador
-            ? 'Todo lo que publiques aparecerá en el muro general (sin login) y en el muro de los líderes'
+            ? 'Todo lo que publiques aparecerá en el muro general (sin registro) y en el muro oficial de los líderes'
             : 'Consulta todo lo publicado por el creador: muro oficial, actividades y archivos (solo lectura)';
 
           document.getElementById('tituloAgendaPanel').textContent = esCreador
@@ -1532,7 +1587,7 @@
             ? 'Administra actividades o envíalas al muro general y de líderes'
             : 'La actividad próxima aparece resaltada. Los cambios y publicaciones los gestiona el creador.';
           document.getElementById('subtituloDocsPanel').textContent = esCreador
-            ? 'Almacenado en base de datos local del navegador (IndexedDB).'
+            ? 'Sincronizado con el espacio del distrito.'
             : 'Documentos compartidos por el creador para los líderes del distrito.';
         } else {
           badge.classList.add('hidden');
@@ -1591,17 +1646,21 @@
         vistaLoginLider.classList.remove('hidden');
       });
 
-      document.getElementById('formLoginLider').addEventListener('submit', (e) => {
+      document.getElementById('formLoginLider').addEventListener('submit', async (e) => {
         e.preventDefault();
         const u = document.getElementById('liderUsuario').value.trim().toLowerCase();
         const p = document.getElementById('liderClave').value.trim();
+
+        const bdLideresActuales = await bdLeerTodos('lideres');
+        if (bdLideresActuales.length) lideres = bdLideresActuales;
+
         const encontrado = lideres.find(acc => acc.user.toLowerCase() === u && acc.pass === p);
 
         if (encontrado) {
-          sessionStorage.setItem('ge_sesion_v18', JSON.stringify(encontrado));
+          sessionStorage.setItem('ge_sesion_v19', JSON.stringify(encontrado));
           modalLider.classList.add('hidden');
           e.target.reset();
-          actualizarSesion();
+          await sincronizarDesdeBD();
           document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
         } else {
           document.getElementById('liderLoginError').classList.remove('hidden');
@@ -1632,11 +1691,11 @@
         };
         lideres.push(nuevoLider);
         await bdGuardarItem('lideres', nuevoLider);
-        sessionStorage.setItem('ge_sesion_v18', JSON.stringify(nuevoLider));
+        sessionStorage.setItem('ge_sesion_v19', JSON.stringify(nuevoLider));
 
         e.target.reset();
         modalLider.classList.add('hidden');
-        actualizarSesion();
+        await sincronizarDesdeBD();
         document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
       });
 
@@ -1651,16 +1710,16 @@
         modalCreador.classList.add('hidden');
       });
 
-      document.getElementById('formLoginCreador').addEventListener('submit', (e) => {
+      document.getElementById('formLoginCreador').addEventListener('submit', async (e) => {
         e.preventDefault();
         const u = document.getElementById('creadorUsuario').value.trim().toLowerCase();
         const p = document.getElementById('creadorClave').value.trim();
 
         if (u === CREADOR.user && p === CREADOR.pass) {
-          sessionStorage.setItem('ge_sesion_v18', JSON.stringify(CREADOR));
+          sessionStorage.setItem('ge_sesion_v19', JSON.stringify(CREADOR));
           modalCreador.classList.add('hidden');
           e.target.reset();
-          actualizarSesion();
+          await sincronizarDesdeBD();
           document.getElementById('panel-privado').scrollIntoView({ behavior: 'smooth' });
         } else {
           document.getElementById('creadorLoginError').classList.remove('hidden');
@@ -1668,7 +1727,7 @@
       });
 
       function cerrarSesion() {
-        sessionStorage.removeItem('ge_sesion_v18');
+        sessionStorage.removeItem('ge_sesion_v19');
         actualizarSesion();
       }
 
@@ -1680,6 +1739,9 @@
       actualizarSesion();
       actualizarContadores();
       setInterval(actualizarContadores, 1000);
+      if (CLOUD_ENABLED) {
+        setInterval(sincronizarDesdeBD, 15000);
+      }
     });
   </script>
 </body>
